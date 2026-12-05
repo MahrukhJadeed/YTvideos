@@ -1,0 +1,242 @@
+import sys, os, math, json, random, subprocess
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+W, H, FPS = 1080, 1920, 30
+OUT = os.environ.get("VID_DIR", os.getcwd())
+GP = "/usr/share/fonts/truetype/google-fonts/"
+_fc = {}
+def F(name, size):
+    k = (name, size)
+    if k not in _fc:
+        path = name if name.startswith("/") else GP + name
+        _fc[k] = ImageFont.truetype(path, size)
+    return _fc[k]
+BOLD, SEMI, REG = "Poppins-Bold.ttf", "Poppins-Medium.ttf", "Poppins-Regular.ttf"
+MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+
+BG = (4, 8, 14); GREEN = (52, 255, 140); CYAN = (34, 211, 238); RED = (255, 72, 92)
+WHITE = (255, 255, 255); MUTED = (150, 165, 185); CARD = (12, 22, 32); GOLD = (251, 191, 36)
+SKIN = (244, 200, 168); SHIRT = (124, 92, 255)
+
+T = json.load(open(OUT + "/timing.json"))
+CUES, DURS, LINES = T["cues"], T["durs"], T["lines"]
+TOTAL = sum(DURS)
+BADGE = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cyrukh-watermark.png')).convert('RGBA').resize((58, 58), Image.LANCZOS)
+
+def clamp(x): return max(0.0, min(1.0, x))
+def ease(t): t = clamp(t); return 1 - (1 - t) ** 3
+def back(t):
+    t = clamp(t); c1 = 1.9; c3 = c1 + 1
+    return 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2
+
+# ---------- background: grid + code rain + scanline ----------
+random.seed(11)
+RAIN = Image.new("RGBA", (W, H * 2), (0, 0, 0, 0))
+rd = ImageDraw.Draw(RAIN); mf = F(MONO, 30)
+for col in range(0, W, 54):
+    a0 = random.randint(18, 55)
+    y = random.randint(0, H * 2)
+    for j in range(80):
+        ch = random.choice("01ABCDEF<>/{}#$%&*")
+        yy = (y + j * 40) % (H * 2)
+        rd.text((col + 8, yy), ch, font=mf, fill=GREEN + (a0 if j % 7 else a0 + 40,))
+GRID = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+gd = ImageDraw.Draw(GRID)
+for x in range(0, W, 90): gd.line([(x, 0), (x, H)], fill=(52, 255, 140, 9), width=2)
+for y in range(0, H, 90): gd.line([(0, y), (W, y)], fill=(52, 255, 140, 9), width=2)
+VIG = Image.new("L", (W, H), 0)
+vd = ImageDraw.Draw(VIG); vd.ellipse([-300, -200, W + 300, H + 200], fill=255)
+VIG = VIG.filter(ImageFilter.GaussianBlur(220))
+REDV = Image.new("RGBA", (W, H), RED + (0,))
+REDV.putalpha(VIG.point(lambda v: int((255 - v) * 0.75)))
+GLOWB = Image.new("RGB", (216, 384), BG)
+gdd = ImageDraw.Draw(GLOWB)
+gdd.ellipse([-60, -40, 140, 160], fill=(0, 70, 60)); gdd.ellipse([90, 230, 290, 430], fill=(10, 40, 80))
+GLOWB = GLOWB.filter(ImageFilter.GaussianBlur(40)).resize((W, H), Image.BILINEAR).convert("RGBA")
+
+def background(tg, red=0.0):
+    im = GLOWB.copy()
+    off = int((tg * 90) % H)
+    im.alpha_composite(RAIN.crop((0, H - off, W, 2 * H - off)))
+    im.alpha_composite(GRID)
+    d = ImageDraw.Draw(im)
+    sy = int((tg * 420) % (H + 200)) - 100
+    d.rectangle([0, sy, W, sy + 3], fill=GREEN + (40,))
+    if red > 0:
+        rv = REDV.copy(); rv.putalpha(REDV.split()[3].point(lambda v: int(v * red)))
+        im.alpha_composite(rv)
+    return im
+
+class Frame:
+    def __init__(self):
+        self.ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); self.d = ImageDraw.Draw(self.ov)
+    def text(self, s, y, size, color=WHITE, font=BOLD, a=1.0, dy=0, x=None, anchor="mm"):
+        if a <= 0.01: return
+        xx = W // 2 if x is None else x
+        self.d.text((xx, y + dy), s, font=F(font, size), fill=color + (int(255 * a),), anchor=anchor)
+    def glitch(self, s, y, size, color, a=1.0, t=0.0, strength=1.0, x=None):
+        if a <= 0.01: return
+        xx = W // 2 if x is None else x
+        g = strength * (1 if (int(t * 12) % 5 == 0) else 0.25)
+        f = F(BOLD, size)
+        self.d.text((xx - 7 * g, y), s, font=f, fill=RED + (int(170 * a * min(1, g)),), anchor="mm")
+        self.d.text((xx + 7 * g, y), s, font=f, fill=CYAN + (int(170 * a * min(1, g)),), anchor="mm")
+        self.d.text((xx, y), s, font=f, fill=color + (int(255 * a),), anchor="mm")
+    def glow(self, s, y, size, color, a=1.0, dy=0, scale=1.0, blur=26, x=None):
+        if a <= 0.01: return
+        f = F(BOLD, size); l, t_, r, b = f.getbbox(s)
+        w, h = r - l + blur * 4, b - t_ + blur * 4
+        lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(lay).text((w / 2, h / 2), s, font=f, fill=color + (255,), anchor="mm")
+        g = lay.filter(ImageFilter.GaussianBlur(blur))
+        comb = Image.new("RGBA", (w, h), (0, 0, 0, 0)); comb.alpha_composite(g); comb.alpha_composite(g); comb.alpha_composite(lay)
+        if scale != 1.0: comb = comb.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.BILINEAR)
+        if a < 1: comb.putalpha(comb.split()[3].point(lambda v: int(v * a)))
+        xx = W / 2 if x is None else x
+        self.ov.alpha_composite(comb, (int(xx - comb.width / 2), int(y + dy - comb.height / 2)))
+    def rrect(self, box, color, a=1.0, r=36, outline=None, width=4):
+        if a <= 0.01: return
+        oc = outline + (int(255 * a),) if outline else None
+        self.d.rounded_rectangle(box, r, fill=color + (int(235 * a),), outline=oc, width=width)
+
+def pop(t, start, dur=0.55):
+    return ease((t - start) / (dur * 0.6)), (1 - back((t - start) / dur)) * 90
+
+def A(c, a): return c + (int(255 * clamp(a)),)
+
+# ---------- characters ----------
+HAIR = (128, 78, 44); HAIR_HI = (170, 110, 66); EYE = (60, 34, 22); BLUSH = (246, 150, 160)
+
+def sara(fr, cx, cy, a=1.0, expr="smile", phone=True, s=1.0, t=0.0, finger=0.0, shake=0.0):
+    """Cute flat character. cx,cy = neck point. Returns phone screen box."""
+    d = fr.d
+    if a <= 0.01: return None
+    cy = cy + 4 * math.sin(t * 2.2)
+    hx, hy, hr = cx, cy - 118*s, 108*s
+    # long back hair
+    d.ellipse([hx - hr*1.18, hy - hr*1.12, hx + hr*1.18, hy + hr*0.9], fill=A(HAIR, a))
+    d.rounded_rectangle([hx - hr*1.18, hy - hr*0.2, hx + hr*1.18, cy + 90*s], int(60*s), fill=A(HAIR, a))
+    # body + collar
+    d.rounded_rectangle([cx - 128*s, cy + 8*s, cx + 128*s, cy + 320*s], int(95*s), fill=A(SHIRT, a))
+    d.polygon([(cx - 40*s, cy + 10*s), (cx, cy + 55*s), (cx + 40*s, cy + 10*s)], fill=A(WHITE, a))
+    d.rounded_rectangle([cx - 20*s, cy - 25*s, cx + 20*s, cy + 22*s], 10, fill=A(SKIN, a))
+    # head
+    d.ellipse([hx - hr, hy - hr, hx + hr, hy + hr], fill=A(SKIN, a))
+    # fringe (swept bangs)
+    pts = []
+    for k in range(0, 21):
+        ang = math.radians(195 + k * 7.5)
+        pts.append((hx + math.cos(ang) * hr * 1.06, hy + math.sin(ang) * hr * 1.06))
+    pts += [(hx + hr*0.98, hy - hr*0.05), (hx + hr*0.62, hy - hr*0.42), (hx + hr*0.25, hy - hr*0.30),
+            (hx - hr*0.05, hy - hr*0.52), (hx - hr*0.45, hy - hr*0.34), (hx - hr*0.98, hy - hr*0.05)]
+    d.polygon(pts, fill=A(HAIR, a))
+    d.arc([hx - hr*0.75, hy - hr*0.98, hx + hr*0.2, hy - hr*0.35], 200, 280, fill=A(HAIR_HI, a), width=int(9*s))
+    # hair clip
+    d.rounded_rectangle([hx + hr*0.45, hy - hr*0.78, hx + hr*0.85, hy - hr*0.62], int(8*s), fill=A(GREEN, a))
+    # eyes
+    ey = hy + hr*0.12
+    blink = (int(t * 10) % 37 == 0) and expr != "shock"
+    for side in (-1, 1):
+        ex = hx + side * hr * 0.38
+        if blink:
+            d.arc([ex - 16*s, ey - 10*s, ex + 16*s, ey + 10*s], 20, 160, fill=A(EYE, a), width=int(5*s))
+            continue
+        ew, eh = (19*s, 25*s) if expr != "shock" else (22*s, 28*s)
+        d.ellipse([ex - ew, ey - eh, ex + ew, ey + eh], fill=A(EYE, a))
+        d.ellipse([ex - ew*0.15, ey - eh*0.72, ex + ew*0.55, ey - eh*0.05], fill=A(WHITE, a))
+        d.ellipse([ex - ew*0.6, ey + eh*0.25, ex - ew*0.2, ey + eh*0.58], fill=A(WHITE, a))
+        # lash
+        ox = ex + side * ew * 0.85
+        d.line([(ox, ey - eh*0.55), (ox + side * 12*s, ey - eh*0.9)], fill=A(EYE, a), width=int(5*s))
+        # brows
+        by = ey - eh - 18*s
+        if expr == "shock":
+            d.line([(ex - 18*s, by - 10*s), (ex + 18*s, by - 14*s)], fill=A(HAIR, a), width=int(6*s))
+        elif expr == "worry":
+            d.line([(ex - side*18*s, by - 2*s), (ex + side*18*s, by + 8*s)][::1], fill=A(HAIR, a), width=int(6*s))
+    # blush
+    for side in (-1, 1):
+        bx = hx + side * hr * 0.62
+        d.ellipse([bx - 20*s, ey + 30*s, bx + 20*s, ey + 44*s], fill=A(BLUSH, a))
+    # mouth
+    my = hy + hr*0.55
+    if expr == "shock":
+        d.ellipse([hx - 14*s, my - 14*s, hx + 14*s, my + 16*s], fill=A((110, 40, 50), a))
+    elif expr == "worry":
+        d.arc([hx - 16*s, my, hx + 16*s, my + 20*s], 200, 340, fill=A((110, 40, 50), a), width=int(5*s))
+    else:
+        d.pieslice([hx - 18*s, my - 14*s, hx + 18*s, my + 14*s], 0, 180, fill=A((150, 50, 60), a))
+    box = None
+    if phone:
+        px, py = cx + 175*s + shake, cy + 60*s
+        d.line([(cx + 100*s, cy + 70*s), (px - 20*s, py + 90*s)], fill=A(SHIRT, a), width=int(46*s))
+        box = [px - 70*s, py - 120*s, px + 70*s, py + 120*s]
+        d.rounded_rectangle(box, int(22*s), fill=A((15, 20, 30), a), outline=A(CYAN, a), width=int(5*s))
+        d.ellipse([px - 40*s, py + 80*s, px + 0*s, py + 120*s], fill=A(SKIN, a))
+        if finger > 0:
+            fx = cx - 60*s + (px - (cx - 60*s)) * finger * 0.92
+            fy = cy + 160*s + (py - (cy + 160*s)) * finger * 0.95
+            d.line([(cx - 90*s, cy + 80*s), (fx, fy)], fill=A(SHIRT, a), width=int(42*s))
+            d.ellipse([fx - 26*s, fy - 26*s, fx + 26*s, fy + 26*s], fill=A(SKIN, a))
+    return box
+
+def hacker(fr, cx, cy, a=1.0, t=0.0, s=1.0):
+    d = fr.d
+    if a <= 0.01: return
+    d.pieslice([cx - 170*s, cy - 200*s, cx + 170*s, cy + 140*s], 180, 360, fill=A((28, 30, 42), a))
+    d.rounded_rectangle([cx - 170*s, cy - 40*s, cx + 170*s, cy + 330*s], int(70*s), fill=A((28, 30, 42), a))
+    d.ellipse([cx - 95*s, cy - 140*s, cx + 95*s, cy + 40*s], fill=A((5, 5, 10), a))
+    glow = 0.7 + 0.3 * math.sin(t * 8)
+    for ex in (-38, 38):
+        d.ellipse([cx + ex*s - 16*s, cy - 60*s, cx + ex*s + 16*s, cy - 44*s], fill=A(RED, a * glow))
+    # laptop
+    d.polygon([(cx - 200*s, cy + 170*s), (cx + 200*s, cy + 170*s), (cx + 240*s, cy + 230*s), (cx - 240*s, cy + 230*s)], fill=A((60, 66, 80), a))
+    d.rounded_rectangle([cx - 190*s, cy + 20*s, cx + 190*s, cy + 172*s], 12, fill=A((10, 30, 20), a), outline=A(GREEN, a), width=4)
+    for i in range(5):
+        w = (60 + (i * 53 + int(t * 9) * 17) % 230) * s
+        d.line([(cx - 165*s, cy + 45*s + i * 25*s), (cx - 165*s + w, cy + 45*s + i * 25*s)], fill=A(GREEN, a * 0.9), width=6)
+
+def icon(fr, kind, x, y, r, a):
+    d = fr.d
+    d.ellipse([x - r, y - r, x + r, y + r], fill=A((18, 34, 48), a), outline=A(CYAN, a), width=4)
+    k = r * 0.5
+    if kind == "bank":
+        d.polygon([(x - k, y - k*0.3), (x, y - k*0.95), (x + k, y - k*0.3)], fill=A(GOLD, a))
+        for dx in (-0.65, 0, 0.65):
+            d.rectangle([x + dx*k - k*0.13, y - k*0.25, x + dx*k + k*0.13, y + k*0.55], fill=A(GOLD, a))
+        d.rectangle([x - k, y + k*0.6, x + k, y + k*0.8], fill=A(GOLD, a))
+    elif kind == "photo":
+        d.rounded_rectangle([x - k, y - k*0.75, x + k, y + k*0.75], 8, outline=A(GREEN, a), width=5)
+        d.polygon([(x - k*0.8, y + k*0.6), (x - k*0.2, y - k*0.15), (x + k*0.3, y + k*0.6)], fill=A(GREEN, a))
+        d.ellipse([x + k*0.35, y - k*0.55, x + k*0.7, y - k*0.2], fill=A(GOLD, a))
+    elif kind == "chat":
+        d.rounded_rectangle([x - k, y - k*0.75, x + k, y + k*0.45], 14, fill=A(CYAN, a))
+        d.polygon([(x - k*0.5, y + k*0.4), (x - k*0.75, y + k*0.9), (x - k*0.05, y + k*0.4)], fill=A(CYAN, a))
+        for dx in (-0.5, 0, 0.5):
+            d.ellipse([x + dx*k - 6, y - k*0.15 - 6, x + dx*k + 6, y - k*0.15 + 6], fill=A(BG, a))
+
+def shield(fr, cx, cy, r, a, prog=1.0, color=GREEN):
+    d = fr.d
+    pts = [(cx, cy - r), (cx + r*0.85, cy - r*0.62), (cx + r*0.78, cy + r*0.25), (cx, cy + r), (cx - r*0.78, cy + r*0.25), (cx - r*0.85, cy - r*0.62)]
+    n = len(pts)
+    segs = prog * n
+    for i in range(n):
+        u = clamp(segs - i)
+        if u <= 0: break
+        p0, p1 = pts[i], pts[(i + 1) % n]
+        d.line([p0, (p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u)], fill=A(color, a), width=10)
+
+
+def lock(fr, cx, cy, s, a, shut=1.0, color=GREEN):
+    d = fr.d; lift = 18 * s * (1 - shut)
+    d.arc([cx - 30*s, cy - 46*s - lift, cx + 30*s, cy + 14*s - lift], 180, 360, fill=A(color, a), width=int(9*s))
+    d.line([(cx + 30*s, cy - 16*s - lift), (cx + 30*s, cy - 6*s)], fill=A(color, a), width=int(9*s))
+    d.line([(cx - 30*s, cy - 16*s - lift), (cx - 30*s, cy - 6*s)], fill=A(color, a), width=int(9*s))
+    d.rounded_rectangle([cx - 45*s, cy - 12*s, cx + 45*s, cy + 55*s], int(10*s), fill=A(color, a))
+
+def tag(fr, t, s, col=GREEN, y=250):
+    p, dy = pop(t, 0.0)
+    f = F(MONO, 34); w = fr.d.textlength(s, font=f)
+    fr.rrect([W/2 - w/2 - 30, y - 32 + dy, W/2 + w/2 + 30, y + 32 + dy], (6, 30, 20), p, r=10, outline=col, width=3)
+    fr.text(s, y, 34, col, MONO, p, dy)
+

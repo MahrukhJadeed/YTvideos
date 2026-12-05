@@ -1,0 +1,63 @@
+# CyRukh — channel plan and video guide
+
+Channel: **CyRukh** ("your direction in cyber"), run by Mahrukh (MI), a cybersecurity
+professional with an SQA and penetration-testing background. Audience: everyday phone users,
+especially in Saudi Arabia, Pakistan and the Gulf. Tone: friendly, clear, no jargon, no
+fear-mongering. Every video must teach something accurate and useful.
+
+## Series: "Cyber Safe in 40 Seconds" (chapters)
+Recurring character **Sara** (cute flat cartoon: long brown hair, green hair clip, purple top).
+Each chapter Sara faces a new threat and her **security score** goes up (Ch2 ended at 6/10).
+Every video ends with a teaser for the next chapter and "Follow CyRukh" (voice says "Cy Rookh").
+
+| # | Topic | Key teaching points | Sara score after |
+|---|---|---|---|
+| 1 | What is cybersecurity (posted/queued) | private/correct/available; attacks trick you | 2/10 |
+| 2 | Lock your phone (queued) | 6-digit PIN + biometrics, no 1234/birthday, auto-lock, hide notifications, Find My | 6/10 |
+| 3 | The password mistake almost everyone makes | reusing passwords → one leak opens everything; long passphrases (3–4 random words); unique per account; password manager; check haveibeenpwned.com | 7/10 |
+| 4 | Two-factor authentication: your second lock | what 2FA is; authenticator app > SMS; never share OTP with anyone, even "bank staff" | 8/10 |
+| 5 | Spot a fake message (phishing) | urgency, threats, prizes; check sender; don't tap links — open the official app; report & delete | 8/10 |
+| 6 | Public Wi-Fi | fake hotspots; avoid banking on public Wi-Fi; use mobile data; check HTTPS | 8/10 |
+| 7 | App permissions | review camera/mic/location/contacts; official stores only; delete unused apps | 9/10 |
+| 8 | Why updates matter | updates patch security holes; turn on auto-update for OS and apps | 9/10 |
+| 9 | Secure your banking app | official app only, app lock, transaction alerts, never screen-share, log out on shared devices | 9/10 |
+| 10 | What the padlock (HTTPS) really means | encrypts the connection; does NOT mean the site is honest | 9/10 |
+| 11 | SIM-swap attacks | what it is; add a SIM PIN / carrier account PIN; signs your SIM was taken | 10/10 |
+| 12 | What a penetration tester does | ethical hacking, Burp Suite shown safely, how companies get tested (Mahrukh's own field) | — |
+
+After Ch12, start "Season 2" or alternate with **Fintech Decoded** (EMIs, wallets, payment apps).
+
+## How to make a new chapter (for the daily agent)
+Work in a copy of `pipeline/` (all scripts read/write the current folder; set `VID_DIR` to it).
+1. Setup: `pip install --break-system-packages kokoro-onnx soundfile`; download voice model into
+   `$TTS_DIR` (e.g. ~/tts):
+   - https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+   - https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+   Fonts used: Poppins (/usr/share/fonts/truetype/google-fonts) and DejaVu Sans Mono.
+2. Write `lines.json` (list of scenes, each a list of spoken lines). Aim 55–70 s total; hook in
+   first line; write "E-M-I" for EMI, "Cy Rookh" for CyRukh, spell numbers in words.
+   Run `TTS_SPEED=1.12 python3 tts_gen.py` → voice.wav + timing.json (prints durations).
+3. Copy `example_chapter2.py` to `chN.py` and rewrite the scene functions (one per scene; use
+   `CUES[i]` / `LINES[i]` so visuals pop in exactly when the voice says them). Reuse helpers:
+   `sara()`, `hacker()`, `phone()`, `lock()`, `shield()`, `icon()`, `glitch()`, `glow()`, `pop()`.
+4. Check frames before the full render: `python3 chN.py still <scene> <t>`; look at them; fix overlaps.
+5. Thumbnail: adapt `example_thumbnail.py` (CHAPTER badge, short question hook in big text, Sara,
+   CyRukh logo) → `Chapter N thumbnail.jpg`.
+6. Render: `python3 audio.py` (edit its per-scene sound effects if needed), render all scenes in
+   parallel (`python3 chN.py scene i`), 0.4 s intro from the thumbnail, concat, mix
+   (music 0.5, voice 1.6 with 400 ms delay, sfx 0.85, alimiter) — see commands in this guide's
+   history or the Chapter 2 build.
+7. Commit `cyber-chapter-N.mp4` + `cyber-chapter-N-thumbnail.jpg` and add a queue item
+   (status "ready") with title, description (bullet summary + hashtags), tags, pinned comment.
+
+### Render commands used for Chapter 2 (run inside the build folder)
+```
+python3 audio.py
+for i in $(seq 0 $((NSCENES-1))); do python3 chN.py scene $i & done; wait
+ffmpeg -y -framerate 30 -i "Chapter N thumbnail.jpg" -vf "format=yuv420p,loop=-1:1,trim=duration=0.4" -r 30 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p intro.mp4
+printf "file 'intro.mp4'\n" > list.txt; for i in $(seq 0 $((NSCENES-1))); do echo "file 'scene$i.mp4'" >> list.txt; done
+ffmpeg -y -f concat -safe 0 -i list.txt -c copy video.mp4
+ffmpeg -y -i music.wav -i voice.wav -i sfx.wav -filter_complex "[0]volume=0.5[m];[1]adelay=400|400,aresample=44100,volume=1.6[v];[2]volume=0.85[s];[m][v][s]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]" -map "[a]" -c:a aac -b:a 160k mix.m4a
+ffmpeg -y -i video.mp4 -i mix.m4a -map 0:v -map 1:a -c copy -shortest -movflags +faststart final.mp4
+```
+Keep files under 90 MB (Windsor limit 100 MB).
