@@ -4,13 +4,30 @@
   "items": [
     {
       "id": "cyber-ch1",
-      "status": "ready",
+      "status": "reserved",
       "file": "cyber-chapter-1.mp4",
       "thumbnail": "cyber-chapter-1-thumbnail.jpg",
       "title": "Is your phone REALLY protected? 🔒 Chapter 1: Cybersecurity basics #shorts",
       "description": "📱 Your photos. Your chats. Your bank app. Your whole life is on your phone.\nBut is it REALLY protected? 🔒\n\nChapter 1 of Cyber Safe in 40 Seconds: what cybersecurity actually means, and why most attacks don't break in, they trick you.\n\n🔐 Chapter 2 is next: the simple fix that makes your phone much harder to hack.\nFollow CyRukh so you don't miss it!\n\n#cybersecurity #phonesecurity #mobilesecurity #cybersafety #phishing #scamalert #onlinesafety #privacy #techtips #infosec #cybersecurityawareness #shorts",
-      "tags": ["cybersecurity", "phone security", "mobile security", "cyber safety", "phishing", "scam alert", "online safety", "privacy", "hacker", "how to protect your phone", "cybersecurity for beginners", "cybersecurity basics", "infosec", "CyRukh", "shorts"],
-      "pinned_comment_suggestion": "Have you ever received a fake bank SMS? Tell me below 👇"
+      "tags": [
+        "cybersecurity",
+        "phone security",
+        "mobile security",
+        "cyber safety",
+        "phishing",
+        "scam alert",
+        "online safety",
+        "privacy",
+        "hacker",
+        "how to protect your phone",
+        "cybersecurity for beginners",
+        "cybersecurity basics",
+        "infosec",
+        "CyRukh",
+        "shorts"
+      ],
+      "pinned_comment_suggestion": "Have you ever received a fake bank SMS? Tell me below 👇",
+      "note": "Posted by a one-time task in the main chat on 2026-12-06 (publish 20:00 Riyadh). Daily task: skip."
     },
     {
       "id": "cyber-ch2",
@@ -19,8 +36,26 @@
       "thumbnail": "cyber-chapter-2-thumbnail.jpg",
       "title": "Is your PIN too easy? 🔒 Chapter 2: Lock your phone the RIGHT way #shorts",
       "description": "🔒 If someone grabbed your phone right now, could they open it?\n\nChapter 2 of Cyber Safe in 40 Seconds: 4 simple steps to lock your phone down.\n✅ Use a real screen lock (6-digit PIN + fingerprint or face)\n✅ Never use 1234, 0000 or your birthday\n✅ Auto-lock in 30 seconds\n✅ Hide notification content on your lock screen\n✅ Turn on Find My / Find My Device\n\n🔐 Chapter 3 is next: the password mistake almost everyone makes.\nFollow CyRukh so you don't miss it!\n\n#cybersecurity #phonesecurity #mobilesecurity #screenlock #passcode #cybersafety #onlinesafety #privacy #techtips #iphonetips #androidtips #cybersecurityawareness #shorts",
-      "tags": ["cybersecurity", "phone security", "how to lock your phone", "screen lock", "phone PIN", "6 digit pin", "find my iphone", "find my device", "hide notifications lock screen", "mobile security", "cyber safety", "privacy", "iphone tips", "android tips", "CyRukh", "shorts"],
-      "pinned_comment_suggestion": "Be honest: is your PIN 4 digits or 6? 👇"
+      "tags": [
+        "cybersecurity",
+        "phone security",
+        "how to lock your phone",
+        "screen lock",
+        "phone PIN",
+        "6 digit pin",
+        "find my iphone",
+        "find my device",
+        "hide notifications lock screen",
+        "mobile security",
+        "cyber safety",
+        "privacy",
+        "iphone tips",
+        "android tips",
+        "CyRukh",
+        "shorts"
+      ],
+      "pinned_comment_suggestion": "Be honest: is your PIN 4 digits or 6? 👇",
+      "not_before": "2026-12-07"
     }
   ]
 }
