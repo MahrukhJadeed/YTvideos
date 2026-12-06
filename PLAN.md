@@ -6,7 +6,8 @@ especially in Saudi Arabia, Pakistan and the Gulf. Tone: friendly, clear, no jar
 fear-mongering. Every video must teach something accurate and useful.
 
 ## Series: "Cyber Safe in 40 Seconds" (chapters)
-Recurring character **Sara** (cute flat cartoon: long brown hair, green hair clip, purple top).
+Recurring character **Sara** (cute flat cartoon: long brown hair, green hair clip, purple top), the learner,
+and from Chapter 3 her mentor **CyRukh** (friendly shield-bot from the channel logo).
 Each chapter Sara faces a new threat and her **security score** goes up (Ch2 ended at 6/10).
 Every video ends with a teaser for the next chapter and "Follow CyRukh" (voice says "Cy Rookh").
 
@@ -28,6 +29,13 @@ Every video ends with a teaser for the next chapter and "Follow CyRukh" (voice s
 After Ch12, start "Season 2" or alternate with **Fintech Decoded** (EMIs, wallets, payment apps).
 
 ## Video style rules (from Chapter 3 on) — MI's requests, Dec 2026
+- **Two characters (from Ch3).** Sara is the learner: she makes the everyday mistake or asks the
+  question. **CyRukh** (the mentor: the shield-bot from the logo, `mentor()` in engine.py, voice
+  am_michael, spoken as "Cy Rookh") explains the fix. Write lines.json as a dialogue with speaker
+  prefixes ("Sara: ..." / "CyRukh: ..."); tts_gen.py gives each a separate voice + voice_<name>.wav.
+  Lip-sync: `sara(..., talk=talk("sara"))`, `mentor(..., talk=talk("cyrukh"))` — only the speaker's
+  mouth moves. Show each line in a `speech()` bubble above whoever speaks. CyRukh says the
+  teaser and "Follow Cy Rookh" at the end; Sara announces her new score.
 - **Sara talks.** The voice is Sara's voice. Whenever Sara is on screen she must speak with a
   lip-synced mouth: `sara(..., talk=talk())`. In scenes where Sara is not the main visual, show the
   small talking presenter card: `presenter(fr, tg, x, y, s)` (call it from render_frame after the

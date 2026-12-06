@@ -145,8 +145,8 @@ def background(tg, red=0.0):
 # ---------- lip-sync: mouth openness from voice.wav, one value per video frame ----------
 # Scene time t in scene i  ->  tg = sum(DURS[:i]) + t  ->  mouth(tg). The voice track and the
 # scenes share the same timeline (both are shifted by the 0.4 s intro in the final mix).
-def _mouth_track():
-    p = os.path.join(OUT, "voice.wav")
+def _mouth_track(who=None):
+    p = os.path.join(OUT, f"voice_{who}.wav" if who else "voice.wav")
     if not os.path.exists(p): return None
     import numpy as np, soundfile as sf
     a, sr = sf.read(p, dtype="float32")
@@ -161,14 +161,17 @@ def _mouth_track():
     for i in range(n): sm[i] = o[i] if i == 0 else (0.7 * o[i] + 0.3 * sm[i - 1])
     wide = np.clip((zcr - 0.04) / 0.22, 0, 1)
     return sm, wide
-MOUTH = _mouth_track()
-
-def mouth(tg):
-    """(open 0..1, wide 0..1) of the voice at global time tg; (0, 0) when silent."""
-    if MOUTH is None: return (0.0, 0.0)
+_MOUTHS = {}
+def mouth(tg, who="sara"):
+    """(open 0..1, wide 0..1) of `who`'s voice at global time tg; (0, 0) when silent.
+    Uses voice_<who>.wav (written by tts_gen.py); falls back to voice.wav for old builds."""
+    if who not in _MOUTHS:
+        _MOUTHS[who] = _mouth_track(who) or _mouth_track()
+    M = _MOUTHS[who]
+    if M is None: return (0.0, 0.0)
     k = int(round(tg * FPS))
-    if k < 0 or k >= len(MOUTH[0]): return (0.0, 0.0)
-    return (float(MOUTH[0][k]), float(MOUTH[1][k]))
+    if k < 0 or k >= len(M[0]): return (0.0, 0.0)
+    return (float(M[0][k]), float(M[1][k]))
 
 class Frame:
     def __init__(self):
@@ -384,12 +387,12 @@ def presenter(fr, tg, x=860, y=1560, s=0.62, a=1.0, t=None):
 # current global time, set by render_frame, so scenes can call talk() without knowing tg
 _NOW = [0.0]
 def set_now(tg): _NOW[0] = tg
-def talk(): return mouth(_NOW[0])
+def talk(who="sara"): return mouth(_NOW[0], who)
 
-# ---------- the CyRukh Mentor ("Cy"): friendly shield-bot from the logo ----------
+# ---------- CyRukh, the mentor: friendly shield-bot from the logo (voice says "Cy Rookh") ----------
 NAVY = (14, 24, 48)
 def mentor(fr, cx, cy, a=1.0, s=1.0, t=0.0, talk=None, mood="happy", wave=0.0):
-    """CyRukh Mentor. cx,cy = centre of the body. talk = mouth(tg) for lip-sync (glowing mouth)."""
+    """CyRukh, the mentor. cx,cy = centre of the body. talk = mouth(tg) for lip-sync (glowing mouth)."""
     d = fr.d
     if a <= 0.01: return
     op, wd = talk if talk else (0.0, 0.0)
