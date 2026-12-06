@@ -385,3 +385,80 @@ def presenter(fr, tg, x=860, y=1560, s=0.62, a=1.0, t=None):
 _NOW = [0.0]
 def set_now(tg): _NOW[0] = tg
 def talk(): return mouth(_NOW[0])
+
+# ---------- the CyRukh Mentor ("Cy"): friendly shield-bot from the logo ----------
+NAVY = (14, 24, 48)
+def mentor(fr, cx, cy, a=1.0, s=1.0, t=0.0, talk=None, mood="happy", wave=0.0):
+    """CyRukh Mentor. cx,cy = centre of the body. talk = mouth(tg) for lip-sync (glowing mouth)."""
+    d = fr.d
+    if a <= 0.01: return
+    op, wd = talk if talk else (0.0, 0.0)
+    cy = cy + 6 * s * math.sin(t * 2.0)          # gentle hover
+    # glow under (hovering)
+    d.ellipse([cx - 110*s, cy + 250*s, cx + 110*s, cy + 285*s], fill=A((0, 0, 0), a * 0.35))
+    # arms
+    for side in (-1, 1):
+        ang = -0.9 - 0.5 * math.sin(t * 9) if (side == 1 and wave > 0) else 0.5
+        ex, ey = cx + side * 150*s, cy + 40*s
+        hx, hy = ex + side * 70*s * math.cos(ang), ey + 70*s * math.sin(ang)
+        d.line([(ex, ey), (hx, hy)], fill=A(CYAN, a), width=int(18*s))
+        d.ellipse([hx - 22*s, hy - 22*s, hx + 22*s, hy + 22*s], fill=A(GREEN, a))
+    # shield body (logo shape)
+    r = 175*s
+    pts = [(cx, cy - r*1.05), (cx + r*0.92, cy - r*0.68), (cx + r*0.84, cy + r*0.28), (cx, cy + r*1.25), (cx - r*0.84, cy + r*0.28), (cx - r*0.92, cy - r*0.68)]
+    d.polygon(pts, fill=A((10, 40, 34), a), outline=A(GREEN, a), width=int(12*s))
+    inner = [(cx + (x - cx) * 0.82, cy + (y - cy) * 0.82 - 6*s) for x, y in pts]
+    d.polygon(inner, fill=A(NAVY, a))
+    # antenna: compass needle
+    nx, ny = cx, cy - r*1.05
+    d.line([(nx, ny), (nx, ny - 55*s)], fill=A(CYAN, a), width=int(8*s))
+    sw = 0.35 * math.sin(t * 1.7)
+    tipx, tipy = nx + 40*s * math.sin(sw), ny - 55*s - 40*s * math.cos(sw)
+    d.polygon([(tipx, tipy), (nx - 14*s, ny - 55*s), (nx + 14*s, ny - 55*s)], fill=A(GREEN, a))
+    d.ellipse([nx - 12*s, ny - 67*s, nx + 12*s, ny - 43*s], fill=A(CYAN, a))
+    # face screen
+    fy = cy - 40*s
+    blink = int(t * 10) % 41 == 0
+    for side in (-1, 1):
+        ex = cx + side * 58*s
+        if blink:
+            d.line([(ex - 24*s, fy), (ex + 24*s, fy)], fill=A(CYAN, a), width=int(8*s))
+        elif mood == "happy" and op < 0.08:
+            d.arc([ex - 26*s, fy - 22*s, ex + 26*s, fy + 26*s], 200, 340, fill=A(CYAN, a), width=int(10*s))
+        else:
+            d.rounded_rectangle([ex - 20*s, fy - 28*s, ex + 20*s, fy + 28*s], int(18*s), fill=A(CYAN, a))
+            d.ellipse([ex - 4*s, fy - 20*s, ex + 10*s, fy - 6*s], fill=A(WHITE, a))
+    # cheeks
+    for side in (-1, 1):
+        d.ellipse([cx + side * 100*s - 16*s, fy + 30*s, cx + side * 100*s + 16*s, fy + 44*s], fill=A((236, 72, 153), a * 0.7))
+    # mouth: glowing, lip-synced
+    my = fy + 78*s
+    if op > 0.08:
+        mw = (34 + 14 * wd) * s; mh = (8 + 40 * op) * s
+        d.rounded_rectangle([cx - mw, my - mh / 2, cx + mw, my + mh / 2], int(min(mw, mh) / 2), fill=A(GREEN, a))
+        d.rounded_rectangle([cx - mw * 0.6, my, cx + mw * 0.6, my + mh / 2 - 3*s], int(6*s), fill=A((20, 120, 80), a)) if op > 0.3 else None
+    else:
+        d.arc([cx - 36*s, my - 26*s, cx + 36*s, my + 14*s], 20, 160, fill=A(GREEN, a), width=int(9*s))
+    # chest badge: tiny compass
+    by = cy + 120*s
+    d.ellipse([cx - 26*s, by - 26*s, cx + 26*s, by + 26*s], outline=A(CYAN, a), width=int(5*s))
+    d.polygon([(cx + 14*s, by - 14*s), (cx - 4*s, by - 4*s), (cx + 4*s, by + 4*s)], fill=A(GREEN, a))
+
+def speech(fr, text, x, y, w, col=WHITE, edge=GREEN, a=1.0, tail="left", size=44):
+    """Speech bubble (caption) above a character; tail points down-left or down-right."""
+    if a <= 0.01: return
+    f = F(BOLD, size)
+    words = text.split(); lines = []; cur = ""
+    for wd_ in words:
+        tst = (cur + " " + wd_).strip()
+        if f.getlength(tst) > w - 60: lines.append(cur); cur = wd_
+        else: cur = tst
+    lines.append(cur)
+    lh = size * 1.25; hgt = lh * len(lines) + 44
+    box = [x - w / 2, y - hgt, x + w / 2, y]
+    tx = x - w / 4 if tail == "left" else x + w / 4
+    fr.d.polygon([(tx - 26, y - 4), (tx + 26, y - 4), (tx + (-30 if tail == "left" else 30), y + 40)], fill=A((16, 24, 40), a), outline=A(edge, a))
+    fr.rrect(box, (16, 24, 40), a, r=30, outline=edge, width=4)
+    fr.d.rectangle([tx - 24, y - 6, tx + 24, y - 1], fill=A((16, 24, 40), a))
+    for k, ln in enumerate(lines):
+        fr.text(ln, y - hgt + 22 + lh * (k + 0.5), size, col, BOLD, a, x=x)
