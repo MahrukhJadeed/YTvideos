@@ -4,7 +4,7 @@
   "items": [
     {
       "id": "cyber-ch1",
-      "status": "reserved",
+      "status": "posted",
       "file": "cyber-chapter-1.mp4",
       "thumbnail": "cyber-chapter-1-thumbnail.jpg",
       "title": "Is your phone REALLY protected? 🔒 Chapter 1: Cybersecurity basics #shorts",
@@ -27,7 +27,10 @@
         "shorts"
       ],
       "pinned_comment_suggestion": "Have you ever received a fake bank SMS? Tell me below 👇",
-      "note": "Posted by a one-time task in the main chat on 2026-12-06 (publish 20:00 Riyadh). Daily task: skip."
+      "note": "Scheduled to go public 2026-12-06 20:00 Riyadh. Today's slot is taken.",
+      "video_id": "T8Qh-j9r7Dg",
+      "url": "https://www.youtube.com/watch?v=T8Qh-j9r7Dg",
+      "posted_on": "2026-12-06"
     },
     {
       "id": "cyber-ch2",
