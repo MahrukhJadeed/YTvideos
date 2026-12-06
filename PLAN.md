@@ -27,6 +27,22 @@ Every video ends with a teaser for the next chapter and "Follow CyRukh" (voice s
 
 After Ch12, start "Season 2" or alternate with **Fintech Decoded** (EMIs, wallets, payment apps).
 
+## Video style rules (from Chapter 3 on) — MI's requests, Dec 2026
+- **Sara talks.** The voice is Sara's voice. Whenever Sara is on screen she must speak with a
+  lip-synced mouth: `sara(..., talk=talk())`. In scenes where Sara is not the main visual, show the
+  small talking presenter card: `presenter(fr, tg, x, y, s)` (call it from render_frame after the
+  scene function, as in the Chapter 2 demo: `PRESENT = {scene_index: (x, y, s)}`). Call
+  `set_now(tg)` at the top of render_frame. Sara should be visible talking in most scenes.
+- **New background every chapter.** Write a theme name to `theme.txt` in the build folder:
+  matrix, neon, ocean, sunset, midnight, circuit. Never reuse the previous chapter's theme
+  (Ch1–2 used matrix). Use the same theme in the thumbnail.
+- **Hook first.** The first spoken line and its on-screen text appear at t≈0 — no slow intro.
+- **On-screen captions** for every key line (many people watch muted).
+- **Curiosity loop + replay ending.** Promise something early ("the last tip is the one most
+  people skip") and pay it off; end on a line that loops back to the opening.
+- **Rotate hook types** across chapters: question → contrarian → list → story.
+- Check stills where the presenter card is shown to make sure it covers nothing.
+
 ## How to make a new chapter (for the daily agent)
 Work in a copy of `pipeline/` (all scripts read/write the current folder; set `VID_DIR` to it).
 1. Setup: `pip install --break-system-packages kokoro-onnx soundfile`; download voice model into

@@ -29,43 +29,146 @@ def back(t):
     t = clamp(t); c1 = 1.9; c3 = c1 + 1
     return 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2
 
-# ---------- background: grid + code rain + scanline ----------
+# ---------- backgrounds (themes) ----------
+# Pick a theme per chapter so videos don't all look the same: put the name in theme.txt in the
+# build folder (or set THEME=...). Themes: matrix, neon, ocean, sunset, midnight, circuit.
+THEMES = {
+    "matrix":   dict(base=(4, 8, 14),  glow=[(0, 70, 60), (10, 40, 80)],  accent=(52, 255, 140),  motif="rain"),
+    "neon":     dict(base=(10, 4, 22), glow=[(85, 12, 95), (22, 20, 115)], accent=(236, 72, 153), motif="hex"),
+    "ocean":    dict(base=(2, 10, 26), glow=[(0, 62, 105), (0, 92, 92)],  accent=(34, 211, 238),  motif="bubbles"),
+    "sunset":   dict(base=(22, 6, 18), glow=[(125, 45, 20), (95, 12, 75)], accent=(251, 146, 60), motif="bokeh"),
+    "midnight": dict(base=(3, 6, 24),  glow=[(22, 32, 95), (55, 22, 95)], accent=(147, 197, 253), motif="stars"),
+    "circuit":  dict(base=(4, 12, 10), glow=[(0, 62, 42), (32, 62, 0)],   accent=(163, 230, 53),  motif="circuit"),
+}
+_tf = os.path.join(OUT, "theme.txt")
+THEME = os.environ.get("THEME") or (open(_tf).read().strip() if os.path.exists(_tf) else "matrix")
+TH = THEMES.get(THEME, THEMES["matrix"])
+BG = TH["base"]; ACC = TH["accent"]
+
 random.seed(11)
-RAIN = Image.new("RGBA", (W, H * 2), (0, 0, 0, 0))
-rd = ImageDraw.Draw(RAIN); mf = F(MONO, 30)
-for col in range(0, W, 54):
-    a0 = random.randint(18, 55)
-    y = random.randint(0, H * 2)
-    for j in range(80):
-        ch = random.choice("01ABCDEF<>/{}#$%&*")
-        yy = (y + j * 40) % (H * 2)
-        rd.text((col + 8, yy), ch, font=mf, fill=GREEN + (a0 if j % 7 else a0 + 40,))
+GLOWB = Image.new("RGB", (216, 384), BG)
+gdd = ImageDraw.Draw(GLOWB)
+gdd.ellipse([-60, -40, 140, 160], fill=TH["glow"][0]); gdd.ellipse([90, 230, 290, 430], fill=TH["glow"][1])
+GLOWB = GLOWB.filter(ImageFilter.GaussianBlur(40)).resize((W, H), Image.BILINEAR).convert("RGBA")
 GRID = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 gd = ImageDraw.Draw(GRID)
-for x in range(0, W, 90): gd.line([(x, 0), (x, H)], fill=(52, 255, 140, 9), width=2)
-for y in range(0, H, 90): gd.line([(0, y), (W, y)], fill=(52, 255, 140, 9), width=2)
+for x in range(0, W, 90): gd.line([(x, 0), (x, H)], fill=ACC + (9,), width=2)
+for y in range(0, H, 90): gd.line([(0, y), (W, y)], fill=ACC + (9,), width=2)
 VIG = Image.new("L", (W, H), 0)
 vd = ImageDraw.Draw(VIG); vd.ellipse([-300, -200, W + 300, H + 200], fill=255)
 VIG = VIG.filter(ImageFilter.GaussianBlur(220))
 REDV = Image.new("RGBA", (W, H), RED + (0,))
 REDV.putalpha(VIG.point(lambda v: int((255 - v) * 0.75)))
-GLOWB = Image.new("RGB", (216, 384), BG)
-gdd = ImageDraw.Draw(GLOWB)
-gdd.ellipse([-60, -40, 140, 160], fill=(0, 70, 60)); gdd.ellipse([90, 230, 290, 430], fill=(10, 40, 80))
-GLOWB = GLOWB.filter(ImageFilter.GaussianBlur(40)).resize((W, H), Image.BILINEAR).convert("RGBA")
+
+MOTIF = TH["motif"]
+LAYER = Image.new("RGBA", (W, H * 2), (0, 0, 0, 0)); ld = ImageDraw.Draw(LAYER)
+PARTS = []
+if MOTIF == "rain":
+    mf = F(MONO, 30)
+    for col in range(0, W, 54):
+        a0 = random.randint(18, 55); y = random.randint(0, H * 2)
+        for j in range(80):
+            yy = (y + j * 40) % (H * 2)
+            ld.text((col + 8, yy), random.choice("01ABCDEF<>/{}#$%&*"), font=mf, fill=ACC + (a0 if j % 7 else a0 + 40,))
+elif MOTIF == "hex":
+    r = 70; hh = r * math.sqrt(3)
+    for row in range(int(H * 2 / hh) + 2):
+        for col in range(int(W / (r * 1.5)) + 2):
+            cx = col * r * 1.5; cy = row * hh + (hh / 2 if col % 2 else 0)
+            al = random.choice([10, 14, 18, 40]) if random.random() < 0.9 else 70
+            ld.polygon([(cx + r * 0.92 * math.cos(math.radians(60 * k)), cy + r * 0.92 * math.sin(math.radians(60 * k))) for k in range(6)], outline=ACC + (al,), width=2)
+elif MOTIF == "bokeh":
+    for _ in range(26):
+        x, y, r = random.randint(0, W), random.randint(0, H * 2), random.randint(40, 150)
+        c = random.choice([ACC, (236, 72, 153), GOLD])
+        ld.ellipse([x - r, y - r, x + r, y + r], fill=c + (random.randint(14, 34),))
+    LAYER = LAYER.filter(ImageFilter.GaussianBlur(14))
+elif MOTIF == "stars":
+    pts = [(random.randint(0, W), random.randint(0, H * 2)) for _ in range(70)]
+    for i, p in enumerate(pts):
+        for q in pts[i + 1:]:
+            if math.dist(p, q) < 230: ld.line([p, q], fill=ACC + (22,), width=2)
+    for p in pts: ld.ellipse([p[0] - 4, p[1] - 4, p[0] + 4, p[1] + 4], fill=ACC + (90,))
+    for _ in range(260):
+        x, y = random.randint(0, W), random.randint(0, H * 2); ld.point((x, y), fill=(255, 255, 255, random.randint(40, 140)))
+    PARTS = [(random.randint(0, W), random.randint(0, H), random.random() * 6.28) for _ in range(30)]
+elif MOTIF == "circuit":
+    for _ in range(46):
+        x, y = random.randrange(0, W, 45), random.randrange(0, H * 2, 45)
+        path = [(x, y)]
+        for _ in range(random.randint(2, 5)):
+            if random.random() < 0.5: x += random.choice([-1, 1]) * random.randint(2, 7) * 45
+            else: y += random.choice([-1, 1]) * random.randint(2, 7) * 45
+            path.append((x, y))
+        ld.line(path, fill=ACC + (34,), width=3, joint="curve")
+        for p in (path[0], path[-1]): ld.ellipse([p[0] - 8, p[1] - 8, p[0] + 8, p[1] + 8], outline=ACC + (70,), width=3)
+        PARTS.append(path)
+elif MOTIF == "bubbles":
+    PARTS = [(random.randint(0, W), random.random() * H, random.randint(6, 26), random.uniform(40, 110), random.random() * 6.28) for _ in range(38)]
+SPEED = {"rain": 90, "hex": 22, "bokeh": 30, "stars": 10, "circuit": 14, "bubbles": 0}[MOTIF]
 
 def background(tg, red=0.0):
     im = GLOWB.copy()
-    off = int((tg * 90) % H)
-    im.alpha_composite(RAIN.crop((0, H - off, W, 2 * H - off)))
+    if MOTIF != "bubbles":
+        off = int((tg * SPEED) % H)
+        im.alpha_composite(LAYER.crop((0, H - off, W, 2 * H - off)))
     im.alpha_composite(GRID)
     d = ImageDraw.Draw(im)
+    if MOTIF == "bubbles":
+        for x, y0, r, sp, ph in PARTS:
+            y = (y0 - tg * sp) % (H + 80) - 40; xx = x + 18 * math.sin(tg * 1.3 + ph)
+            d.ellipse([xx - r, y - r, xx + r, y + r], outline=ACC + (60,), width=3)
+            d.ellipse([xx - r * 0.45, y - r * 0.55, xx - r * 0.1, y - r * 0.2], fill=(255, 255, 255, 50))
+    elif MOTIF == "stars":
+        for x, y, ph in PARTS:
+            tw = 0.5 + 0.5 * math.sin(tg * 3 + ph); r = 2 + 3 * tw
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(60 + 150 * tw)))
+    elif MOTIF == "circuit":
+        off = int((tg * SPEED) % H)
+        for k, path in enumerate(PARTS[:24]):
+            segs = list(zip(path, path[1:])); L = sum(math.dist(a, b) for a, b in segs) or 1
+            u = ((tg * 220 + k * 137) % L)
+            for a, b in segs:
+                s_ = math.dist(a, b)
+                if u <= s_:
+                    px = a[0] + (b[0] - a[0]) * u / max(s_, 1); py = a[1] + (b[1] - a[1]) * u / max(s_, 1) - (H - off)
+                    if -20 < py < H + 20: d.ellipse([px - 7, py - 7, px + 7, py + 7], fill=ACC + (200,))
+                    break
+                u -= s_
     sy = int((tg * 420) % (H + 200)) - 100
-    d.rectangle([0, sy, W, sy + 3], fill=GREEN + (40,))
+    d.rectangle([0, sy, W, sy + 3], fill=ACC + (40,))
     if red > 0:
         rv = REDV.copy(); rv.putalpha(REDV.split()[3].point(lambda v: int(v * red)))
         im.alpha_composite(rv)
     return im
+
+# ---------- lip-sync: mouth openness from voice.wav, one value per video frame ----------
+# Scene time t in scene i  ->  tg = sum(DURS[:i]) + t  ->  mouth(tg). The voice track and the
+# scenes share the same timeline (both are shifted by the 0.4 s intro in the final mix).
+def _mouth_track():
+    p = os.path.join(OUT, "voice.wav")
+    if not os.path.exists(p): return None
+    import numpy as np, soundfile as sf
+    a, sr = sf.read(p, dtype="float32")
+    if a.ndim > 1: a = a.mean(1)
+    hop = sr // FPS; n = len(a) // hop
+    fr_ = a[: n * hop].reshape(n, hop)
+    rms = np.sqrt((fr_ ** 2).mean(1))
+    zcr = (np.abs(np.diff(np.sign(fr_), axis=1)) > 0).mean(1)
+    ref = np.percentile(rms[rms > 1e-4], 92) if (rms > 1e-4).any() else 1.0
+    o = np.clip((rms / ref - 0.07) / 0.85, 0, 1) ** 0.8
+    sm = np.zeros_like(o)
+    for i in range(n): sm[i] = o[i] if i == 0 else (0.7 * o[i] + 0.3 * sm[i - 1])
+    wide = np.clip((zcr - 0.04) / 0.22, 0, 1)
+    return sm, wide
+MOUTH = _mouth_track()
+
+def mouth(tg):
+    """(open 0..1, wide 0..1) of the voice at global time tg; (0, 0) when silent."""
+    if MOUTH is None: return (0.0, 0.0)
+    k = int(round(tg * FPS))
+    if k < 0 or k >= len(MOUTH[0]): return (0.0, 0.0)
+    return (float(MOUTH[0][k]), float(MOUTH[1][k]))
 
 class Frame:
     def __init__(self):
@@ -107,12 +210,14 @@ def A(c, a): return c + (int(255 * clamp(a)),)
 # ---------- characters ----------
 HAIR = (128, 78, 44); HAIR_HI = (170, 110, 66); EYE = (60, 34, 22); BLUSH = (246, 150, 160)
 
-def sara(fr, cx, cy, a=1.0, expr="smile", phone=True, s=1.0, t=0.0, finger=0.0, shake=0.0):
-    """Cute flat character. cx,cy = neck point. Returns phone screen box."""
+def sara(fr, cx, cy, a=1.0, expr="smile", phone=True, s=1.0, t=0.0, finger=0.0, shake=0.0, talk=None):
+    """Cute flat character. cx,cy = neck point. Returns phone screen box.
+    talk = mouth(tg) makes her speak in sync with the voice (mouth, head bob, brows)."""
+    op, wd = talk if talk else (0.0, 0.0)
     d = fr.d
     if a <= 0.01: return None
     cy = cy + 4 * math.sin(t * 2.2)
-    hx, hy, hr = cx, cy - 118*s, 108*s
+    hx, hy, hr = cx, cy - 118*s - 6*s*op, 108*s
     # long back hair
     d.ellipse([hx - hr*1.18, hy - hr*1.12, hx + hr*1.18, hy + hr*0.9], fill=A(HAIR, a))
     d.rounded_rectangle([hx - hr*1.18, hy - hr*0.2, hx + hr*1.18, cy + 90*s], int(60*s), fill=A(HAIR, a))
@@ -160,7 +265,21 @@ def sara(fr, cx, cy, a=1.0, expr="smile", phone=True, s=1.0, t=0.0, finger=0.0, 
         d.ellipse([bx - 20*s, ey + 30*s, bx + 20*s, ey + 44*s], fill=A(BLUSH, a))
     # mouth
     my = hy + hr*0.55
-    if expr == "shock":
+    if talk and expr != "shock":
+        # talking brows lift a little with loud syllables
+        for side in (-1, 1):
+            bx = hx + side * hr * 0.38; by = ey - 25*s - 22*s - 7*s*op
+            d.arc([bx - 20*s, by - 6*s, bx + 20*s, by + 14*s], 200, 340, fill=A(HAIR, a), width=int(6*s))
+        if op > 0.08:
+            mw = (15 + 9 * wd - 3 * op) * s; mh = (6 + 26 * op) * s
+            box_m = [hx - mw, my - mh * 0.3, hx + mw, my + mh * 0.7]
+            d.ellipse(box_m, fill=A((96, 28, 40), a))
+            if op > 0.25:
+                d.chord([hx - mw * 0.8, my - mh * 0.3, hx + mw * 0.8, my + mh * 0.25], 180, 360, fill=A(WHITE, a))
+                d.chord([hx - mw * 0.6, my + mh * 0.1, hx + mw * 0.6, my + mh * 0.7], 0, 180, fill=A((236, 110, 125), a))
+        else:
+            d.arc([hx - 15*s, my - 8*s, hx + 15*s, my + 8*s], 15, 165, fill=A((150, 50, 60), a), width=int(5*s))
+    elif expr == "shock":
         d.ellipse([hx - 14*s, my - 14*s, hx + 14*s, my + 16*s], fill=A((110, 40, 50), a))
     elif expr == "worry":
         d.arc([hx - 16*s, my, hx + 16*s, my + 20*s], 200, 340, fill=A((110, 40, 50), a), width=int(5*s))
@@ -240,3 +359,29 @@ def tag(fr, t, s, col=GREEN, y=250):
     fr.rrect([W/2 - w/2 - 30, y - 32 + dy, W/2 + w/2 + 30, y + 32 + dy], (6, 30, 20), p, r=10, outline=col, width=3)
     fr.text(s, y, 34, col, MONO, p, dy)
 
+
+class _Sub:
+    def __init__(self, w, h):
+        self.ov = Image.new("RGBA", (w, h), (0, 0, 0, 0)); self.d = ImageDraw.Draw(self.ov)
+
+def presenter(fr, tg, x=860, y=1560, s=0.62, a=1.0, t=None):
+    """Small talking Sara in a card centred at (x, y), for scenes where she is not the main subject.
+    She speaks every line in sync with the voice. Card is about 470*s/0.62 px wide and 520*s/0.62 tall.
+    Check stills for overlaps before rendering."""
+    if a <= 0.01: return
+    k = s / 0.62; w, h = int(235 * k), int(260 * k)
+    sub = _Sub(2 * w, 2 * h)
+    sub.d.rounded_rectangle([0, 0, 2 * w - 1, 2 * h - 1], int(44 * k), fill=(16, 22, 38, 255))
+    sub.d.ellipse([w - int(200 * k), int(30 * k), w + int(200 * k), int(430 * k)], fill=tuple(int(c * 0.35 + 16) for c in ACC) + (255,))
+    sara(sub, w, h + int(150 * k), 1.0, "smile", False, s * 1.45, tg if t is None else t, talk=mouth(tg))
+    m = Image.new("L", (2 * w, 2 * h), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, 2 * w - 1, 2 * h - 1], int(44 * k), fill=int(255 * a))
+    sub.ov.putalpha(Image.composite(sub.ov.split()[3], Image.new("L", m.size, 0), m).point(lambda v: int(v * a)))
+    fr.ov.alpha_composite(sub.ov, (int(x - w), int(y - h)))
+    fr.d.rounded_rectangle([x - w, y - h, x + w, y + h], int(44 * k), outline=A(ACC, a), width=4)
+    fr.d.ellipse([x + w - 50 * k, y - h + 24 * k, x + w - 26 * k, y - h + 48 * k], fill=A(RED, a * (0.6 + 0.4 * math.sin(tg * 6))))
+
+# current global time, set by render_frame, so scenes can call talk() without knowing tg
+_NOW = [0.0]
+def set_now(tg): _NOW[0] = tg
+def talk(): return mouth(_NOW[0])
