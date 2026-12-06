@@ -36,6 +36,10 @@ After Ch12, start "Season 2" or alternate with **Fintech Decoded** (EMIs, wallet
   Lip-sync: `sara(..., talk=talk("sara"))`, `mentor(..., talk=talk("cyrukh"))` — only the speaker's
   mouth moves. Show each line in a `speech()` bubble above whoever speaks. CyRukh says the
   teaser and "Follow Cy Rookh" at the end; Sara announces her new score.
+- **Layout & text size (MI: "move up, text bigger").** Characters stand higher: Sara neck at about
+  y≈1060, CyRukh centre about y≈990, name labels at y≈1440 (size 46). Keep everything important
+  above y≈1500: YouTube's title and buttons cover the bottom of a Short. Speech bubbles size 54
+  (engine default), chapter tag size 40, body captions at least 50. Never go smaller.
 - **Sara talks.** The voice is Sara's voice. Whenever Sara is on screen she must speak with a
   lip-synced mouth: `sara(..., talk=talk())`. In scenes where Sara is not the main visual, show the
   small talking presenter card: `presenter(fr, tg, x, y, s)` (call it from render_frame after the

@@ -356,11 +356,11 @@ def lock(fr, cx, cy, s, a, shut=1.0, color=GREEN):
     d.line([(cx - 30*s, cy - 16*s - lift), (cx - 30*s, cy - 6*s)], fill=A(color, a), width=int(9*s))
     d.rounded_rectangle([cx - 45*s, cy - 12*s, cx + 45*s, cy + 55*s], int(10*s), fill=A(color, a))
 
-def tag(fr, t, s, col=GREEN, y=250):
+def tag(fr, t, s, col=GREEN, y=250, size=40):
     p, dy = pop(t, 0.0)
-    f = F(MONO, 34); w = fr.d.textlength(s, font=f)
-    fr.rrect([W/2 - w/2 - 30, y - 32 + dy, W/2 + w/2 + 30, y + 32 + dy], (6, 30, 20), p, r=10, outline=col, width=3)
-    fr.text(s, y, 34, col, MONO, p, dy)
+    f = F(MONO, size); w = fr.d.textlength(s, font=f)
+    fr.rrect([W/2 - w/2 - 30, y - size + dy, W/2 + w/2 + 30, y + size + dy], (6, 30, 20), p, r=10, outline=col, width=3)
+    fr.text(s, y, size, col, MONO, p, dy)
 
 
 class _Sub:
@@ -447,7 +447,7 @@ def mentor(fr, cx, cy, a=1.0, s=1.0, t=0.0, talk=None, mood="happy", wave=0.0):
     d.ellipse([cx - 26*s, by - 26*s, cx + 26*s, by + 26*s], outline=A(CYAN, a), width=int(5*s))
     d.polygon([(cx + 14*s, by - 14*s), (cx - 4*s, by - 4*s), (cx + 4*s, by + 4*s)], fill=A(GREEN, a))
 
-def speech(fr, text, x, y, w, col=WHITE, edge=GREEN, a=1.0, tail="left", size=44):
+def speech(fr, text, x, y, w, col=WHITE, edge=GREEN, a=1.0, tail="left", size=54):
     """Speech bubble (caption) above a character; tail points down-left or down-right."""
     if a <= 0.01: return
     f = F(BOLD, size)
