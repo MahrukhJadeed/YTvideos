@@ -15,7 +15,7 @@ Every video ends with a teaser for the next chapter and "Follow CyRukh" (voice s
 |---|---|---|---|
 | 1 | What is cybersecurity (posted/queued) | private/correct/available; attacks trick you | 2/10 |
 | 2 | Lock your phone (posted) | 6-digit PIN + biometrics, no 1234/birthday, auto-lock, hide notifications, Find My | 6/10 |
-| 3 | The password mistake almost everyone makes (queued; theme ocean, contrarian hook) | reusing passwords → one leak opens everything; long passphrases (3–4 random words); unique per account; password manager; check haveibeenpwned.com | 7/10 |
+| 3 | The password mistake almost everyone makes (theme ocean, contrarian hook) | reusing passwords → one leak opens everything; long passphrases (3–4 random words); unique per account; password manager; check haveibeenpwned.com | 7/10 |
 | 4 | Two-factor authentication: your second lock | what 2FA is; authenticator app > SMS; never share OTP with anyone, even "bank staff" | 8/10 |
 | 5 | Spot a fake message (phishing) | urgency, threats, prizes; check sender; don't tap links — open the official app; report & delete | 8/10 |
 | 6 | Public Wi-Fi | fake hotspots; avoid banking on public Wi-Fi; use mobile data; check HTTPS | 8/10 |
@@ -89,3 +89,46 @@ ffmpeg -y -i music.wav -i voice.wav -i sfx.wav -filter_complex "[0]volume=0.5[m]
 ffmpeg -y -i video.mp4 -i mix.m4a -map 0:v -map 1:a -c copy -shortest -movflags +faststart final.mp4
 ```
 Keep files under 90 MB (Windsor limit 100 MB).
+
+---
+# Series 2: "JMeter from Zero" (morning slot, 9:00 AM Asia/Riyadh) — MI's decisions, Dec 2026
+MI chose **JMeter** first (free/open source, so every viewer can practise; most Gulf banking job ads ask for
+JMeter and/or LoadRunner). **LoadRunner** follows after the JMeter lessons (VuGen, Controller, Load Generators,
+Analysis). MI wants to learn the tool through this series too, so lessons must be truly beginner-friendly.
+
+## Format (MI approved)
+- Every lesson = a **long horizontal tutorial, ~4–6 min** (1920x1080, category 27) **plus a 40–60 s teaser Short**
+  (1080x1920) cut from it. Morning slot alternates: day A = long lesson, day B = its teaser Short.
+- **Every Short must link its long video**: put the long video's URL in the Short's description (first lines)
+  and in its pinned comment. So the long video is posted first; the Short's queue item has
+  `"link_from": "<long item id>"` and `{LONG_URL}` placeholders that the posting job fills in.
+- Characters (MI: "human-like, like the CodeCraft reel, but our own and better"): **Rayan** (learner: curly hair,
+  cyan headphones, orange hoodie; voice am_puck) and **Noor** (mentor: plum hijab, round glasses, navy blazer with
+  orange pin; voice af_bella). Bust portraits in cards with lip-sync; active speaker's card glows.
+- Layout: a "tool screen" panel (window mock: dashboards, terminal, JMeter-style tree, browser) + key-point card +
+  two character cards + big captions + lesson progress tracker ("PART 3 OF 11"). Short layout: panel on top,
+  captions, characters below, nothing important below y≈1500.
+- Teaching style: hook story → promise ("stay till the end, the last tip...") → concept with an everyday analogy
+  → hands-on steps → quick quiz → recap → next-lesson teaser → "Subscribe to Cy Rookh". Accurate, current facts
+  (check the official JMeter user manual); never tell viewers to load test sites they don't own/have permission for.
+- Code lives in `jmeter/` (jm_engine.py = characters/layouts, tts_gen.py, jm_audio.py, thumbs.py,
+  lesson1/ = Lesson 1 script.py + lesson1.py + short1.py as the template for new lessons).
+- Spell for TTS: "J Meter", "Cy Rookh", "H T T P", numbers in words.
+
+## Lesson plan
+| # | Lesson | Key teaching points |
+|---|---|---|
+| 1 | What is performance testing + JMeter + install (posted) | free & open source (Apache); response time/throughput/error rate; load/stress/spike/soak; virtual users = threads; not a browser; Test Plan/Thread Group/Sampler/Listener; Java 17+, Binaries zip, unzip (no spaces), bin/jmeter(.bat); GUI to build, CLI to run; only test what you own |
+| 2 | Your first test plan | add Thread Group (10 users, ramp-up 10, loop 1), HTTP Request (server, path), View Results Tree + Summary Report; save .jmx; run; read green/red results; use a local demo app or your own test site |
+| 3 | Reading results | Summary/Aggregate Report; average vs median vs 90th/95th percentile; throughput; error %; why averages lie |
+| 4 | Realistic users | ramp-up, loops/duration, think time with timers (Constant / Uniform Random Timer) |
+| 5 | Assertions | Response Assertion, Duration Assertion, JSON Assertion; a 200 OK can still be wrong |
+| 6 | Recording | HTTP(S) Test Script Recorder, proxy + certificate, cleaning the recording |
+| 7 | Test data | variables, CSV Data Set Config, many users with different logins |
+| 8 | Correlation | dynamic tokens/session IDs; Regular Expression & JSON Extractors |
+| 9 | CLI + HTML report | `jmeter -n -t plan.jmx -l results.jtl -e -o report`; reading the dashboard |
+| 10 | Finding the bottleneck | reading graphs, response time vs users, server monitoring basics; then start LoadRunner season |
+
+## Queue fields for this series
+`"slot": "morning"` (cyber items are `"slot": "evening"`, default), `"kind": "long" | "short"`,
+`"link_from"` (Shorts only), `{LONG_URL}` placeholder in description and pinned comment.

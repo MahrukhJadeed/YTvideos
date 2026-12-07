@@ -30,7 +30,8 @@
       "note": "Scheduled to go public 2026-12-06 20:00 Riyadh. Today's slot is taken.",
       "video_id": "T8Qh-j9r7Dg",
       "url": "https://www.youtube.com/watch?v=T8Qh-j9r7Dg",
-      "posted_on": "2026-12-06"
+      "posted_on": "2026-12-06",
+      "slot": "evening"
     },
     {
       "id": "cyber-ch2",
@@ -62,7 +63,8 @@
       "video_id": "elItz67B6-c",
       "url": "https://www.youtube.com/watch?v=elItz67B6-c",
       "posted_on": "2026-12-07",
-      "note": "Scheduled to go public 2026-12-07 20:00 Riyadh."
+      "note": "Scheduled to go public 2026-12-07 20:00 Riyadh.",
+      "slot": "evening"
     },
     {
       "id": "cyber-ch3",
@@ -89,7 +91,66 @@
         "shorts"
       ],
       "pinned_comment_suggestion": "Be honest: how many of your accounts share the same password? 👇",
+      "not_before": "2026-12-08",
+      "slot": "evening"
+    },
+    {
+      "id": "jmeter-l1",
+      "slot": "morning",
+      "kind": "long",
+      "status": "ready",
+      "file": "jmeter-lesson-1.mp4",
+      "thumbnail": "jmeter-lesson-1-thumbnail.jpg",
+      "title": "JMeter Tutorial for Beginners: What is Performance Testing + Install JMeter | Lesson 1",
+      "description": "Your app works... but will it survive 1,000 users at once? 🚀 Lesson 1 of JMeter from Zero, a free beginner series on performance testing.\n\nApache JMeter is 100% free and open source, so anyone can learn it with this series, step by step. In this lesson:\n✅ What performance testing is (response time, throughput, error rate)\n✅ Load vs stress vs spike vs endurance (soak) tests\n✅ How JMeter works: virtual users = threads (and why it's not a browser)\n✅ The 4 building blocks: Test Plan, Thread Group, Sampler, Listener\n✅ Install JMeter: Java 17+, download the Binaries zip, unzip, run bin/jmeter\n✅ The tip most beginners miss: GUI to build, CLI mode for real load tests\n⚠️ Only load test systems you own or have written permission to test.\n\n⏱️ Chapters\n0:00 Launch day disaster\n0:15 JMeter is free & open source\n0:42 What is performance testing?\n1:05 Load, stress, spike & soak tests\n1:30 How JMeter works (virtual users)\n1:56 4 building blocks of a JMeter test\n2:24 Install: Java + download\n2:51 Install: unzip + run JMeter\n3:15 The tip most beginners miss (GUI vs CLI)\n3:39 Quick quiz\n3:52 Recap + Lesson 2\n\n📚 Next: Lesson 2, build your first test plan and run 10 virtual users.\n🔔 Subscribe to CyRukh so you don't miss it! Did JMeter open for you? Tell me in the comments.\n\n#jmeter #performancetesting #loadtesting #jmetertutorial #softwaretesting #qa #qaengineer #testautomation #apachejmeter #performancetester #learnjmeter #softwaretester",
+      "tags": [
+        "jmeter",
+        "jmeter tutorial",
+        "jmeter tutorial for beginners",
+        "apache jmeter",
+        "performance testing",
+        "load testing",
+        "what is performance testing",
+        "how to install jmeter",
+        "jmeter installation",
+        "jmeter thread group",
+        "stress testing",
+        "software testing",
+        "qa",
+        "performance testing tutorial",
+        "CyRukh"
+      ],
+      "pinned_comment_suggestion": "Did JMeter open on your computer? Reply 'YES' or tell me where you got stuck, and I'll help! 👇",
+      "category_id": "27",
       "not_before": "2026-12-08"
+    },
+    {
+      "id": "jmeter-l1-short",
+      "slot": "morning",
+      "kind": "short",
+      "link_from": "jmeter-l1",
+      "status": "ready",
+      "file": "jmeter-lesson-1-short.mp4",
+      "thumbnail": "jmeter-lesson-1-short-thumbnail.jpg",
+      "title": "JMeter in 4 blocks 🍽️ (free performance testing tool) #shorts",
+      "description": "▶️ FULL Lesson 1 (install JMeter step by step): {LONG_URL}\n\nEvery JMeter test has 4 building blocks:\n✅ Test Plan = the recipe book\n✅ Thread Group = the guests (how many users, how fast they arrive)\n✅ Sampler = the order (e.g. an HTTP request)\n✅ Listener = the waiter's notebook (time taken, failures)\n\nJMeter is free and open source: anyone can learn it with the JMeter from Zero series.\nFollow CyRukh so you don't miss Lesson 2!\n\n#jmeter #performancetesting #loadtesting #softwaretesting #qa #jmetertutorial #apachejmeter #testautomation #qaengineer #learnjmeter #shorts",
+      "tags": [
+        "jmeter",
+        "jmeter tutorial",
+        "apache jmeter",
+        "performance testing",
+        "load testing",
+        "jmeter for beginners",
+        "thread group",
+        "jmeter test plan",
+        "software testing",
+        "qa",
+        "CyRukh",
+        "shorts"
+      ],
+      "pinned_comment_suggestion": "Full Lesson 1 (install JMeter, step by step) 👉 {LONG_URL}",
+      "category_id": "27",
+      "not_before": "2026-12-09"
     }
   ]
 }
