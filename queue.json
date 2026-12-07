@@ -63,6 +63,33 @@
       "url": "https://www.youtube.com/watch?v=elItz67B6-c",
       "posted_on": "2026-12-07",
       "note": "Scheduled to go public 2026-12-07 20:00 Riyadh."
+    },
+    {
+      "id": "cyber-ch3",
+      "status": "ready",
+      "file": "cyber-chapter-3.mp4",
+      "thumbnail": "cyber-chapter-3-thumbnail.jpg",
+      "title": "Do you use the SAME password everywhere? 🔑 Chapter 3: The password mistake #shorts",
+      "description": "🔑 Your password is strong... but do you use it everywhere?\n\nChapter 3 of Cyber Safe in 40 Seconds: why reusing one password is risky, and 3 simple fixes.\n✅ Why reuse is risky: when one site gets hacked, attackers try the same login on your other accounts\n✅ Fix 1: make it long, 3 or 4 random words (a passphrase)\n✅ Fix 2: a different password for every account, with a password manager to remember them\n✅ Fix 3: check your email at haveibeenpwned.com and change any leaked password everywhere you used it, email and banking first\n\n🔐 Chapter 4 is next: the second lock that stops thieves, even when they know your password.\nFollow CyRukh so you don't miss it!\n\n#cybersecurity #passwords #passwordsecurity #passwordmanager #databreach #cybersafety #onlinesafety #privacy #techtips #infosec #cybersecurityawareness #shorts",
+      "tags": [
+        "cybersecurity",
+        "password security",
+        "password reuse",
+        "strong password",
+        "passphrase",
+        "password manager",
+        "data breach",
+        "have i been pwned",
+        "how to make a strong password",
+        "online safety",
+        "cyber safety",
+        "cybersecurity for beginners",
+        "privacy",
+        "CyRukh",
+        "shorts"
+      ],
+      "pinned_comment_suggestion": "Be honest: how many of your accounts share the same password? 👇",
+      "not_before": "2026-12-08"
     }
   ]
 }

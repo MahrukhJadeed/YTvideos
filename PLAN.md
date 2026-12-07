@@ -14,8 +14,8 @@ Every video ends with a teaser for the next chapter and "Follow CyRukh" (voice s
 | # | Topic | Key teaching points | Sara score after |
 |---|---|---|---|
 | 1 | What is cybersecurity (posted/queued) | private/correct/available; attacks trick you | 2/10 |
-| 2 | Lock your phone (queued) | 6-digit PIN + biometrics, no 1234/birthday, auto-lock, hide notifications, Find My | 6/10 |
-| 3 | The password mistake almost everyone makes | reusing passwords → one leak opens everything; long passphrases (3–4 random words); unique per account; password manager; check haveibeenpwned.com | 7/10 |
+| 2 | Lock your phone (posted) | 6-digit PIN + biometrics, no 1234/birthday, auto-lock, hide notifications, Find My | 6/10 |
+| 3 | The password mistake almost everyone makes (queued; theme ocean, contrarian hook) | reusing passwords → one leak opens everything; long passphrases (3–4 random words); unique per account; password manager; check haveibeenpwned.com | 7/10 |
 | 4 | Two-factor authentication: your second lock | what 2FA is; authenticator app > SMS; never share OTP with anyone, even "bank staff" | 8/10 |
 | 5 | Spot a fake message (phishing) | urgency, threats, prizes; check sender; don't tap links — open the official app; report & delete | 8/10 |
 | 6 | Public Wi-Fi | fake hotspots; avoid banking on public Wi-Fi; use mobile data; check HTTPS | 8/10 |
