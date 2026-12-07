@@ -22,8 +22,8 @@ BG = (11, 12, 18); PANEL = (22, 24, 34); CARD = (28, 31, 44); LINE = (52, 58, 78
 ORANGE = (255, 138, 52); CYAN = (56, 210, 240); GREEN = (64, 222, 128); RED = (255, 84, 96)
 GOLD = (255, 200, 60); WHITE = (255, 255, 255); MUTED = (150, 158, 180); PURPLE = (176, 130, 255)
 OUTL = (18, 16, 24)
-SPK_COL = {"noor": PURPLE, "rayan": ORANGE}
-SPK_NAME = {"noor": "NOOR", "rayan": "RAYAN"}
+SPK_COL = {"cyrukh": PURPLE, "rayan": ORANGE}
+SPK_NAME = {"cyrukh": "CYRUKH", "rayan": "RAYAN"}
 
 T = json.load(open(os.path.join(OUT, "timing.json")))
 CUES, DURS, LINES, SPK = T["cues"], T["durs"], T["lines"], T["speakers"]
@@ -175,42 +175,60 @@ def rayan(c, cx, cy, s, tg, talk=(0, 0), look=0.0):
     d.arc([hx - 10*s, hy + 36*s, hx + 10*s, hy + 56*s], 300, 60, fill=A((150, 90, 60), 1), width=int(4*s))
     _mouth(d, hx, hy + 76*s, s, op, wd)
 
-def noor(c, cx, cy, s, tg, talk=(0, 0), look=0.0):
-    """Noor, the mentor: plum hijab, round glasses, navy blazer with an orange pin. cx,cy = bottom-centre of bust."""
+def cyrukh(c, cx, cy, s, tg, talk=(0, 0), look=0.0):
+    """CyRukh, the mentor (named after the channel; spoken "Cy Rookh"): cute girl, soft plum hijab with a green
+    CyRukh pin, big sparkly eyes with lashes, rosy cheeks, navy blazer. cx,cy = bottom-centre of bust."""
     d = c.d; op, wd = talk; bob = 3 * s * math.sin(tg * 1.8 + 1) - 5 * s * op
-    SK = (236, 194, 164); HJ = (120, 56, 120); HJD = (92, 40, 94); NV = (34, 48, 92)
-    # hijab drape behind
-    d.rounded_rectangle([cx - 140*s, cy - 330*s + bob, cx + 140*s, cy - 110*s], int(110*s), fill=A(HJD, 1), outline=A(OUTL, 1), width=int(6*s))
-    # blazer + shirt
-    d.rounded_rectangle([cx - 178*s, cy - 170*s, cx + 178*s, cy + 60*s], int(90*s), fill=A(NV, 1), outline=A(OUTL, 1), width=int(7*s))
-    d.polygon([(cx - 60*s, cy - 170*s), (cx, cy - 40*s), (cx + 60*s, cy - 170*s)], fill=A((236, 238, 246), 1), outline=A(OUTL, 1))
+    SK = (244, 206, 180); HJ = (150, 78, 150); HJD = (118, 56, 120); HJL = (182, 112, 182); NV = (38, 52, 100)
+    # hijab drape behind shoulders
+    d.rounded_rectangle([cx - 150*s, cy - 320*s + bob, cx + 150*s, cy - 100*s], int(120*s), fill=A(HJD, 1), outline=A(OUTL, 1), width=int(6*s))
+    # blazer + top
+    d.rounded_rectangle([cx - 176*s, cy - 160*s, cx + 176*s, cy + 60*s], int(95*s), fill=A(NV, 1), outline=A(OUTL, 1), width=int(7*s))
+    d.polygon([(cx - 56*s, cy - 160*s), (cx, cy - 50*s), (cx + 56*s, cy - 160*s)], fill=A((250, 236, 242), 1), outline=A(OUTL, 1))
     for side in (-1, 1):
-        d.polygon([(cx + side * 60*s, cy - 168*s), (cx + side * 8*s, cy - 40*s), (cx + side * 110*s, cy - 110*s)], fill=A((48, 66, 122), 1), outline=A(OUTL, 1))
-    d.ellipse([cx + 92*s, cy - 96*s, cx + 122*s, cy - 66*s], fill=A(ORANGE, 1), outline=A(OUTL, 1), width=int(3*s))
-    # hijab front (around face, down to chest)
+        d.polygon([(cx + side * 56*s, cy - 158*s), (cx + side * 8*s, cy - 50*s), (cx + side * 108*s, cy - 104*s)], fill=A((52, 70, 128), 1), outline=A(OUTL, 1))
+    # hijab: round, soft, framing the face, flowing to the chest
     hx, hy = cx, cy - 300*s + bob
-    d.ellipse([hx - 125*s, hy - 132*s, hx + 125*s, hy + 140*s], fill=A(HJ, 1), outline=A(OUTL, 1), width=int(7*s))
-    d.polygon([(hx - 100*s, hy + 60*s), (hx + 100*s, hy + 60*s), (hx + 70*s, cy - 140*s), (hx - 70*s, cy - 140*s)], fill=A(HJ, 1))
-    d.arc([hx - 125*s, hy - 132*s, hx + 125*s, hy + 140*s], 20, 160, fill=A(OUTL, 1), width=int(7*s))
-    # face
-    d.ellipse([hx - 86*s, hy - 92*s, hx + 86*s, hy + 108*s], fill=A(SK, 1), outline=A(OUTL, 1), width=int(6*s))
-    d.chord([hx - 92*s, hy - 104*s, hx + 92*s, hy - 20*s], 180, 360, fill=A(HJ, 1))
-    d.arc([hx - 92*s, hy - 104*s, hx + 92*s, hy - 20*s], 180, 360, fill=A(OUTL, 1), width=int(5*s))
-    d.line([(hx - 88*s, hy - 62*s), (hx + 88*s, hy - 62*s)], fill=A(HJ, 1), width=int(3*s))
-    # brows, eyes, glasses
+    d.polygon([(hx - 112*s, hy + 40*s), (hx + 112*s, hy + 40*s), (hx + 92*s, cy - 120*s), (hx, cy - 92*s), (hx - 92*s, cy - 120*s)], fill=A(HJ, 1), outline=A(OUTL, 1))
+    d.ellipse([hx - 122*s, hy - 128*s, hx + 122*s, hy + 128*s], fill=A(HJ, 1), outline=A(OUTL, 1), width=int(7*s))
+    d.arc([hx - 104*s, hy - 110*s, hx + 20*s, hy + 10*s], 215, 250, fill=A(HJL, 1), width=int(7*s))   # soft shine
+    d.arc([hx - 108*s, hy + 10*s, hx + 108*s, hy + 150*s], 30, 150, fill=A(HJD, 1), width=int(6*s))    # fold under chin
+    # face (round, cute)
+    d.ellipse([hx - 84*s, hy - 82*s, hx + 84*s, hy + 96*s], fill=A(SK, 1), outline=A(OUTL, 1), width=int(5*s))
+    d.chord([hx - 96*s, hy - 110*s, hx + 96*s, hy - 10*s], 180, 360, fill=A(HJ, 1))
+    d.arc([hx - 96*s, hy - 110*s, hx + 96*s, hy - 10*s], 195, 345, fill=A(HJD, 1), width=int(4*s))
+    # green CyRukh pin on the hijab
+    px_, py_ = hx + 92*s, hy + 34*s
+    d.ellipse([px_ - 15*s, py_ - 15*s, px_ + 15*s, py_ + 15*s], fill=A(GREEN, 1), outline=A(OUTL, 1), width=int(3*s))
+    d.ellipse([px_ - 5*s, py_ - 9*s, px_ + 3*s, py_ - 3*s], fill=A(WHITE, 1))
+    # eyes: big, sparkly, with lashes
     blink = int(tg * 10) % 47 == 0
+    ey = hy + 12*s
     for side in (-1, 1):
-        ex = hx + side * 36*s
-        d.line([(ex - 18*s, hy - 26*s - 6*s*op), (ex + 18*s, hy - 30*s - 6*s*op)], fill=A((60, 36, 30), 1), width=int(7*s))
-        _eye(d, ex, hy + 8*s, s * 0.88, tg, blink, look)
-        d.rounded_rectangle([ex - 32*s, hy - 22*s, ex + 32*s, hy + 36*s], int(22*s), outline=A(OUTL, 1), width=int(6*s))
-    d.line([(hx - 4*s, hy + 2*s), (hx + 4*s, hy + 2*s)], fill=A(OUTL, 1), width=int(6*s))
+        ex = hx + side * 38*s
+        d.arc([ex - 18*s, ey - 50*s - 5*s*op, ex + 18*s, ey - 36*s - 5*s*op], 200, 340, fill=A((80, 46, 40), 1), width=int(5*s))
+        if blink:
+            d.arc([ex - 22*s, ey - 12*s, ex + 22*s, ey + 12*s], 20, 160, fill=A(OUTL, 1), width=int(6*s))
+            for k in range(3): d.line([(ex + side * (8 + k * 7)*s, ey + 9*s), (ex + side * (12 + k * 9)*s, ey + 17*s)], fill=A(OUTL, 1), width=int(4*s))
+            continue
+        d.ellipse([ex - 21*s, ey - 27*s, ex + 21*s, ey + 27*s], fill=A((58, 34, 26), 1), outline=A(OUTL, 1), width=int(4*s))
+        px = ex + look * 3*s
+        d.ellipse([px - 14*s, ey - 18*s, px + 14*s, ey + 22*s], fill=A((120, 70, 46), 1))
+        d.ellipse([px - 8*s, ey - 8*s, px + 8*s, ey + 12*s], fill=A((26, 14, 10), 1))
+        d.ellipse([px - 2*s, ey - 22*s, px + 12*s, ey - 8*s], fill=A(WHITE, 1))
+        d.ellipse([px - 12*s, ey + 8*s, px - 5*s, ey + 15*s], fill=A(WHITE, 1))
+        # top lash line + 3 lashes flicking outward
+        d.arc([ex - 24*s, ey - 30*s, ex + 24*s, ey + 22*s], 200, 340, fill=A(OUTL, 1), width=int(7*s))
+        for k in range(3):
+            bx = ex + side * (12 + k * 6)*s; by = ey - (24 - k * 7)*s
+            d.line([(bx, by), (bx + side * 14*s, by - (10 - k * 2)*s)], fill=A(OUTL, 1), width=int(5*s))
+    # cheeks, tiny nose, mouth
     for side in (-1, 1):
-        d.ellipse([hx + side * 58*s - 14*s, hy + 46*s, hx + side * 58*s + 14*s, hy + 58*s], fill=A((246, 150, 160), .8))
-    d.arc([hx - 9*s, hy + 32*s, hx + 9*s, hy + 50*s], 300, 60, fill=A((190, 130, 110), 1), width=int(4*s))
-    _mouth(d, hx, hy + 70*s, s * 0.9, op, wd)
+        d.ellipse([hx + side * 56*s - 20*s, hy + 42*s, hx + side * 56*s + 20*s, hy + 60*s], fill=A((255, 150, 170), .85))
+    d.ellipse([hx - 5*s, hy + 38*s, hx + 5*s, hy + 46*s], fill=A((222, 160, 140), 1))
+    _mouth(d, hx, hy + 68*s, s * 0.8, op, wd)
 
-CHARS = {"noor": noor, "rayan": rayan}
+CHARS = {"cyrukh": cyrukh, "rayan": rayan}
 
 # ---------- background ----------
 def _bg():
@@ -315,13 +333,13 @@ def render(PANELS, KEYS, i, t, lesson_tag, part_names):
             yy += 36 * len(c.wrap(txt, 28, 500, SEMI)) + 12
     # characters
     if LAYOUT == "long":
-        cards = {"rayan": (1270, 492, 1568, 838), "noor": (1582, 492, 1880, 838)}; s = 0.78
+        cards = {"rayan": (1270, 492, 1568, 838), "cyrukh": (1582, 492, 1880, 838)}; s = 0.78
     else:
-        cards = {"rayan": (40, 1150, 530, 1500), "noor": (550, 1150, 1040, 1500)}; s = 0.86
+        cards = {"rayan": (40, 1150, 530, 1500), "cyrukh": (550, 1150, 1040, 1500)}; s = 0.86
     for name, (x0, y0, x1, y1) in cards.items():
         act = who == name
         col = SPK_COL[name]
-        c.rr([x0, y0, x1, y1], (24, 26, 38) if not act else (38, 30, 52) if name == "noor" else (50, 34, 24), 1, r=26, outline=col if act else LINE, width=5 if act else 3)
+        c.rr([x0, y0, x1, y1], (24, 26, 38) if not act else (38, 30, 52) if name == "cyrukh" else (50, 34, 24), 1, r=26, outline=col if act else LINE, width=5 if act else 3)
         sub = Canvas(x1 - x0, y1 - y0)
         CHARS[name](sub, (x1 - x0) / 2, (y1 - y0) + 30 * s, s, tg, mouth(tg, name), look=(0.8 if name == "rayan" else -0.8))
         m = Image.new("L", sub.im.size, 0); ImageDraw.Draw(m).rounded_rectangle([3, 3, sub.w - 4, sub.h - 4], 24, fill=255)

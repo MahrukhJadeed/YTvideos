@@ -105,8 +105,10 @@ Analysis). MI wants to learn the tool through this series too, so lessons must b
   and in its pinned comment. So the long video is posted first; the Short's queue item has
   `"link_from": "<long item id>"` and `{LONG_URL}` placeholders that the posting job fills in.
 - Characters (MI: "human-like, like the CodeCraft reel, but our own and better"): **Rayan** (learner: curly hair,
-  cyan headphones, orange hoodie; voice am_puck) and **Noor** (mentor: plum hijab, round glasses, navy blazer with
-  orange pin; voice af_bella). Bust portraits in cards with lip-sync; active speaker's card glows.
+  cyan headphones, orange hoodie; voice am_puck) and **CyRukh** (the mentor, named after the channel, MI's request;
+  spoken "Cy Rookh"; a cute girl in a soft plum hijab with a green CyRukh pin, big sparkly eyes with lashes, rosy
+  cheeks, navy blazer; voice af_bella; `cyrukh()` in jm_engine.py, speaker tag "Cyrukh:"). Bust portraits in cards
+  with lip-sync; the active speaker's card glows. (In the cyber series the mentor is still the CyRukh shield-bot.)
 - Layout: a "tool screen" panel (window mock: dashboards, terminal, JMeter-style tree, browser) + key-point card +
   two character cards + big captions + lesson progress tracker ("PART 3 OF 11"). Short layout: panel on top,
   captions, characters below, nothing important below y≈1500.

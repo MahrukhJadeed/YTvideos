@@ -11,7 +11,7 @@ if LAYOUT == "long":
     c.rr([600, 620, 1010, 740], (20, 30, 50), 1, r=30, outline=CYAN, width=6); c.text("INSTALL", 805, 680, 64, CYAN, BOLD)
     c.text("Performance testing from ZERO", 560, 840, 56, (220, 224, 236), SEMI)
     rayan(c, 1330, 1130, 1.25, 1.0, (0.5, 0.3), 0.8)
-    noor(c, 1690, 1130, 1.25, 1.0, (0, 0), -0.8)
+    cyrukh(c, 1690, 1130, 1.25, 1.0, (0, 0), -0.8)
     im.alpha_composite(LOGO.resize((90, 90), Image.LANCZOS), (1180, 40))
     c.text("Cy", 1290, 85, 60, WHITE, BOLD, anchor="lm"); c.text("Rukh", 1290 + c.tw("Cy", 60), 85, 60, GREEN, BOLD, anchor="lm")
     im.alpha_composite(c.im); im.convert("RGB").resize((1280, 720), Image.LANCZOS).save("JMeter Lesson 1 thumbnail.jpg", quality=92)
@@ -21,7 +21,7 @@ else:
     c.text("in 4 blocks", 540, 590, 100, WHITE, BOLD)
     c.rr([240, 680, 840, 800], (14, 50, 30), 1, r=30, outline=GREEN, width=6); c.text("FREE TOOL", 540, 740, 66, GREEN, BOLD)
     rayan(c, 300, 1450, 1.35, 1.0, (0.5, 0.3), 0.8)
-    noor(c, 780, 1450, 1.35, 1.0, (0, 0), -0.8)
+    cyrukh(c, 780, 1450, 1.35, 1.0, (0, 0), -0.8)
     c.rr([90, 1490, 990, 1610], (40, 24, 12), 1, r=60, outline=ORANGE, width=5); c.text("Full lesson linked", 540, 1550, 56, ORANGE, BOLD)
     fbb = F(BOLD, 56); tw = fbb.getlength("CyRukh") + 84; x0 = W / 2 - tw / 2
     im.alpha_composite(LOGO.resize((74, 74), Image.LANCZOS), (int(x0), 1720))

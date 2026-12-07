@@ -6,7 +6,7 @@ import json, os, sys, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
 MODEL_DIR = os.environ.get("TTS_DIR", "/home/claude/tts")
-VOICES = {"noor": "af_bella", "rayan": "am_puck"}
+VOICES = {"cyrukh": "af_bella", "rayan": "am_puck"}
 LINES = json.load(open("lines.json"))
 k = Kokoro(f"{MODEL_DIR}/kokoro-v1.0.onnx", f"{MODEL_DIR}/voices-v1.0.bin")
 SR = 24000
@@ -18,7 +18,7 @@ for lines in LINES:
     bufs = {who: [np.zeros(int(LEAD * SR), dtype=np.float32)] for who in VOICES}
     t = LEAD; c = []; ld = []; sp = []
     for line in lines:
-        who = "noor"
+        who = "cyrukh"
         if ":" in line.split(" ")[0] or line.lower().startswith(("sara:", "cyrukh:")):
             tag_, rest = line.split(":", 1)
             if tag_.strip().lower() in VOICES: who, line = tag_.strip().lower(), rest.strip()
