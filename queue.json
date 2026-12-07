@@ -31,7 +31,8 @@
       "video_id": "T8Qh-j9r7Dg",
       "url": "https://www.youtube.com/watch?v=T8Qh-j9r7Dg",
       "posted_on": "2026-12-06",
-      "slot": "evening"
+      "slot": "evening",
+      "uploaded_on": "2026-12-06"
     },
     {
       "id": "cyber-ch2",
@@ -64,7 +65,8 @@
       "url": "https://www.youtube.com/watch?v=elItz67B6-c",
       "posted_on": "2026-12-07",
       "note": "Scheduled to go public 2026-12-07 20:00 Riyadh.",
-      "slot": "evening"
+      "slot": "evening",
+      "uploaded_on": "2026-12-07"
     },
     {
       "id": "cyber-ch3",
