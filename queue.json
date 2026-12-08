@@ -102,7 +102,7 @@
       "id": "jmeter-l1",
       "slot": "morning",
       "kind": "long",
-      "status": "reserved",
+      "status": "posted",
       "file": "jmeter-lesson-1.mp4",
       "thumbnail": "jmeter-lesson-1-thumbnail.jpg",
       "title": "JMeter Tutorial for Beginners: What is Performance Testing + Install JMeter | Lesson 1",
@@ -127,7 +127,11 @@
       "pinned_comment_suggestion": "Did JMeter open on your computer? Reply 'YES' or tell me where you got stuck, and I'll help! 👇",
       "category_id": "27",
       "not_before": "2026-12-08",
-      "note": "Being posted public at 11:03 AM Dec 8 by MI's live session (do not upload again)."
+      "note": "Posted public 11:03 AM Dec 8 (MI asked).",
+      "video_id": "eFT5peKxgTE",
+      "url": "https://www.youtube.com/watch?v=eFT5peKxgTE",
+      "uploaded_on": "2026-12-08",
+      "posted_on": "2026-12-08"
     },
     {
       "id": "jmeter-l1-short",
@@ -155,7 +159,7 @@
       ],
       "pinned_comment_suggestion": "Full Lesson 1 (install JMeter, step by step) 👉 {LONG_URL}",
       "category_id": "27",
-      "not_before": "2026-12-09"
+      "not_before": "2026-12-10"
     }
   ]
 }
