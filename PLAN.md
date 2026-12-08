@@ -97,8 +97,9 @@ JMeter and/or LoadRunner). **LoadRunner** follows after the JMeter lessons (VuGe
 Analysis). MI wants to learn the tool through this series too, so lessons must be truly beginner-friendly.
 
 ## Format (MI approved)
-- **Upload limit:** Windsor.ai allows 1 YouTube upload/day, so MI chose to alternate: one run posts a cyber Short
-  (8 PM same day), the next run a JMeter video (9 AM next day). Queue items get `uploaded_on`.
+- **Upload split (MI, Dec 8):** Windsor.ai allows 1 YouTube upload/day. That upload is used for **JMeter, every day**
+  (scheduled for 9 AM Riyadh the next day). **Cyber chapters are posted manually by MI**: the daily job builds the
+  next chapter and sends her the mp4, thumbnail and upload details; the queue item becomes `sent_to_mi`.
 - Every lesson = a **long horizontal tutorial, ~4–6 min** (1920x1080, category 27) **plus a 40–60 s teaser Short**
   (1080x1920) cut from it. Morning slot alternates: day A = long lesson, day B = its teaser Short.
 - **Every Short must link its long video**: put the long video's URL in the Short's description (first lines)

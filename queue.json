@@ -70,7 +70,7 @@
     },
     {
       "id": "cyber-ch3",
-      "status": "ready",
+      "status": "sent_to_mi",
       "file": "cyber-chapter-3.mp4",
       "thumbnail": "cyber-chapter-3-thumbnail.jpg",
       "title": "Do you use the SAME password everywhere? 🔑 Chapter 3: The password mistake #shorts",
@@ -94,7 +94,9 @@
       ],
       "pinned_comment_suggestion": "Be honest: how many of your accounts share the same password? 👇",
       "not_before": "2026-12-08",
-      "slot": "evening"
+      "slot": "evening",
+      "sent_on": "2026-12-08",
+      "note": "MI uploads cyber chapters manually (from Dec 8)."
     },
     {
       "id": "jmeter-l1",
