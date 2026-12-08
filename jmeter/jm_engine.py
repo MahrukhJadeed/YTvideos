@@ -302,14 +302,14 @@ def render(PANELS, KEYS, i, t, lesson_tag, part_names):
         c.text("Cy", 104, 59, 32, WHITE, BOLD, anchor="lm"); c.text("Rukh", 104 + c.tw("Cy", 32), 59, 32, GREEN, BOLD, anchor="lm")
         c.text("JMeter from Zero", 290, 60, 28, MUTED, SEMI, anchor="lm")
         c.chip(lesson_tag, 960, 60, 26, ORANGE, fill=(60, 30, 10))
-        n = len(part_names); x0 = 1420
+        n = len(part_names); x0 = 1420; sp_ = min(46, 460 / max(1, n - 1))
         for j in range(n):
-            x = x0 + j * 46; done = j < i; cur = j == i
+            x = x0 + j * sp_; done = j < i; cur = j == i
             col = ORANGE if (done or cur) else (70, 76, 96)
-            if j < n - 1: d.line([(x + 12, 60), (x + 34, 60)], fill=A(ORANGE if done else (70, 76, 96), 1), width=4)
+            if j < n - 1: d.line([(x + 12, 60), (x + sp_ - 12, 60)], fill=A(ORANGE if done else (70, 76, 96), 1), width=4)
             r = 13 if cur else 9
             d.ellipse([x - r, 60 - r, x + r, 60 + r], fill=A(col if done else BG, 1), outline=A(col, 1), width=4)
-        c.text(f"PART {i + 1} OF {n}", x0 + (n - 1) * 23, 96, 20, MUTED, MONO)
+        c.text(f"PART {i + 1} OF {n}", x0 + (n - 1) * sp_ / 2, 96, 20, MUTED, MONO)
     else:
         im.alpha_composite(LOGO.resize((58, 58), Image.LANCZOS), (40, 178))
         c.text("Cy", 108, 207, 34, WHITE, BOLD, anchor="lm"); c.text("Rukh", 108 + c.tw("Cy", 34), 207, 34, GREEN, BOLD, anchor="lm")

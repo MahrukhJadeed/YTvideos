@@ -134,6 +134,37 @@
       "posted_on": "2026-12-08"
     },
     {
+      "id": "jmeter-l2",
+      "slot": "morning",
+      "kind": "long",
+      "status": "ready",
+      "file": "jmeter-lesson-2.mp4",
+      "thumbnail": "jmeter-lesson-2-thumbnail.jpg",
+      "title": "JMeter Tutorial for Beginners: Your First Test Plan (10 Virtual Users) | Lesson 2",
+      "description": "You installed JMeter... now what? 🤔 In Lesson 2 of JMeter from Zero you build your FIRST real test plan and run 10 virtual users, step by step.\n\n▶️ Missed Lesson 1 (install JMeter)? https://www.youtube.com/watch?v=eFT5peKxgTE\n\nIn this lesson:\n✅ A safe target: run a tiny web server on your own computer (python -m http.server 8000)\n✅ Step 1: Thread Group (10 threads, ramp-up 10 s, loop count 1)\n✅ Step 2: HTTP Request sampler (localhost, port 8000, GET, path /)\n✅ Step 3: Listeners: View Results Tree + Summary Report\n✅ Step 4: Save as a .jmx file and press Start\n✅ Read your results: green vs red, response code 200, samples, average, error %, throughput\n✅ The tip that stops JMeter from freezing (View Results Tree is for debugging only)\n⚠️ Only load test systems you own or have written permission to test.\n\n⏱️ Chapters\n0:00 Empty Test Plan: what now?\n0:17 Today's plan + safe target\n0:38 Run a tiny server on your computer\n1:01 Step 1: Thread Group (10 users)\n1:26 Step 2: HTTP Request\n1:48 Step 3: Listeners\n2:03 Step 4: Save + Run\n2:21 Reading View Results Tree\n2:41 Reading the Summary Report\n3:01 The tip that stops JMeter freezing\n3:24 Quick quiz\n3:44 Recap + Lesson 3\n\n📚 Next: Lesson 3, read results like a pro (median, percentiles, and why averages lie).\n🔔 Subscribe to CyRukh so you don't miss it! Did your first test go green? Tell me in the comments.\n\n#jmeter #performancetesting #loadtesting #jmetertutorial #softwaretesting #qa #qaengineer #testautomation #apachejmeter #performancetester #learnjmeter #softwaretester",
+      "tags": [
+        "jmeter",
+        "jmeter tutorial",
+        "jmeter tutorial for beginners",
+        "apache jmeter",
+        "jmeter test plan",
+        "jmeter thread group",
+        "jmeter http request",
+        "view results tree",
+        "summary report jmeter",
+        "performance testing",
+        "load testing",
+        "performance testing tutorial",
+        "software testing",
+        "qa",
+        "CyRukh"
+      ],
+      "pinned_comment_suggestion": "Quiz time 🧠 10 threads with a ramp-up of 10 seconds: how fast do new users start? Answer below 👇 And did your first test go all GREEN? ✅",
+      "category_id": "27",
+      "publish_at": "2026-12-09T17:00:00Z",
+      "note": "MI asked (Dec 8): Lesson 2 goes public Tue Dec 9, 8:00 PM Riyadh. Upload with Windsor on Dec 9 (today's upload already used) as private + publish_at."
+    },
+    {
       "id": "jmeter-l1-short",
       "slot": "morning",
       "kind": "short",
