@@ -1,0 +1,32 @@
+[
+ [
+  "CyRukh: Three rules that stop a thief, even when they know your password.",
+  "Sara: Wait. That's possible?",
+  "CyRukh: Yes, with a second lock. And rule three saves the most people."
+ ],
+ [
+  "CyRukh: It's called two-factor authentication. First, your password. Second, a code or approval from your phone.",
+  "CyRukh: A thief with only your password gets stuck at the second lock.",
+  "Sara: Like a door with two keys!"
+ ],
+ [
+  "CyRukh: Rule one: turn it on. Email, banking and social apps first.",
+  "CyRukh: Look in Settings, then Security, for two-step verification."
+ ],
+ [
+  "CyRukh: Rule two: an authenticator app is safer than text message codes.",
+  "CyRukh: S M S codes can be stolen, for example with a SIM swap. App codes stay on your phone.",
+  "Sara: But S M S is still better than nothing?",
+  "CyRukh: Much better. Just upgrade when you can."
+ ],
+ [
+  "Sara: Someone called from my bank and asked for the code I just got.",
+  "CyRukh: Rule three: never share that code with anyone. Not a friend, not even bank staff.",
+  "CyRukh: Real banks don't ask for it. Hang up, and call the number on your card."
+ ],
+ [
+  "Sara: My security just went from seven, to eight out of ten!",
+  "CyRukh: Chapter five: how to spot a fake message, before you tap.",
+  "CyRukh: Follow Cy Rookh, so you don't miss it."
+ ]
+]

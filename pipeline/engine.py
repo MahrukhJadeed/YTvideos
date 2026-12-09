@@ -391,8 +391,13 @@ def talk(who="sara"): return mouth(_NOW[0], who)
 
 # ---------- CyRukh, the mentor: friendly shield-bot from the logo (voice says "Cy Rookh") ----------
 NAVY = (14, 24, 48)
-def mentor(fr, cx, cy, a=1.0, s=1.0, t=0.0, talk=None, mood="happy", wave=0.0):
-    """CyRukh, the mentor. cx,cy = centre of the body. talk = mouth(tg) for lip-sync (glowing mouth)."""
+MENTOR_LOOK = os.environ.get("MENTOR_LOOK") or None
+def mentor(fr, cx, cy, a=1.0, s=1.0, t=0.0, talk=None, mood="happy", wave=0.0, look=None):
+    """CyRukh, the mentor. cx,cy = centre of the body. talk = mouth(tg) for lip-sync (glowing mouth).
+    look=None: original shield-bot (Ch1-3). look="girl": female shield-bot (lashes, sparkly eyes, bow).
+    look="hijab": female shield-bot wearing a soft plum hijab with the green CyRukh pin (matches the JMeter CyRukh)."""
+    look = look or MENTOR_LOOK
+    if look in ("girl", "hijab"): return mentor_girl(fr, cx, cy, a, s, t, talk, mood, wave, look)
     d = fr.d
     if a <= 0.01: return
     op, wd = talk if talk else (0.0, 0.0)
@@ -465,3 +470,81 @@ def speech(fr, text, x, y, w, col=WHITE, edge=GREEN, a=1.0, tail="left", size=54
     fr.d.rectangle([tx - 24, y - 6, tx + 24, y - 1], fill=A((16, 24, 40), a))
     for k, ln in enumerate(lines):
         fr.text(ln, y - hgt + 22 + lh * (k + 0.5), size, col, BOLD, a, x=x)
+
+
+PLUM = (150, 78, 150); PLUM_D = (118, 56, 120); PLUM_L = (190, 120, 190); PINK = (255, 140, 180)
+def mentor_girl(fr, cx, cy, a=1.0, s=1.0, t=0.0, talk=None, mood="happy", wave=0.0, look="girl"):
+    """Female CyRukh: same shield body + compass, cute girl face. look = "girl" or "hijab"."""
+    d = fr.d
+    if a <= 0.01: return
+    op, wd = talk if talk else (0.0, 0.0)
+    cy = cy + 6 * s * math.sin(t * 2.0)
+    d.ellipse([cx - 110*s, cy + 250*s, cx + 110*s, cy + 285*s], fill=A((0, 0, 0), a * 0.35))
+    # arms (soft pink hands)
+    for side in (-1, 1):
+        ang = -0.9 - 0.5 * math.sin(t * 9) if (side == 1 and wave > 0) else 0.5
+        ex, ey = cx + side * 150*s, cy + 40*s
+        hx, hy = ex + side * 70*s * math.cos(ang), ey + 70*s * math.sin(ang)
+        d.line([(ex, ey), (hx, hy)], fill=A(CYAN, a), width=int(18*s))
+        d.ellipse([hx - 22*s, hy - 22*s, hx + 22*s, hy + 22*s], fill=A(PINK, a))
+    r = 175*s
+    pts = [(cx, cy - r*1.05), (cx + r*0.92, cy - r*0.68), (cx + r*0.84, cy + r*0.28), (cx, cy + r*1.25), (cx - r*0.84, cy + r*0.28), (cx - r*0.92, cy - r*0.68)]
+    # hijab drape behind the shield
+    if look == "hijab":
+        # soft plum hijab behind the shield: round over the top, flowing down past the shoulders
+        d.polygon([(cx - r*1.02, cy - r*0.2), (cx + r*1.02, cy - r*0.2), (cx + r*0.9, cy + r*0.95), (cx, cy + r*1.15), (cx - r*0.9, cy + r*0.95)], fill=A(PLUM_D, a))
+        d.ellipse([cx - r*1.12, cy - r*1.42, cx + r*1.12, cy + r*0.55], fill=A(PLUM, a))
+        d.arc([cx - r*1.0, cy - r*1.32, cx + r*0.2, cy - r*0.2], 205, 255, fill=A(PLUM_L, a), width=int(10*s))
+        d.arc([cx - r*1.12, cy - r*1.42, cx + r*1.12, cy + r*0.55], 0, 180, fill=A(PLUM_D, a), width=int(6*s))
+    d.polygon(pts, fill=A((10, 40, 34), a), outline=A(GREEN, a), width=int(12*s))
+    inner = [(cx + (x - cx) * 0.82, cy + (y - cy) * 0.82 - 6*s) for x, y in pts]
+    d.polygon(inner, fill=A(NAVY, a))
+    fy = cy - 40*s
+    if look == "hijab":
+        # green CyRukh pin on the hijab
+        px_, py_ = cx + r*0.98, cy - r*0.5
+        d.ellipse([px_ - 20*s, py_ - 20*s, px_ + 20*s, py_ + 20*s], fill=A(GREEN, a), outline=A((10, 40, 34), a), width=int(3*s))
+        d.ellipse([px_ - 8*s, py_ - 12*s, px_ + 3*s, py_ - 3*s], fill=A(WHITE, a))
+    else:
+        # compass antenna + a green bow
+        nx, ny = cx, cy - r*1.05
+        d.line([(nx, ny), (nx, ny - 55*s)], fill=A(CYAN, a), width=int(8*s))
+        sw = 0.35 * math.sin(t * 1.7)
+        tipx, tipy = nx + 40*s * math.sin(sw), ny - 55*s - 40*s * math.cos(sw)
+        d.polygon([(tipx, tipy), (nx - 14*s, ny - 55*s), (nx + 14*s, ny - 55*s)], fill=A(GREEN, a))
+        d.ellipse([nx - 12*s, ny - 67*s, nx + 12*s, ny - 43*s], fill=A(CYAN, a))
+        bx, by_ = cx + r*0.6, cy - r*0.85
+        for side in (-1, 1):
+            d.polygon([(bx, by_), (bx + side * 52*s, by_ - 34*s), (bx + side * 52*s, by_ + 34*s)], fill=A(PINK, a), outline=A((180, 60, 110), a))
+        d.ellipse([bx - 14*s, by_ - 14*s, bx + 14*s, by_ + 14*s], fill=A(GREEN, a))
+    # eyes: big, sparkly, lashes
+    blink = int(t * 10) % 41 == 0
+    for side in (-1, 1):
+        ex = cx + side * 56*s
+        if blink:
+            d.arc([ex - 26*s, fy - 14*s, ex + 26*s, fy + 14*s], 20, 160, fill=A(CYAN, a), width=int(8*s))
+        elif mood == "happy" and op < 0.08 and int(t * 10) % 97 < 6:
+            d.arc([ex - 26*s, fy - 22*s, ex + 26*s, fy + 26*s], 200, 340, fill=A(CYAN, a), width=int(10*s))
+        else:
+            d.ellipse([ex - 25*s, fy - 31*s, ex + 25*s, fy + 31*s], fill=A(CYAN, a))
+            d.ellipse([ex - 15*s, fy - 15*s, ex + 15*s, fy + 21*s], fill=A((20, 70, 110), a))
+            d.ellipse([ex - 6*s, fy - 24*s, ex + 12*s, fy - 6*s], fill=A(WHITE, a))
+            d.ellipse([ex - 15*s, fy + 8*s, ex - 7*s, fy + 16*s], fill=A(WHITE, a))
+        # lashes flicking outward
+        d.arc([ex - 30*s, fy - 36*s, ex + 30*s, fy + 26*s], 200, 340, fill=A(WHITE, a), width=int(6*s))
+        for k in range(3):
+            lx = ex + side * (14 + k * 7)*s; ly = fy - (31 - k * 8)*s
+            d.line([(lx, ly), (lx + side * 15*s, ly - (12 - k * 3)*s)], fill=A(WHITE, a), width=int(5*s))
+    for side in (-1, 1):
+        d.ellipse([cx + side * 98*s - 20*s, fy + 30*s, cx + side * 98*s + 20*s, fy + 48*s], fill=A(PINK, a * 0.85))
+    my = fy + 78*s
+    if op > 0.08:
+        mw = (26 + 12 * wd) * s; mh = (8 + 36 * op) * s
+        d.rounded_rectangle([cx - mw, my - mh / 2, cx + mw, my + mh / 2], int(min(mw, mh) / 2), fill=A(PINK, a))
+        if op > 0.3: d.rounded_rectangle([cx - mw * 0.55, my, cx + mw * 0.55, my + mh / 2 - 3*s], int(6*s), fill=A((200, 70, 110), a))
+    else:
+        d.arc([cx - 28*s, my - 22*s, cx + 28*s, my + 12*s], 20, 160, fill=A(PINK, a), width=int(8*s))
+    # chest badge: tiny compass
+    by = cy + 120*s
+    d.ellipse([cx - 26*s, by - 26*s, cx + 26*s, by + 26*s], outline=A(CYAN, a), width=int(5*s))
+    d.polygon([(cx + 14*s, by - 14*s), (cx - 4*s, by - 4*s), (cx + 4*s, by + 4*s)], fill=A(GREEN, a))
