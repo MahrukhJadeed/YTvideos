@@ -6,7 +6,8 @@ import json, os, sys, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
 MODEL_DIR = os.environ.get("TTS_DIR", "/home/claude/tts")
-VOICES = {"sara": "af_heart", "cyrukh": "am_michael"}
+# CyRukh is female from Chapter 4 (MI, Dec 9): af_bella (same voice as the JMeter CyRukh). Ch1-3 used am_michael.
+VOICES = {"sara": "af_heart", "cyrukh": os.environ.get("CYRUKH_VOICE", "af_bella")}
 LINES = json.load(open("lines.json"))
 k = Kokoro(f"{MODEL_DIR}/kokoro-v1.0.onnx", f"{MODEL_DIR}/voices-v1.0.bin")
 SR = 24000

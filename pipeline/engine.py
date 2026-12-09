@@ -391,10 +391,10 @@ def talk(who="sara"): return mouth(_NOW[0], who)
 
 # ---------- CyRukh, the mentor: friendly shield-bot from the logo (voice says "Cy Rookh") ----------
 NAVY = (14, 24, 48)
-MENTOR_LOOK = os.environ.get("MENTOR_LOOK") or None
+MENTOR_LOOK = os.environ.get("MENTOR_LOOK") or (open(os.path.join(OUT, "mentor.txt")).read().strip() if os.path.exists(os.path.join(OUT, "mentor.txt")) else None)
 def mentor(fr, cx, cy, a=1.0, s=1.0, t=0.0, talk=None, mood="happy", wave=0.0, look=None):
     """CyRukh, the mentor. cx,cy = centre of the body. talk = mouth(tg) for lip-sync (glowing mouth).
-    look=None: original shield-bot (Ch1-3). look="girl": female shield-bot (lashes, sparkly eyes, bow).
+    look=None: original shield-bot (Ch1-3). look="girl": female shield-bot (lashes, sparkly eyes, blush) - MI's choice from Ch4.
     look="hijab": female shield-bot wearing a soft plum hijab with the green CyRukh pin (matches the JMeter CyRukh)."""
     look = look or MENTOR_LOOK
     if look in ("girl", "hijab"): return mentor_girl(fr, cx, cy, a, s, t, talk, mood, wave, look)
@@ -506,17 +506,13 @@ def mentor_girl(fr, cx, cy, a=1.0, s=1.0, t=0.0, talk=None, mood="happy", wave=0
         d.ellipse([px_ - 20*s, py_ - 20*s, px_ + 20*s, py_ + 20*s], fill=A(GREEN, a), outline=A((10, 40, 34), a), width=int(3*s))
         d.ellipse([px_ - 8*s, py_ - 12*s, px_ + 3*s, py_ - 3*s], fill=A(WHITE, a))
     else:
-        # compass antenna + a green bow
+        # compass antenna
         nx, ny = cx, cy - r*1.05
         d.line([(nx, ny), (nx, ny - 55*s)], fill=A(CYAN, a), width=int(8*s))
         sw = 0.35 * math.sin(t * 1.7)
         tipx, tipy = nx + 40*s * math.sin(sw), ny - 55*s - 40*s * math.cos(sw)
         d.polygon([(tipx, tipy), (nx - 14*s, ny - 55*s), (nx + 14*s, ny - 55*s)], fill=A(GREEN, a))
         d.ellipse([nx - 12*s, ny - 67*s, nx + 12*s, ny - 43*s], fill=A(CYAN, a))
-        bx, by_ = cx + r*0.6, cy - r*0.85
-        for side in (-1, 1):
-            d.polygon([(bx, by_), (bx + side * 52*s, by_ - 34*s), (bx + side * 52*s, by_ + 34*s)], fill=A(PINK, a), outline=A((180, 60, 110), a))
-        d.ellipse([bx - 14*s, by_ - 14*s, bx + 14*s, by_ + 14*s], fill=A(GREEN, a))
     # eyes: big, sparkly, lashes
     blink = int(t * 10) % 41 == 0
     for side in (-1, 1):

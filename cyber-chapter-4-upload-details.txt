@@ -1,0 +1,25 @@
+TITLE
+Someone has your password... are you still safe? 🔐 Chapter 4: 2FA in 3 rules #shorts
+
+DESCRIPTION
+🔐 A thief knows your password... can they still get in?
+
+Chapter 4 of Cyber Safe in 40 Seconds: two-factor authentication (2FA), the second lock, in 3 simple rules.
+✅ What 2FA is: your password + a code or approval from your phone
+✅ Rule 1: turn it ON for email, banking and social apps first (Settings > Security > 2-Step Verification)
+✅ Rule 2: an authenticator app is safer than SMS codes (SMS can be stolen, for example in a SIM swap), but SMS is still much better than nothing
+✅ Rule 3: NEVER share your code with anyone, not even someone who says they're from your bank. Real banks don't ask for it. Hang up and call the number on your card.
+
+📩 Chapter 5 is next: how to spot a fake message before you tap.
+Follow CyRukh so you don't miss it!
+
+#cybersecurity #2FA #twofactorauthentication #OTP #onlinesafety #cybersafety #scamalert #bankingsafety #passwordsecurity #privacy #techtips #cybersecurityawareness #shorts
+
+TAGS (comma separated)
+cybersecurity, 2FA, two factor authentication, two step verification, OTP scam, authenticator app, SMS code, SIM swap, never share OTP, bank scam call, online safety, cyber safety, cybersecurity for beginners, CyRukh, shorts
+
+PINNED COMMENT
+Quick check 👇 Is 2FA turned ON for your email? Reply YES ✅ or NOT YET ⏳ (and never share your code with anyone!)
+
+SETTINGS
+Category: Education | Made for kids: No | Schedule: 6:00 PM (Asia/Riyadh) suggested, so it doesn't compete with the 8:00 PM JMeter lesson (or 8:00 PM if you prefer)
