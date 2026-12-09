@@ -91,14 +91,14 @@ ffmpeg -y -i video.mp4 -i mix.m4a -map 0:v -map 1:a -c copy -shortest -movflags 
 Keep files under 90 MB (Windsor limit 100 MB).
 
 ---
-# Series 2: "JMeter from Zero" (morning slot, 9:00 AM Asia/Riyadh) — MI's decisions, Dec 2026
+# Series 2: "JMeter from Zero" (goes public 8:00 PM Asia/Riyadh) — MI's decisions, Dec 2026
 MI chose **JMeter** first (free/open source, so every viewer can practise; most Gulf banking job ads ask for
 JMeter and/or LoadRunner). **LoadRunner** follows after the JMeter lessons (VuGen, Controller, Load Generators,
 Analysis). MI wants to learn the tool through this series too, so lessons must be truly beginner-friendly.
 
 ## Format (MI approved)
 - **Upload split (MI, Dec 8):** Windsor.ai allows 1 YouTube upload/day. That upload is used for **JMeter, every day**
-  (scheduled for 9 AM Riyadh the next day). **Cyber chapters are posted manually by MI**: the daily job builds the
+  (MI, Dec 9: uploaded by the 11:17 AM job and set to go public at **8:00 PM Riyadh the same day**). **Cyber chapters are posted manually by MI**: the daily job builds the
   next chapter and sends her the mp4, thumbnail and upload details; the queue item becomes `sent_to_mi`.
 - Every lesson = a **long horizontal tutorial, ~4–6 min** (1920x1080, category 27) **plus a 40–60 s teaser Short**
   (1080x1920) cut from it. Morning slot alternates: day A = long lesson, day B = its teaser Short.
