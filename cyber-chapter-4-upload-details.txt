@@ -6,7 +6,7 @@ DESCRIPTION
 
 Chapter 4 of Cyber Safe in 40 Seconds: two-factor authentication (2FA), the second lock, in 3 simple rules.
 ✅ What 2FA is: your password + a code or approval from your phone
-✅ Rule 1: turn it ON for email, banking and social apps first (Settings > Security > 2-Step Verification)
+✅ Rule 1: turn it ON for email, banking and social apps first (Settings → Security → 2-Step Verification)
 ✅ Rule 2: an authenticator app is safer than SMS codes (SMS can be stolen, for example in a SIM swap), but SMS is still much better than nothing
 ✅ Rule 3: NEVER share your code with anyone, not even someone who says they're from your bank. Real banks don't ask for it. Hang up and call the number on your card.
 
