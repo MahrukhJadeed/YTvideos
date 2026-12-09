@@ -166,7 +166,7 @@
       "id": "jmeter-l2",
       "slot": "morning",
       "kind": "long",
-      "status": "ready",
+      "status": "posted",
       "file": "jmeter-lesson-2.mp4",
       "thumbnail": "jmeter-lesson-2-thumbnail.jpg",
       "title": "JMeter Tutorial for Beginners: Your First Test Plan (10 Virtual Users) | Lesson 2",
@@ -191,7 +191,11 @@
       "pinned_comment_suggestion": "Quiz time 🧠 10 threads with a ramp-up of 10 seconds: how fast do new users start? Answer below 👇 And did your first test go all GREEN? ✅",
       "category_id": "27",
       "publish_at": "2026-12-09T17:00:00Z",
-      "note": "MI asked (Dec 8): Lesson 2 goes public Tue Dec 9, 8:00 PM Riyadh. Upload with Windsor on Dec 9 (today's upload already used) as private + publish_at."
+      "note": "MI asked (Dec 8): Lesson 2 goes public Tue Dec 9, 8:00 PM Riyadh. Upload with Windsor on Dec 9 (today's upload already used) as private + publish_at. Uploaded Dec 9 by daily job; public 8 PM Riyadh Dec 9.",
+      "video_id": "h1kInTXEr8o",
+      "url": "https://www.youtube.com/watch?v=h1kInTXEr8o",
+      "uploaded_on": "2026-12-09",
+      "posted_on": "2026-12-09"
     },
     {
       "id": "jmeter-l1-short",
