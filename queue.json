@@ -202,11 +202,11 @@
       "slot": "morning",
       "kind": "short",
       "link_from": "jmeter-l1",
-      "status": "ready",
+      "status": "posted",
       "file": "jmeter-lesson-1-short.mp4",
       "thumbnail": "jmeter-lesson-1-short-thumbnail.jpg",
       "title": "JMeter in 4 blocks 🍽️ (free performance testing tool) #shorts",
-      "description": "▶️ FULL Lesson 1 (install JMeter step by step): {LONG_URL}\n\nEvery JMeter test has 4 building blocks:\n✅ Test Plan = the recipe book\n✅ Thread Group = the guests (how many users, how fast they arrive)\n✅ Sampler = the order (e.g. an HTTP request)\n✅ Listener = the waiter's notebook (time taken, failures)\n\nJMeter is free and open source: anyone can learn it with the JMeter from Zero series.\nFollow CyRukh so you don't miss Lesson 2!\n\n#jmeter #performancetesting #loadtesting #softwaretesting #qa #jmetertutorial #apachejmeter #testautomation #qaengineer #learnjmeter #shorts",
+      "description": "▶️ FULL Lesson 1 (install JMeter step by step): https://www.youtube.com/watch?v=eFT5peKxgTE\n\nEvery JMeter test has 4 building blocks:\n✅ Test Plan = the recipe book\n✅ Thread Group = the guests (how many users, how fast they arrive)\n✅ Sampler = the order (e.g. an HTTP request)\n✅ Listener = the waiter's notebook (time taken, failures)\n\nJMeter is free and open source: anyone can learn it with the JMeter from Zero series.\nFollow CyRukh so you don't miss Lesson 2!\n\n#jmeter #performancetesting #loadtesting #softwaretesting #qa #jmetertutorial #apachejmeter #testautomation #qaengineer #learnjmeter #shorts",
       "tags": [
         "jmeter",
         "jmeter tutorial",
@@ -221,9 +221,15 @@
         "CyRukh",
         "shorts"
       ],
-      "pinned_comment_suggestion": "Full Lesson 1 (install JMeter, step by step) 👉 {LONG_URL}",
+      "pinned_comment_suggestion": "Full Lesson 1 (install JMeter, step by step) 👉 https://www.youtube.com/watch?v=eFT5peKxgTE",
       "category_id": "27",
-      "not_before": "2026-12-10"
+      "not_before": "2026-12-10",
+      "video_id": "51wORIUWIlc",
+      "url": "https://www.youtube.com/watch?v=51wORIUWIlc",
+      "uploaded_on": "2026-12-10",
+      "posted_on": "2026-12-10",
+      "publish_at": "2026-12-10T17:00:00Z",
+      "note": "Uploaded Dec 10 by daily job; public 8 PM Riyadh Dec 10."
     }
   ]
 }
