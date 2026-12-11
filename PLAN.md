@@ -100,6 +100,7 @@ Analysis). MI wants to learn the tool through this series too, so lessons must b
 - **Upload split (MI, Dec 8):** Windsor.ai allows 1 YouTube upload/day. That upload is used for **JMeter, every day**
   (MI, Dec 9: uploaded by the 11:17 AM job and set to go public at **8:00 PM Riyadh the same day**). **Cyber chapters are posted manually by MI**: the daily job builds the
   next chapter and sends her the mp4, thumbnail and upload details; the queue item becomes `sent_to_mi`.
+- **Buffer cross-posting (MI, Dec 11):** every vertical Short is also scheduled through Buffer (free plan, org "My organization") to Instagram Reels + TikTok (and the cyber chapter to YouTube Shorts if a CyRukh YouTube channel is connected in Buffer). Cyber at 6 PM Riyadh, JMeter Shorts at 8 PM. Long horizontal lessons stay YouTube-only (Windsor). Buffer post ids are stored in the queue item under "buffer".
 - Every lesson = a **long horizontal tutorial, ~4–6 min** (1920x1080, category 27) **plus a 40–60 s teaser Short**
   (1080x1920) cut from it. Morning slot alternates: day A = long lesson, day B = its teaser Short.
 - **Every Short must link its long video**: put the long video's URL in the Short's description (first lines)
