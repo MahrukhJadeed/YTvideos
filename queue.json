@@ -265,11 +265,11 @@
       "slot": "morning",
       "kind": "short",
       "link_from": "jmeter-l2",
-      "status": "ready",
+      "status": "posted",
       "file": "jmeter-lesson-2-short.mp4",
       "thumbnail": "jmeter-lesson-2-short-thumbnail.jpg",
       "title": "Your first JMeter test in 4 steps (10 virtual users) #shorts",
-      "description": "▶️ FULL Lesson 2 (every step + reading your results): {LONG_URL}\n\nYour first JMeter test in 4 steps:\n✅ Step 1: Thread Group (10 threads, ramp-up 10 s, loop count 1)\n✅ Step 2: HTTP Request to a server YOU own (like a tiny server on your computer: localhost, port 8000)\n✅ Step 3: Listeners: View Results Tree + Summary Report\n✅ Step 4: save as a .jmx file and press Start\n⚠️ Only load test systems you own or have written permission to test.\n\nJMeter is free and open source: learn it step by step with the JMeter from Zero series.\nFollow CyRukh so you don't miss Lesson 3!\n\n#jmeter #performancetesting #loadtesting #jmetertutorial #softwaretesting #qa #apachejmeter #testautomation #qaengineer #learnjmeter #shorts",
+      "description": "▶️ FULL Lesson 2 (every step + reading your results): https://www.youtube.com/watch?v=h1kInTXEr8o\n\nYour first JMeter test in 4 steps:\n✅ Step 1: Thread Group (10 threads, ramp-up 10 s, loop count 1)\n✅ Step 2: HTTP Request to a server YOU own (like a tiny server on your computer: localhost, port 8000)\n✅ Step 3: Listeners: View Results Tree + Summary Report\n✅ Step 4: save as a .jmx file and press Start\n⚠️ Only load test systems you own or have written permission to test.\n\nJMeter is free and open source: learn it step by step with the JMeter from Zero series.\nFollow CyRukh so you don't miss Lesson 3!\n\n#jmeter #performancetesting #loadtesting #jmetertutorial #softwaretesting #qa #apachejmeter #testautomation #qaengineer #learnjmeter #shorts",
       "tags": [
         "jmeter",
         "jmeter tutorial",
@@ -285,9 +285,15 @@
         "CyRukh",
         "shorts"
       ],
-      "pinned_comment_suggestion": "Full Lesson 2 (build + run your first test, step by step) 👉 {LONG_URL}  Did yours go all GREEN? ✅",
+      "pinned_comment_suggestion": "Full Lesson 2 (build + run your first test, step by step) 👉 https://www.youtube.com/watch?v=h1kInTXEr8o  Did yours go all GREEN? ✅",
       "category_id": "27",
-      "not_before": "2026-12-11"
+      "not_before": "2026-12-11",
+      "video_id": "cz7W_1xraTo",
+      "url": "https://www.youtube.com/watch?v=cz7W_1xraTo",
+      "uploaded_on": "2026-12-11",
+      "posted_on": "2026-12-11",
+      "publish_at": "2026-12-11T17:00:00Z",
+      "note": "Uploaded Dec 11 by daily job; public 8 PM Riyadh Dec 11."
     }
   ]
 }
