@@ -18,7 +18,7 @@ Every video ends with a teaser for the next chapter and "Follow CyRukh" (voice s
 | 3 | The password mistake almost everyone makes (theme ocean, contrarian hook, sent to MI) | reusing passwords → one leak opens everything; long passphrases (3–4 random words); unique per account; password manager; check haveibeenpwned.com | 7/10 |
 | 4 | Two-factor authentication: your second lock (theme sunset, list hook, female CyRukh, sent to MI) | what 2FA is; authenticator app > SMS; never share OTP with anyone, even "bank staff" | 8/10 |
 | 5 | Spot a fake message (phishing) (theme neon, story hook, sent to MI) | urgency, threats, prizes; check sender; don't tap links — open the official app; report & delete | 9/10 |
-| 6 | Public Wi-Fi | fake hotspots; avoid banking on public Wi-Fi; use mobile data; check HTTPS | 8/10 |
+| 6 | Public Wi-Fi (theme midnight, question hook, sent to MI) | fake hotspots; avoid banking on public Wi-Fi; use mobile data; auto-join off + forget network; check HTTPS | 9.5/10 |
 | 7 | App permissions | review camera/mic/location/contacts; official stores only; delete unused apps | 9/10 |
 | 8 | Why updates matter | updates patch security holes; turn on auto-update for OS and apps | 9/10 |
 | 9 | Secure your banking app | official app only, app lock, transaction alerts, never screen-share, log out on shared devices | 9/10 |
