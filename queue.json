@@ -32,7 +32,11 @@
       "url": "https://www.youtube.com/watch?v=T8Qh-j9r7Dg",
       "posted_on": "2026-12-06",
       "slot": "evening",
-      "uploaded_on": "2026-12-06"
+      "uploaded_on": "2026-12-06",
+      "buffer": {
+        "instagram": "6b1c354a493a6639d488134e",
+        "instagram_due_riyadh": "2026-12-11 21:00"
+      }
     },
     {
       "id": "cyber-ch2",
@@ -66,7 +70,11 @@
       "posted_on": "2026-12-07",
       "note": "Scheduled to go public 2026-12-07 20:00 Riyadh.",
       "slot": "evening",
-      "uploaded_on": "2026-12-07"
+      "uploaded_on": "2026-12-07",
+      "buffer": {
+        "instagram": "6b1c354b2db604a50892ba1f",
+        "instagram_due_riyadh": "2026-12-11 22:30"
+      }
     },
     {
       "id": "cyber-ch3",
@@ -96,7 +104,11 @@
       "not_before": "2026-12-08",
       "slot": "evening",
       "sent_on": "2026-12-08",
-      "note": "MI uploads cyber chapters manually (from Dec 8)."
+      "note": "MI uploads cyber chapters manually (from Dec 8).",
+      "buffer": {
+        "instagram": "6b1c35628f298016c653d5a1",
+        "instagram_due_riyadh": "2026-12-12 18:00"
+      }
     },
     {
       "id": "cyber-ch4",
@@ -125,7 +137,11 @@
       "pinned_comment_suggestion": "Quick check 👇 Is 2FA turned ON for your email? Reply YES ✅ or NOT YET ⏳ (and never share your code with anyone!)",
       "slot": "evening",
       "sent_on": "2026-12-09",
-      "note": "First chapter with the female CyRukh (MI, Dec 9). MI uploads manually; 6 PM suggested."
+      "note": "First chapter with the female CyRukh (MI, Dec 9). MI uploads manually; 6 PM suggested.",
+      "buffer": {
+        "instagram": "6b1c35622db604a50892bf9b",
+        "instagram_due_riyadh": "2026-12-12 21:00"
+      }
     },
     {
       "id": "cyber-ch5",
