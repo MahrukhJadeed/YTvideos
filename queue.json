@@ -323,6 +323,36 @@
       "posted_on": "2026-12-11",
       "publish_at": "2026-12-11T17:00:00Z",
       "note": "Uploaded Dec 11 by daily job; public 8 PM Riyadh Dec 11."
+    },
+    {
+      "id": "jmeter-l3",
+      "slot": "morning",
+      "kind": "long",
+      "status": "ready",
+      "file": "jmeter-lesson-3.mp4",
+      "thumbnail": "jmeter-lesson-3-thumbnail.jpg",
+      "title": "JMeter Tutorial for Beginners: Read Results Like a Pro (Average vs Median vs 90% Line) | Lesson 3",
+      "description": "Your average response time looks great... but is it lying to you? 🤔 In Lesson 3 of JMeter from Zero you learn to read JMeter results like a pro.\n\n▶️ Missed Lesson 2 (your first test plan)? https://www.youtube.com/watch?v=h1kInTXEr8o\n\nIn this lesson:\n✅ Summary Report: # Samples, Average, Min, Max, Std. Dev., Error %, Throughput\n✅ Aggregate Report (Add > Listener > Aggregate Report): Median + 90% / 95% / 99% lines\n✅ Why averages lie: 9 fast requests + 1 slow one, and the average describes nobody\n✅ Median = the middle value; one slow request can't drag it up\n✅ 90% line = 90% of requests took no more than this time; 95% / 99% lines show your slowest users\n✅ Throughput (requests per second) and Error % (check errors first!)\n✅ The tip: which numbers to put in your test report\n⚠️ Only load test systems you own or have written permission to test.\n(The numbers in this lesson are a simple teaching example.)\n\n⏱️ Chapters\n0:00 Is your average lying?\n0:20 Today's plan + safe target\n0:42 The Summary Report\n1:05 The Aggregate Report\n1:21 Example: 10 response times\n1:34 Average: why it lies\n1:50 Median: the middle\n2:03 90%, 95% and 99% lines\n2:23 Throughput + Error %\n2:42 What to put in your report\n3:02 Quick quiz\n3:23 Recap + Lesson 4\n\n📚 Next: Lesson 4, realistic users: ramp-up, loops and think time (timers).\n🔔 Subscribe to CyRukh so you don't miss it! What was your 90% line? Tell me in the comments.\n\n#jmeter #performancetesting #loadtesting #jmetertutorial #softwaretesting #qa #qaengineer #testautomation #apachejmeter #performancetester #learnjmeter #percentile",
+      "tags": [
+        "jmeter",
+        "jmeter tutorial",
+        "jmeter tutorial for beginners",
+        "apache jmeter",
+        "jmeter aggregate report",
+        "jmeter summary report",
+        "90th percentile",
+        "percentile response time",
+        "average vs median",
+        "jmeter results analysis",
+        "performance testing",
+        "load testing",
+        "performance testing tutorial",
+        "software testing",
+        "CyRukh"
+      ],
+      "pinned_comment_suggestion": "Quiz time 🧠 9 requests take 200 ms and 1 takes 3 seconds. Which number shows that slow user: the Median or the 99% Line? Answer below 👇",
+      "category_id": "27",
+      "note": "Built Dec 11 by daily job (3:44, 1920x1080). Upload Dec 12, public 8 PM Riyadh."
     }
   ]
 }

@@ -124,8 +124,8 @@ Analysis). MI wants to learn the tool through this series too, so lessons must b
 | # | Lesson | Key teaching points |
 |---|---|---|
 | 1 | What is performance testing + JMeter + install (posted) | free & open source (Apache); response time/throughput/error rate; load/stress/spike/soak; virtual users = threads; not a browser; Test Plan/Thread Group/Sampler/Listener; Java 17+, Binaries zip, unzip (no spaces), bin/jmeter(.bat); GUI to build, CLI to run; only test what you own |
-| 2 | Your first test plan | add Thread Group (10 users, ramp-up 10, loop 1), HTTP Request (server, path), View Results Tree + Summary Report; save .jmx; run; read green/red results; use a local demo app or your own test site |
-| 3 | Reading results | Summary/Aggregate Report; average vs median vs 90th/95th percentile; throughput; error %; why averages lie |
+| 2 | Your first test plan (posted) | add Thread Group (10 users, ramp-up 10, loop 1), HTTP Request (server, path), View Results Tree + Summary Report; save .jmx; run; read green/red results; use a local demo app or your own test site |
+| 3 | Reading results (built Dec 11) | Summary/Aggregate Report; average vs median vs 90th/95th percentile; throughput; error %; why averages lie |
 | 4 | Realistic users | ramp-up, loops/duration, think time with timers (Constant / Uniform Random Timer) |
 | 5 | Assertions | Response Assertion, Duration Assertion, JSON Assertion; a 200 OK can still be wrong |
 | 6 | Recording | HTTP(S) Test Script Recorder, proxy + certificate, cleaning the recording |
