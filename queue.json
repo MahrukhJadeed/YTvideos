@@ -403,6 +403,37 @@
       "uploaded_on": "2026-12-12",
       "posted_on": "2026-12-12",
       "publish_at": "2026-12-12T17:00:00Z"
+    },
+    {
+      "id": "jmeter-l3-short",
+      "slot": "morning",
+      "kind": "short",
+      "link_from": "jmeter-l3",
+      "status": "ready",
+      "file": "jmeter-lesson-3-short.mp4",
+      "thumbnail": "jmeter-lesson-3-short-thumbnail.jpg",
+      "title": "Is your JMeter average LYING? Average vs median vs 95% line #shorts",
+      "description": "▶️ FULL Lesson 3 (read every JMeter result like a pro): {LONG_URL}\n\nYour average response time looks great... but is it hiding a slow user?\n✅ AVERAGE: 9 fast requests + 1 slow one = 516 ms, and nobody actually waited that long\n✅ MEDIAN: the middle value (~240 ms); one slow request can't drag it up\n✅ 95% LINE: shows your slowest users (here: 3000 ms)\n✅ ERROR %: check it first. Fast answers don't help if they fail\n(The numbers are a simple teaching example.)\n\nJMeter is free and open source: learn it step by step with the JMeter from Zero series.\nFollow CyRukh so you don't miss Lesson 4!\n\n#jmeter #performancetesting #loadtesting #jmetertutorial #softwaretesting #qa #apachejmeter #percentile #qaengineer #learnjmeter #shorts",
+      "tags": [
+        "jmeter",
+        "jmeter tutorial",
+        "apache jmeter",
+        "jmeter aggregate report",
+        "average vs median",
+        "90th percentile",
+        "95th percentile",
+        "percentile response time",
+        "performance testing",
+        "load testing",
+        "jmeter for beginners",
+        "software testing",
+        "CyRukh",
+        "shorts"
+      ],
+      "pinned_comment_suggestion": "Full Lesson 3 (read your results like a pro) 👉 {LONG_URL}  Quick quiz: which number shows the slow user, the Median or the 95% Line? 👇",
+      "category_id": "27",
+      "not_before": "2026-12-13",
+      "note": "Built Dec 12 by daily job (48 s, 1080x1920). Upload Dec 13, public 8 PM Riyadh."
     }
   ]
 }
