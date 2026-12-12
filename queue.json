@@ -203,7 +203,7 @@
     },
     {
       "id": "cyber-ch7",
-      "status": "ready",
+      "status": "sent_to_mi",
       "file": "cyber-chapter-7.mp4",
       "thumbnail": "cyber-chapter-7-thumbnail.jpg",
       "title": "Your apps are LISTENING? 🎙️ Chapter 7: 3 app permission checks #shorts",
@@ -227,7 +227,8 @@
       ],
       "pinned_comment_suggestion": "Quick check 👇 Which app on your phone had a permission it did NOT need? Tell me below (mine was a flashlight app 🔦🎙️)",
       "slot": "evening",
-      "note": "Theme circuit, contrarian hook. Sara 9.5 -> 9.6/10. 60 s. MI uploads manually; 6 PM suggested."
+      "note": "Theme circuit, contrarian hook. Sara 9.5 -> 9.6/10. 60 s. MI uploads manually; 6 PM suggested.",
+      "sent_on": "2026-12-12"
     },
     {
       "id": "jmeter-l1",
