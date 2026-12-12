@@ -1,0 +1,29 @@
+TITLE:
+Your apps are LISTENING? 🎙️ Chapter 7: 3 app permission checks #shorts
+
+DESCRIPTION:
+🎙️ Why does a flashlight app want your microphone?
+
+Chapter 7 of Cyber Safe in 40 Seconds: most phone spying doesn't need a hacker. You already tapped "Allow". 3 quick checks:
+✅ Check 1: open Settings → Privacy and look at Camera, Microphone and Location. If an app doesn't need it, switch it OFF.
+✅ Check 2: for location, choose "While using the app" or "Ask every time", not "Always".
+✅ Check 3 (the one most people skip): delete apps you don't use. Old apps can still hold your permissions.
+✅ Bonus: install apps only from the official App Store or Google Play, never from a link in a chat.
+Next time an app asks, ask yourself: does it REALLY need this?
+
+🔄 Chapter 8 is next: that annoying update button, and why it protects you.
+Follow CyRukh so you don't miss it!
+
+#cybersecurity #apppermissions #privacy #phonesecurity #mobilesecurity #androidtips #iphonetips #onlinesafety #cybersafety #dataprivacy #techtips #cybersecurityawareness #shorts
+
+TAGS:
+cybersecurity, app permissions, phone privacy, microphone permission, camera permission, location permission, is my phone listening, mobile security, android tips, iphone tips, delete unused apps, online safety, cybersecurity for beginners, CyRukh, shorts
+
+PINNED COMMENT:
+Quick check 👇 Which app on your phone had a permission it did NOT need? Tell me below (mine was a flashlight app 🔦🎙️)
+
+SETTINGS:
+Category: Education
+Audience: No, it's not made for kids
+Schedule time: 6:00 PM Riyadh (suggested, so it doesn't compete with the 8 PM JMeter video)
+Thumbnail: cyber-chapter-7-thumbnail.jpg

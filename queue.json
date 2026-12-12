@@ -202,6 +202,34 @@
       "note": "Theme midnight, question hook. Sara 9 -> 9.5/10. MI uploads manually; 6 PM suggested."
     },
     {
+      "id": "cyber-ch7",
+      "status": "ready",
+      "file": "cyber-chapter-7.mp4",
+      "thumbnail": "cyber-chapter-7-thumbnail.jpg",
+      "title": "Your apps are LISTENING? 🎙️ Chapter 7: 3 app permission checks #shorts",
+      "description": "🎙️ Why does a flashlight app want your microphone?\n\nChapter 7 of Cyber Safe in 40 Seconds: most phone spying doesn't need a hacker. You already tapped \"Allow\". 3 quick checks:\n✅ Check 1: open Settings → Privacy and look at Camera, Microphone and Location. If an app doesn't need it, switch it OFF.\n✅ Check 2: for location, choose \"While using the app\" or \"Ask every time\", not \"Always\".\n✅ Check 3 (the one most people skip): delete apps you don't use. Old apps can still hold your permissions.\n✅ Bonus: install apps only from the official App Store or Google Play, never from a link in a chat.\nNext time an app asks, ask yourself: does it REALLY need this?\n\n🔄 Chapter 8 is next: that annoying update button, and why it protects you.\nFollow CyRukh so you don't miss it!\n\n#cybersecurity #apppermissions #privacy #phonesecurity #mobilesecurity #androidtips #iphonetips #onlinesafety #cybersafety #dataprivacy #techtips #cybersecurityawareness #shorts",
+      "tags": [
+        "cybersecurity",
+        "app permissions",
+        "phone privacy",
+        "microphone permission",
+        "camera permission",
+        "location permission",
+        "is my phone listening",
+        "mobile security",
+        "android tips",
+        "iphone tips",
+        "delete unused apps",
+        "online safety",
+        "cybersecurity for beginners",
+        "CyRukh",
+        "shorts"
+      ],
+      "pinned_comment_suggestion": "Quick check 👇 Which app on your phone had a permission it did NOT need? Tell me below (mine was a flashlight app 🔦🎙️)",
+      "slot": "evening",
+      "note": "Theme circuit, contrarian hook. Sara 9.5 -> 9.6/10. 60 s. MI uploads manually; 6 PM suggested."
+    },
+    {
       "id": "jmeter-l1",
       "slot": "morning",
       "kind": "long",
