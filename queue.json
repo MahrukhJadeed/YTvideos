@@ -344,7 +344,7 @@
       "id": "jmeter-l3",
       "slot": "morning",
       "kind": "long",
-      "status": "ready",
+      "status": "posted",
       "file": "jmeter-lesson-3.mp4",
       "thumbnail": "jmeter-lesson-3-thumbnail.jpg",
       "title": "JMeter Tutorial for Beginners: Read Results Like a Pro (Average vs Median vs 90% Line) | Lesson 3",
@@ -368,7 +368,12 @@
       ],
       "pinned_comment_suggestion": "Quiz time 🧠 9 requests take 200 ms and 1 takes 3 seconds. Which number shows that slow user: the Median or the 99% Line? Answer below 👇",
       "category_id": "27",
-      "note": "Built Dec 11 by daily job (3:44, 1920x1080). Upload Dec 12, public 8 PM Riyadh."
+      "note": "Built Dec 11 by daily job (3:44, 1920x1080). Uploaded Dec 12 by daily job; public 8 PM Riyadh Dec 12.",
+      "video_id": "ZAEXbFjAMwM",
+      "url": "https://www.youtube.com/watch?v=ZAEXbFjAMwM",
+      "uploaded_on": "2026-12-12",
+      "posted_on": "2026-12-12",
+      "publish_at": "2026-12-12T17:00:00Z"
     }
   ]
 }
