@@ -58,7 +58,7 @@ TX = {
         ["2 rules: never share the code. Turn ON two-step verification."],
         ["Done! A code alone can't steal my WhatsApp.", "Send this to your family! Follow CyRukh."]],
    tag="SCAM ALERT // WHATSAPP CODE", friend="Ayesha", fmsg1="Sorry! I sent you a 6-digit", fmsg2="code by mistake. Send it back?",
-   sms1="WhatsApp code: 482-913", sms2="Don't share this code with others", stop="DON'T SEND IT!", key="= KEY TO YOUR WHATSAPP",
+   sms1="WhatsApp code: 482-913", sms2="Don't share this code with others", stop="DON'T SEND IT!", cover=("WHATSAPP", "CODE SCAM", "DON'T SEND IT BACK!"), key="= KEY TO YOUR WHATSAPP",
    h1="HOW THE SCAM WORKS", s_scam="scammer types", s_num="YOUR number", s_code="code goes to YOU", taken="ACCOUNT TAKEN",
    fam=["Mom, urgent! Send money", "Transfer now, I'll explain"], h2="FRIEND'S NUMBER?", hacked="maybe HACKED",
    call="CALL HER FIRST", h3="2 RULES", r1="Never share a WhatsApp code", r2a="Settings > Account >", r2b="Two-step verification: ON",
@@ -70,7 +70,7 @@ TX = {
         ["Code kisi ko mat do. Two-step verification ON!"],
         ["Ho gaya! Ab sirf code se WhatsApp nahi jaayega.", "Family ko bhejo! Follow CyRukh."]],
    tag="SCAM ALERT // WHATSAPP CODE", friend="Ayesha", fmsg1="Sorry! Galti se 6-digit code", fmsg2="bhej diya. Wapas bhej do?",
-   sms1="WhatsApp code: 482-913", sms2="Don't share this code with others", stop="MAT BHEJO!", key="= WHATSAPP KI CHAABI",
+   sms1="WhatsApp code: 482-913", sms2="Don't share this code with others", stop="MAT BHEJO!", cover=("WHATSAPP", "CODE SCAM", "CODE MAT BHEJO!"), key="= WHATSAPP KI CHAABI",
    h1="SCAM KAISE HOTA HAI", s_scam="scammer likhta hai", s_num="TUMHARA number", s_code="code TUMHE aata hai", taken="ACCOUNT GAYA",
    fam=["Ammi, urgent! Paise bhejo", "Abhi transfer karo, please"], h2="DOST KA NUMBER?", hacked="shayad HACK",
    call="PEHLE CALL KARO", h3="2 RULES", r1="WhatsApp code kisi ko mat do", r2a="Settings > Account >", r2b="Two-step verification: ON",
@@ -92,11 +92,24 @@ def callicon(fr, x, y, s, a, col=GREEN):
     fr.d.ellipse([x - 40*s, y - 40*s, x + 40*s, y + 40*s], fill=A(col, a))
     fr.d.rounded_rectangle([x - 18*s, y - 22*s, x + 18*s, y + 22*s], int(8*s), outline=A(WHITE, a), width=int(6*s))
 
+TT = 1.8   # opening cover: 2-3 HUGE words, visible from frame 1 (this frame is the Instagram/Shorts cover)
+def cover(fr, t):
+    out = 1 - clamp((t - TT + 0.25) / 0.25)
+    if out <= 0: return
+    l1, l2, pill = TX["cover"]
+    pul = 1 + 0.025 * math.sin(t * 9)
+    for txt, y, col in ((l1, 380, WHITE), (l2, 550, GOLD)):
+        fr.d.text((W / 2, y), txt, font=F(BOLD, int(150 * pul)), fill=A(col, out), anchor="mm", stroke_width=12, stroke_fill=A((10, 8, 16), out))
+    f = F(BOLD, 66); w = f.getlength(pill) + 80
+    fr.rrect([W / 2 - w / 2, 650, W / 2 + w / 2, 745], (210, 20, 40), out, r=48, outline=WHITE, width=6)
+    fr.text(pill, 697, 66, WHITE, BOLD, out)
+
 def s0(fr, t):
     C = CUES[0]
     fr.glitch(TX["tag"], 250, 44, RED, 1, t, 0.4)
+    cover(fr, t)
     fade = 1 - clamp((t - C[1] - 2.0) / 0.3)
-    a = fade
+    a = fade * ease((t - TT) / 0.3)
     if a > 0:
         # chat card visible from the very first frame
         fr.rrect([60, 295, 1020, 550], (18, 22, 32), a, r=26, outline=(60, 75, 110), width=3)
@@ -105,7 +118,7 @@ def s0(fr, t):
         bubble(fr, 80, 375, 900, 475, a)
         fr.text(TX["fmsg1"], 402, 40, WHITE, BOLD, a, x=100, anchor="lm")
         fr.text(TX["fmsg2"], 448, 40, WHITE, BOLD, a, x=100, anchor="lm")
-        ps = ease((t - 0.8) / 0.3) * a
+        ps = ease((t - TT - 0.6) / 0.3) * a
         fr.rrect([440, 485, 1005, 540], (236, 240, 246), ps, r=16)
         fr.text(TX["sms1"], 512, 34, (20, 24, 40), BOLD, ps, x=722)
     if t > C[1]:
@@ -219,6 +232,7 @@ def characters(cf, i, t, tg):
         st = CUES[i][k]
         a = ease((t - st + 0.05) / 0.2)
         if i < len(SCENES) - 1 and t > DURS[i] - 0.25: a *= 1 - ease((t - (DURS[i] - 0.25)) / 0.25)
+        if i == 0: a *= ease((t - TT) / 0.25)
         if who == "sara": speech(cf, CAP[i][k], 510, 790, 900, WHITE, (192, 132, 252), a, "left")
         else: speech(cf, CAP[i][k], 560, 740, 900, WHITE, GREEN, a, "right")
 

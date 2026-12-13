@@ -96,6 +96,11 @@ swiped away in the first 1–2 s (a still 0.4 s thumbnail intro made that worse)
 - **Shorts are 35–45 s** (cyber chapters AND JMeter teaser Shorts). Fewer lines, one idea per scene.
 - **No still intro frame.** Do NOT prepend the thumbnail (`intro.mp4`); the first frame already shows the hook visual
   and big text, and the voice starts at ~0.25 s (mix without `adelay`, audio.py `INTRO = 0.0`).
+- **Big cover title in the first 1.8 s (MI, Dec 13: "I cannot read it, it should be very big").** Instagram and the
+  Shorts feed use the opening frame as the cover, and the Instagram grid shows only the middle 3:4 (y≈240–1680) at a
+  tiny size. So scene 0 opens (from frame 1, no fade-in) with 2–3 HUGE words: 150 px Poppins Bold, white + gold, thick
+  black outline, at y≈380/550, plus a red pill (66 px) at y≈700; speech bubbles start after it (see `cover()` and `TT`
+  in pipeline/scam-alert-1). In Buffer set assets video metadata thumbnailOffset 300 (ms) so the cover is that frame.
 - **Captions max 2 lines** (≈50 characters in a speech bubble) so they never cover the content area (y 230–550).
 - **Topics like Ch2**: personal, specific, everyday scams common in the Gulf/Pakistan (fake delivery SMS, WhatsApp
   code scam, fake "bank employee" call, OTP requests). Template: `pipeline/scam-alert-1/` (WhatsApp code scam, EN + Urdu).
