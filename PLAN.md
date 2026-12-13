@@ -72,8 +72,8 @@ Work in a copy of `pipeline/` (all scripts read/write the current folder; set `V
 5. Thumbnail: adapt `example_thumbnail.py` (CHAPTER badge, short question hook in big text, Sara,
    CyRukh logo) → `Chapter N thumbnail.jpg`.
 6. Render: `python3 audio.py` (edit its per-scene sound effects if needed), render all scenes in
-   parallel (`python3 chN.py scene i`), 0.4 s intro from the thumbnail, concat, mix
-   (music 0.5, voice 1.6 with 400 ms delay, sfx 0.85, alimiter) — see commands in this guide's
+   parallel (`python3 chN.py scene i`), concat (NO thumbnail intro), mix
+   (music 0.5, voice 1.6, sfx 0.85, alimiter) — see commands in this guide's
    history or the Chapter 2 build.
 7. Commit `cyber-chapter-N.mp4` + `cyber-chapter-N-thumbnail.jpg` and add a queue item
    (status "ready") with title, description (bullet summary + hashtags), tags, pinned comment.
