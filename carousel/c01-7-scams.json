@@ -1,0 +1,27 @@
+{"id": "c01-7-scams",
+ "cover": {"kicker": "SCAM ALERT", "big": "7 SCAMS", "sub": "on your phone right now. Spot them before you tap!", "img": "sara_worry.png"},
+ "slides": [
+  {"n": 1, "title": "Fake delivery message", "color": "#fbbf24",
+   "says": "\"Your parcel is on hold. Pay 2 SAR within 1 hour: [link]\"",
+   "sign": "A tiny fee, a rush, and a link.", "do": "Track parcels only in the official courier app. Delete the message."},
+  {"n": 2, "title": "\"Unpaid fine\" message", "color": "#f97316",
+   "says": "\"You have an unpaid traffic fine. Pay today or it doubles: [link]\"",
+   "sign": "Threats + a deadline + a link.", "do": "Check fines only in the official government app or website."},
+  {"n": 3, "title": "Fake bank call", "color": "#f43f5e",
+   "says": "\"I'm calling from your bank. Your card is blocked. Tell me the code we just sent.\"",
+   "sign": "They ask for an OTP, PIN or password.", "do": "Hang up. Call the number on the back of your card."},
+  {"n": 4, "title": "WhatsApp code \"by mistake\"", "color": "#22c55e",
+   "says": "\"Sorry! I sent you a 6-digit code by mistake. Can you send it back?\"",
+   "sign": "Anyone asking for your code.", "do": "Never share it. Turn on WhatsApp two-step verification."},
+  {"n": 5, "title": "Job offer that asks YOU to pay", "color": "#38bdf8",
+   "says": "\"You're hired! Just pay the visa / registration fee first.\"",
+   "sign": "You pay before you work.", "do": "Real employers don't charge you to apply. Check the company yourself."},
+  {"n": 6, "title": "\"Guaranteed profit\" investment", "color": "#a78bfa",
+   "says": "\"Invest 1,000 today, get 3,000 in a week. 100% guaranteed!\"",
+   "sign": "Guaranteed, fast, big profit.", "do": "Check the company is licensed by your country's financial regulator."},
+  {"n": 7, "title": "Too-good online deal", "color": "#fb7185",
+   "says": "\"iPhone at half price! Today only. Bank transfer only.\"",
+   "sign": "New account, huge discount, transfer only.", "do": "Buy from trusted shops. Pay with a protected payment method."}
+ ],
+ "cta": {"title": "FREE Phone Safety Checklist", "line1": "I'll send you my 14-step checklist in DM.", "line2": "Share this with your family!", "img": "sara_smile.png"}
+}
