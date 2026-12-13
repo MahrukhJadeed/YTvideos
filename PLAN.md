@@ -154,12 +154,12 @@ Analysis). MI wants to learn the tool through this series too, so lessons must b
 | 2 | Your first test plan (posted) | add Thread Group (10 users, ramp-up 10, loop 1), HTTP Request (server, path), View Results Tree + Summary Report; save .jmx; run; read green/red results; use a local demo app or your own test site |
 | 3 | Reading results (posted Dec 12; teaser Short posted Dec 13) | Summary/Aggregate Report; average vs median vs 90th/95th percentile; throughput; error %; why averages lie |
 | 4 | Realistic users (built Dec 13) | ramp-up, loops/duration, think time with timers (Constant / Uniform Random Timer) |
-| 5 | Assertions | Response Assertion, Duration Assertion, JSON Assertion; a 200 OK can still be wrong |
-| 6 | Recording | HTTP(S) Test Script Recorder, proxy + certificate, cleaning the recording |
-| 7 | Test data | variables, CSV Data Set Config, many users with different logins |
-| 8 | Correlation | dynamic tokens/session IDs; Regular Expression & JSON Extractors |
-| 9 | CLI + HTML report | `jmeter -n -t plan.jmx -l results.jtl -e -o report`; reading the dashboard |
-| 10 | Finding the bottleneck | reading graphs, response time vs users, server monitoring basics; then start LoadRunner season |
+| 5 | Is the answer correct? (assertions + test data) | Response Assertion, Duration Assertion, JSON Assertion: a 200 OK can still be the wrong page; variables + CSV Data Set Config: many users with different logins |
+| 6 | Record a real user (recording + correlation) | HTTP(S) Test Script Recorder, proxy + certificate, cleaning the recording; dynamic tokens/session IDs with Regular Expression & JSON Extractors |
+| 7 | FINALE: run it like a pro | `jmeter -n -t plan.jmx -l results.jtl -e -o report`; reading the HTML dashboard; finding the bottleneck (response time vs users, server monitoring basics); recap of the whole series; teaser for the Playwright series |
+
+**MI, Dec 14: JMeter ends after Lesson 7** (each lesson + its teaser Short, ~Dec 21). **Next series: Playwright** ("Playwright from Zero",
+same long-lesson + teaser-Short format, Rayan + CyRukh, free/open source, only test sites you own or demo sites). LoadRunner is postponed.
 
 ## Queue fields for this series
 `"slot": "morning"` (cyber items are `"slot": "evening"`, default), `"kind": "long" | "short"`,
