@@ -164,6 +164,29 @@ Same 35–45 s format; sent to MI + Instagram/LinkedIn via Buffer. Only real out
 face in the middle, she says the hook, e.g. "I'm Mahrukh, a penetration tester — here's a scam I see every week"),
 use it as the first 2–3 s of the matching Short with the big cover title on top, then cut to the cartoon.
 
+## Reference reels to learn from (MI, Dec 14: "keep these in memory and use them for our reels")
+Studied from MI's screenshots. Copy the LESSONS, never their content, characters, designs or claims.
+- **adilet.fndr** (faceless "AI tools" reels, 52 posts, ~72K followers; most reels 15K–50K views, best 290K and 1.4M):
+  1. **One recurring cartoon avatar in EVERY reel** (himself as a cartoon), small in the bottom-right corner, pointing at
+     or reacting to the content. The content fills the top ~70%. → For CyRukh: MI's avatar (the CyRukh hijabi girl)
+     as the corner presenter; the scam message / app screen gets most of the frame.
+  2. **Editorial typography**: off-white paper or warm textured backgrounds; big black sans-serif text with ONE key word
+     in a coloured *italic serif*; a tiny mono label on top like "// 03 · scam alert". Text appears in sync with the voice.
+  3. **Real-looking screens**: router admin page, chat app, a social post, a phone notification — big, clean, believable
+     (generic, no real logos or real people). His Wi-Fi/router security reel got 18.5K → cyber topics work in this format.
+  4. **Topics people already search for**: brand-new releases/news, "free" / "no limit" / "unlimited" benefits, one-line
+     hacks. → For CyRukh: new scam waves, new phone safety features, free security tools, AI for ethical hackers.
+  5. **Pins his 3 best reels** at the top of the profile; numbered series labels ("// 09 · type one line").
+  6. Sells his own tool via a landing page with big claims ("61k followers in 2 months", "$6.5k brand deals") — claims
+     we can't verify; don't copy that style of claim.
+- **_post2all** (26 posts, ~2K followers in 3 weeks): almost all reels get a few hundred views; ONE reel went viral with
+  "Comment SKILLS and I'll DM you all 5 install links" (8.8K comments, 9.2K shares). Light clean design, short bold
+  headline, very readable. → our comment-keyword PDFs (SAFE / HACK / JMETER) and the light carousel style.
+- **erika.prompts / iknowig / AIwithchan**: comment-keyword giveaways + saveable lists; real faces; big promises.
+**How to apply:** new carousels can use the editorial look now (paper background, italic accent word, mono label).
+For Shorts, the content-first layout with a small corner presenter is a bigger template change: prototype it first,
+show MI, and only switch the daily Shorts after she approves.
+
 ---
 # Series 2: "JMeter from Zero" (goes public 8:00 PM Asia/Riyadh) — MI's decisions, Dec 2026
 MI chose **JMeter** first (free/open source, so every viewer can practise; most Gulf banking job ads ask for
