@@ -1,0 +1,27 @@
+TITLE:
+Still tapping "Remind me later"? 🔄 Chapter 8: 3 reasons updates matter #shorts
+
+DESCRIPTION:
+🔄 "Remind me later"... again? That button might be the riskiest one on your phone.
+
+Chapter 8 of Cyber Safe in 40 Seconds: 3 reasons to stop putting off updates.
+✅ Reason 1: many updates fix SECURITY HOLES. Once a fix is out, attackers learn about the hole too, so phones that don't update become the easiest target.
+✅ Reason 2: you don't have to remember. Turn on automatic updates for your phone (Settings > Software Update) AND for your apps (App Store / Google Play). Leave it charging on Wi-Fi at night and it can update while you sleep.
+✅ Reason 3 (the one most people miss): real updates only come from Settings or the official app store. A website pop-up shouting "UPDATE NOW!" is a trap. Close it.
+
+🏦 Chapter 9 is next: how to lock down your banking app.
+Follow CyRukh so you don't miss it!
+
+#cybersecurity #softwareupdate #phoneupdate #mobilesecurity #onlinesafety #cybersafety #scamalert #techtips #iphonetips #androidtips #privacy #cybersecurityawareness #shorts
+
+TAGS (comma-separated):
+software update, why update your phone, phone security, automatic updates, mobile security, cybersecurity, cyber safety, fake update popup, security patch, iphone update, android update, online safety, cybersecurity for beginners, CyRukh, shorts
+
+PINNED COMMENT:
+Be honest: how many times have you tapped "Remind me later" this month? 😅 Go check Settings > Software Update right now and tell me if you found one waiting 👇
+
+SETTINGS:
+- Category: Education
+- Audience: No, it's not made for kids
+- Visibility: Schedule, 6:00 PM Riyadh (Dec 13) suggested, so it doesn't compete with the 8 PM JMeter video
+- Thumbnail: cyber-chapter-8-thumbnail.jpg (YouTube Studio > Content > pencil > Thumbnail)

@@ -20,7 +20,7 @@ Every video ends with a teaser for the next chapter and "Follow CyRukh" (voice s
 | 5 | Spot a fake message (phishing) (theme neon, story hook, sent to MI) | urgency, threats, prizes; check sender; don't tap links — open the official app; report & delete | 9/10 |
 | 6 | Public Wi-Fi (theme midnight, question hook, sent to MI) | fake hotspots; avoid banking on public Wi-Fi; use mobile data; auto-join off + forget network; check HTTPS | 9.5/10 |
 | 7 | App permissions (theme circuit, contrarian hook, sent to MI) | review camera/mic/location; location only while using; delete unused apps; official stores only | 9.6/10 |
-| 8 | Why updates matter | updates patch security holes; turn on auto-update for OS and apps | 9.7/10 |
+| 8 | Why updates matter (theme aurora, list hook, sent to MI) | updates patch security holes; turn on auto-update for OS and apps | 9.7/10 |
 | 9 | Secure your banking app | official app only, app lock, transaction alerts, never screen-share, log out on shared devices | 9.8/10 |
 | 10 | What the padlock (HTTPS) really means | encrypts the connection; does NOT mean the site is honest | 9.9/10 |
 | 11 | SIM-swap attacks | what it is; add a SIM PIN / carrier account PIN; signs your SIM was taken | 10/10 |

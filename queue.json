@@ -239,6 +239,36 @@
       "sent_on": "2026-12-12"
     },
     {
+      "id": "cyber-ch8",
+      "status": "sent_to_mi",
+      "file": "cyber-chapter-8.mp4",
+      "thumbnail": "cyber-chapter-8-thumbnail.jpg",
+      "title": "Still tapping \"Remind me later\"? 🔄 Chapter 8: 3 reasons updates matter #shorts",
+      "description": "🔄 \"Remind me later\"... again? That button might be the riskiest one on your phone.\n\nChapter 8 of Cyber Safe in 40 Seconds: 3 reasons to stop putting off updates.\n✅ Reason 1: many updates fix SECURITY HOLES. Once a fix is out, attackers learn about the hole too, so phones that don't update become the easiest target.\n✅ Reason 2: you don't have to remember. Turn on automatic updates for your phone (Settings > Software Update) AND for your apps (App Store / Google Play). Leave it charging on Wi-Fi at night and it can update while you sleep.\n✅ Reason 3 (the one most people miss): real updates only come from Settings or the official app store. A website pop-up shouting \"UPDATE NOW!\" is a trap. Close it.\n\n🏦 Chapter 9 is next: how to lock down your banking app.\nFollow CyRukh so you don't miss it!\n\n#cybersecurity #softwareupdate #phoneupdate #mobilesecurity #onlinesafety #cybersafety #scamalert #techtips #iphonetips #androidtips #privacy #cybersecurityawareness #shorts",
+      "tags": [
+        "software update",
+        "why update your phone",
+        "phone security",
+        "automatic updates",
+        "mobile security",
+        "cybersecurity",
+        "cyber safety",
+        "fake update popup",
+        "security patch",
+        "iphone update",
+        "android update",
+        "online safety",
+        "cybersecurity for beginners",
+        "CyRukh",
+        "shorts"
+      ],
+      "pinned_comment_suggestion": "Be honest: how many times have you tapped \"Remind me later\" this month? 😅 Go check Settings > Software Update right now and tell me if you found one waiting 👇",
+      "category_id": "27",
+      "slot": "evening",
+      "sent_on": "2026-12-13",
+      "note": "Theme aurora (new), list hook. Sara 9.6 -> 9.7/10. 60 s. MI uploads manually; 6 PM suggested."
+    },
+    {
       "id": "jmeter-l1",
       "slot": "morning",
       "kind": "long",

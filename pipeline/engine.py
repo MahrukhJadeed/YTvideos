@@ -31,7 +31,7 @@ def back(t):
 
 # ---------- backgrounds (themes) ----------
 # Pick a theme per chapter so videos don't all look the same: put the name in theme.txt in the
-# build folder (or set THEME=...). Themes: matrix, neon, ocean, sunset, midnight, circuit.
+# build folder (or set THEME=...). Themes: matrix, neon, ocean, sunset, midnight, circuit, aurora.
 THEMES = {
     "matrix":   dict(base=(4, 8, 14),  glow=[(0, 70, 60), (10, 40, 80)],  accent=(52, 255, 140),  motif="rain"),
     "neon":     dict(base=(10, 4, 22), glow=[(85, 12, 95), (22, 20, 115)], accent=(236, 72, 153), motif="hex"),
@@ -39,6 +39,7 @@ THEMES = {
     "sunset":   dict(base=(22, 6, 18), glow=[(125, 45, 20), (95, 12, 75)], accent=(251, 146, 60), motif="bokeh"),
     "midnight": dict(base=(3, 6, 24),  glow=[(22, 32, 95), (55, 22, 95)], accent=(147, 197, 253), motif="stars"),
     "circuit":  dict(base=(4, 12, 10), glow=[(0, 62, 42), (32, 62, 0)],   accent=(163, 230, 53),  motif="circuit"),
+    "aurora":   dict(base=(4, 8, 22),  glow=[(10, 80, 90), (70, 26, 110)], accent=(94, 234, 212),  motif="aurora"),
 }
 _tf = os.path.join(OUT, "theme.txt")
 THEME = os.environ.get("THEME") or (open(_tf).read().strip() if os.path.exists(_tf) else "matrix")
@@ -103,9 +104,19 @@ elif MOTIF == "circuit":
         ld.line(path, fill=ACC + (34,), width=3, joint="curve")
         for p in (path[0], path[-1]): ld.ellipse([p[0] - 8, p[1] - 8, p[0] + 8, p[1] + 8], outline=ACC + (70,), width=3)
         PARTS.append(path)
+elif MOTIF == "aurora":
+    for k in range(9):
+        c = [ACC, (167, 139, 250), (52, 211, 153)][k % 3]
+        y0 = random.randint(0, H * 2); amp = random.randint(60, 160); wl = random.randint(500, 900); ph = random.random() * 6.28
+        pts = [(x, y0 + amp * math.sin(x / wl * 6.28 + ph)) for x in range(-40, W + 60, 30)]
+        for wdt, al in ((70, 16), (34, 26), (10, 46)):
+            ld.line(pts, fill=c + (al,), width=wdt, joint="curve")
+            ld.line([(x, y - H * 2) for x, y in pts], fill=c + (al,), width=wdt, joint="curve")
+            ld.line([(x, y + H * 2) for x, y in pts], fill=c + (al,), width=wdt, joint="curve")
+    LAYER = LAYER.filter(ImageFilter.GaussianBlur(10))
 elif MOTIF == "bubbles":
     PARTS = [(random.randint(0, W), random.random() * H, random.randint(6, 26), random.uniform(40, 110), random.random() * 6.28) for _ in range(38)]
-SPEED = {"rain": 90, "hex": 22, "bokeh": 30, "stars": 10, "circuit": 14, "bubbles": 0}[MOTIF]
+SPEED = {"rain": 90, "hex": 22, "bokeh": 30, "stars": 10, "circuit": 14, "aurora": 16, "bubbles": 0}[MOTIF]
 
 def background(tg, red=0.0):
     im = GLOWB.copy()
