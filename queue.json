@@ -511,6 +511,44 @@
       "pinned_comment_suggestion": "Quiz time 🧠 20 users with a ramp-up of 60 seconds: how often does a new user start? Answer below 👇",
       "category_id": "27",
       "note": "Built Dec 13 by daily job (4:04, 1920x1080). Upload Dec 14, public 8 PM Riyadh."
+    },
+    {
+      "id": "scam-alert-1",
+      "slot": "special",
+      "kind": "short",
+      "status": "posted_instagram",
+      "file": "scam-alert-1-whatsapp-code.mp4",
+      "file_urdu": "scam-alert-1-whatsapp-code-urdu.mp4",
+      "title": "Sent you a WhatsApp code \"by mistake\"? DON'T send it back! 🚨 #shorts",
+      "details": "scam-alert-1-upload-details.txt",
+      "buffer": {
+        "instagram": "6b1f053ecc218f1d97c95f01",
+        "instagram_due_riyadh": "2026-12-13 23:51",
+        "instagram_url": "https://www.instagram.com/reel/Dg5xzmfTQk-/"
+      },
+      "note": "Made live with MI Dec 13 (first 36 s Short with the big cover title). MI uploads to YouTube herself; Urdu version waiting for MI's verdict. MI to delete the first Instagram copy (6b1f03835f81751efe2b899a, small cover)."
+    },
+    {
+      "id": "carousel-c01",
+      "slot": "carousel",
+      "kind": "carousel",
+      "status": "scheduled",
+      "files": [
+        "carousel/out/c01-7-scams-01.jpg",
+        "carousel/out/c01-7-scams-02.jpg",
+        "carousel/out/c01-7-scams-03.jpg",
+        "carousel/out/c01-7-scams-04.jpg",
+        "carousel/out/c01-7-scams-05.jpg",
+        "carousel/out/c01-7-scams-06.jpg",
+        "carousel/out/c01-7-scams-07.jpg",
+        "carousel/out/c01-7-scams-08.jpg",
+        "carousel/out/c01-7-scams-09.jpg"
+      ],
+      "buffer": {
+        "instagram": "6b1f11dd4e5641fbcce8e9ae",
+        "instagram_due_riyadh": "2026-12-14 19:30"
+      },
+      "note": "First carousel: 7 phone scams, CTA follow + comment SAFE."
     }
   ]
 }

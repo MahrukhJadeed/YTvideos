@@ -26,7 +26,7 @@ Every video ends with a teaser for the next chapter and "Follow CyRukh" (voice s
 | 11 | SIM-swap attacks | what it is; add a SIM PIN / carrier account PIN; signs your SIM was taken | 10/10 |
 | 12 | What a penetration tester does | ethical hacking, Burp Suite shown safely, how companies get tested (Mahrukh's own field) | — |
 
-After Ch12, start "Season 2" or alternate with **Fintech Decoded** (EMIs, wallets, payment apps).
+After Ch12: Season 2 "Scam Alert" (see "Season plan + growth engine" below). Fintech Decoded later.
 
 ## Video style rules (from Chapter 3 on) — MI's requests, Dec 2026
 - **Two characters (from Ch3).** Sara is the learner: she makes the everyday mistake or asks the
@@ -115,6 +115,45 @@ swiped away in the first 1–2 s (a still 0.4 s thumbnail intro made that worse)
   `playlist_id` read field), add every JMeter video to it with `add_video_to_playlist`.
 - **LinkedIn:** if a LinkedIn channel is connected in Buffer, post JMeter Shorts there too (QA engineers live there).
 - The two old travel vlogs were set to private (MI, Dec 13): the channel stays on cyber + fintech + testing.
+
+## Season plan + growth engine (MI, Dec 14)
+**Cyber Season 1 ends with Chapter 12** (Ch9 banking app Dec 14, Ch10 HTTPS padlock Dec 15, Ch11 SIM-swap Dec 16,
+Ch12 what a penetration tester does Dec 17; Sara reaches 10/10). **Season 2 = "Scam Alert" (from Dec 18)**, one 35–45 s
+Short a day, Sara + CyRukh, same format as `pipeline/scam-alert-1` (big cover title, real-life scam message, the sign,
+what to do). Episode #1 = WhatsApp code (made Dec 13). Order (skip any already made):
+2 fake "bank employee" call asking for the OTP · 3 "unpaid traffic fine" SMS · 4 job offer that asks you to pay a fee ·
+5 "guaranteed profit" investment groups on WhatsApp/Telegram · 6 fake Instagram shop (bank transfer only) ·
+7 AI voice-clone call from a "family member" (agree a family code word) · 8 "Hi Mum, this is my new number" ·
+9 QR-code stickers over real codes (parking, restaurants) · 10 fake customer-support numbers in search results/replies ·
+11 fake Eid / national-day giveaways · 12 "you won a prize, pay the delivery fee" · 13 fake "bank update" app or APK file ·
+14 fake "your Instagram will be deleted / copyright violation" DMs · 15 fake Hajj/Umrah package offers ·
+16 "pay with gift cards" requests · 17 remote-access app (AnyDesk/TeamViewer) "tech support" scam ·
+18 fake rental listings asking for a deposit first · 19 OTP-forwarding "you sent money by mistake, send it back" ·
+20 recap: the 5 signs every scam shares. Title format: "<hook question>? 🚨 Scam Alert #N: <topic> #shorts".
+No named real companies accused of anything; generic message examples only; no made-up statistics.
+
+**Follow + comment CTA (every Short and carousel):**
+- Video: the last line is CyRukh saying "Follow Cy Rookh, and comment SAFE for my free checklist." End card shows
+  "FOLLOW + COMMENT SAFE → FREE CHECKLIST" (JMeter videos: "COMMENT JMETER → FREE CHEAT SHEET").
+- Instagram/TikTok/LinkedIn caption ends with: "🎁 FREE: my 14-step Phone Safety Checklist (PDF)\n1. Follow @m.cyrukh\n
+  2. Comment SAFE\nand I'll send it to your DM!" (JMeter: "Comment JMETER for my free JMeter Cheat Sheet").
+- YouTube can't DM: description + pinned comment give the direct link instead:
+  Checklist https://raw.githubusercontent.com/MahrukhJadeed/YTvideos/main/freebies/CyRukh-Phone-Safety-Checklist.pdf
+  Cheat sheet https://raw.githubusercontent.com/MahrukhJadeed/YTvideos/main/freebies/CyRukh-JMeter-Cheat-Sheet.pdf
+- DMs are sent by MI (or ManyChat once she connects it) — the job never DMs anyone.
+
+**Instagram carousel every day** (`carousel/make_carousel.py spec.json carousel/out`): 1080x1350, cover with HUGE words,
+one scam / tip / JMeter idea per slide (message example → THE SIGN → WHAT TO DO), last slide = follow + comment SAFE.
+Posted by Buffer as an Instagram "post" with all slides as image assets at 19:30 Riyadh. Topics rotate: scam lists,
+"settings to change today", JMeter/Playwright "in 7 slides", QA career tips. c01 = 7 phone scams (Dec 14).
+
+**"QA Lead vs AI" Short every Friday** (replaces that day's cyber/scam build): ask Claude for a real testing artifact
+(a JMeter plan, a Playwright test, test cases), then show honestly what it got right and what a QA Lead would fix.
+Same 35–45 s format; sent to MI + Instagram/LinkedIn via Buffer. Only real outputs, no invented results.
+
+**MI's face/voice intro (optional):** if MI adds a vertical clip `mi/intro-<topic>.mp4` (2–3 s, phone held upright,
+face in the middle, she says the hook, e.g. "I'm Mahrukh, a penetration tester — here's a scam I see every week"),
+use it as the first 2–3 s of the matching Short with the big cover title on top, then cut to the cartoon.
 
 ---
 # Series 2: "JMeter from Zero" (goes public 8:00 PM Asia/Riyadh) — MI's decisions, Dec 2026
