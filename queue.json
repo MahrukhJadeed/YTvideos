@@ -170,7 +170,11 @@
       "pinned_comment_suggestion": "Quick test 👇 Have you ever got a \"pay now or your parcel is returned\" text? Reply YES 📩 or NOT YET. (Never tap the link: open the official app instead!)",
       "slot": "evening",
       "sent_on": "2026-12-10",
-      "note": "Theme neon, story hook. Sara 8 -> 9/10. MI uploads manually; 6 PM suggested."
+      "note": "Theme neon, story hook. Sara 8 -> 9/10. MI uploads manually; 6 PM suggested.",
+      "buffer": {
+        "instagram": "6b1e54cdbee0e9daaecac0ff",
+        "instagram_due_riyadh": "2026-12-13 18:00"
+      }
     },
     {
       "id": "cyber-ch6",
@@ -199,7 +203,11 @@
       "pinned_comment_suggestion": "Be honest 👇 Have you ever opened your bank app on free Wi-Fi? Reply YES 😬 or NEVER ✅ (Tip: switch to mobile data first!)",
       "slot": "evening",
       "sent_on": "2026-12-11",
-      "note": "Theme midnight, question hook. Sara 9 -> 9.5/10. MI uploads manually; 6 PM suggested."
+      "note": "Theme midnight, question hook. Sara 9 -> 9.5/10. MI uploads manually; 6 PM suggested.",
+      "buffer": {
+        "instagram": "6b1e54cd74fb1334093e0733",
+        "instagram_due_riyadh": "2026-12-13 21:00"
+      }
     },
     {
       "id": "cyber-ch7",
@@ -438,7 +446,11 @@
       "url": "https://www.youtube.com/watch?v=VM0Ci9RKB3M",
       "uploaded_on": "2026-12-13",
       "posted_on": "2026-12-13",
-      "publish_at": "2026-12-13T17:00:00Z"
+      "publish_at": "2026-12-13T17:00:00Z",
+      "buffer": {
+        "instagram": "6b1e54ce4e5641fbccad611b",
+        "instagram_due_riyadh": "2026-12-13 20:00"
+      }
     }
   ]
 }
