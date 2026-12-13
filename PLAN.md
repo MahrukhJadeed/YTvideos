@@ -140,15 +140,24 @@ No named real companies accused of anything; generic message examples only; no m
 - YouTube can't DM: description + pinned comment give the direct link instead:
   Checklist https://raw.githubusercontent.com/MahrukhJadeed/YTvideos/main/freebies/CyRukh-Phone-Safety-Checklist.pdf
   Cheat sheet https://raw.githubusercontent.com/MahrukhJadeed/YTvideos/main/freebies/CyRukh-JMeter-Cheat-Sheet.pdf
+- Third keyword (MI, Dec 14): **HACK** → "10 Claude Prompts for Ethical Hackers" PDF
+  https://raw.githubusercontent.com/MahrukhJadeed/YTvideos/main/freebies/CyRukh-10-Claude-Prompts-for-Ethical-Hackers.pdf
+  for AI / ethical-hacking posts. (MI suggested "crackers"; agreed instead on ETHICAL hackers: cracking/piracy content
+  is illegal and gets accounts removed. Everything is defensive and only for systems you own or may test.)
+  Later the same idea for testers/testing tools (e.g. "10 Claude prompts for testers", keyword TEST).
 - DMs are sent by MI (or ManyChat once she connects it) — the job never DMs anyone.
 
 **Instagram carousel every day** (`carousel/make_carousel.py spec.json carousel/out`): 1080x1350, cover with HUGE words,
 one scam / tip / JMeter idea per slide (message example → THE SIGN → WHAT TO DO), last slide = follow + comment SAFE.
 Posted by Buffer as an Instagram "post" with all slides as image assets at 19:30 Riyadh. Topics rotate: scam lists,
-"settings to change today", JMeter/Playwright "in 7 slides", QA career tips. c01 = 7 phone scams (Dec 14).
+"settings to change today", ethical-hacker/AI prompts (HACK), JMeter/Playwright "in 7 slides", QA career tips.
+**Alternate the two styles** (`"style": "dark"` / `"light"` in the spec) and compare views/saves after a week.
+c01 = 7 phone scams (dark, Dec 14), c02 = 10 Claude prompts for ethical hackers (light, comment HACK, Dec 15).
 
-**"QA Lead vs AI" Short every Friday** (replaces that day's cyber/scam build): ask Claude for a real testing artifact
-(a JMeter plan, a Playwright test, test cases), then show honestly what it got right and what a QA Lead would fix.
+**"Ethical hacker + AI" Short every Friday** (replaces that day's cyber/scam build; MI, Dec 14 — testing-tool topics
+come later): one prompt from the HACK PDF in action on a safe, made-up example (report writing, threat model, code
+review of sample code, explaining a CVE), showing honestly what the AI got right and what a pentester checks/fixes;
+ends with "comment HACK for all 10 prompts". Defensive only, never attack steps.
 Same 35–45 s format; sent to MI + Instagram/LinkedIn via Buffer. Only real outputs, no invented results.
 
 **MI's face/voice intro (optional):** if MI adds a vertical clip `mi/intro-<topic>.mp4` (2–3 s, phone held upright,

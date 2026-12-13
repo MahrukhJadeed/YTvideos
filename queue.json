@@ -549,6 +549,28 @@
         "instagram_due_riyadh": "2026-12-14 19:30"
       },
       "note": "First carousel: 7 phone scams, CTA follow + comment SAFE."
+    },
+    {
+      "id": "carousel-c02",
+      "slot": "carousel",
+      "kind": "carousel",
+      "style": "light",
+      "keyword": "HACK",
+      "status": "scheduled",
+      "files": [
+        "carousel/out/c02-hacker-prompts-01.jpg",
+        "carousel/out/c02-hacker-prompts-02.jpg",
+        "carousel/out/c02-hacker-prompts-03.jpg",
+        "carousel/out/c02-hacker-prompts-04.jpg",
+        "carousel/out/c02-hacker-prompts-05.jpg",
+        "carousel/out/c02-hacker-prompts-06.jpg",
+        "carousel/out/c02-hacker-prompts-07.jpg"
+      ],
+      "buffer": {
+        "instagram": "6b1f2c40409ff957989ce741",
+        "instagram_due_riyadh": "2026-12-15 19:30"
+      },
+      "note": "10 Claude prompts for ethical hackers (5 shown), comment HACK -> freebies/CyRukh-10-Claude-Prompts-for-Ethical-Hackers.pdf. First light-style carousel (A/B test vs dark)."
     }
   ]
 }
