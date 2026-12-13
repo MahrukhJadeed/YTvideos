@@ -1,0 +1,25 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from engine import *
+UR = open("lang.txt").read().strip() == "ur"
+im = background(5.0, 0.0)
+fr = Frame()
+fr.rrect([250, 150, 830, 236], (60, 10, 22), 1, r=14, outline=RED, width=4)
+fr.text("SCAM ALERT", 193, 50, RED, MONO)
+fr.glow("Got a WhatsApp code" if not UR else "WhatsApp code aaya?", 340, 84, WHITE, blur=10)
+fr.glow("DON'T SEND IT!" if not UR else "MAT BHEJO!", 470, 116 if not UR else 130, GOLD, blur=22)
+fr.rrect([110, 580, 970, 820], (236, 240, 246), 1, r=34)
+fr.text("WhatsApp code: 482-913", 650, 54, (20, 24, 40), BOLD)
+fr.text("Don't share this code with others", 720, 38, (90, 100, 120), SEMI)
+fr.rrect([300, 860, 780, 970], (200, 20, 40), 1, r=50, outline=WHITE, width=5)
+fr.text("SCAM!" if not UR else "FRAUD!", 915, 66, WHITE, BOLD)
+sara(fr, 260, 1250, 1, "worry", True, 1.0, 2.0)
+mentor(fr, 800, 1230, 1, 0.92, 2.0, talk=(0, 0), look="girl")
+fr.rrect([70, 1530, 1010, 1650], (40, 30, 8), 1, r=60, outline=GOLD, width=5)
+fr.text("Protect your WhatsApp in 40 s" if not UR else "Apna WhatsApp bachao", 1590, 50, GOLD, BOLD)
+fbb = F(BOLD, 56); tw = fbb.getlength("CyRukh") + 84; x0 = W / 2 - tw / 2
+bdg = Image.open('cyrukh-watermark.png').convert('RGBA').resize((74, 74), Image.LANCZOS)
+fr.ov.alpha_composite(bdg, (int(x0), 1730))
+fr.text("Cy", 1768, 56, WHITE, BOLD, x=x0 + 84, anchor="lm")
+fr.text("Rukh", 1768, 56, GREEN, BOLD, x=x0 + 84 + fbb.getlength("Cy"), anchor="lm")
+im.alpha_composite(fr.ov); im = im.convert("RGB"); im.save("thumb.jpg", quality=92)

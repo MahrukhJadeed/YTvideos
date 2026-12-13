@@ -62,7 +62,7 @@ Work in a copy of `pipeline/` (all scripts read/write the current folder; set `V
    - https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
    - https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
    Fonts used: Poppins (/usr/share/fonts/truetype/google-fonts) and DejaVu Sans Mono.
-2. Write `lines.json` (list of scenes, each a list of spoken lines). Aim 55–70 s total; hook in
+2. Write `lines.json` (list of scenes, each a list of spoken lines). Aim 35–45 s total (MI, Dec 13; was 55–70 s); hook in
    first line; write "E-M-I" for EMI, "Cy Rookh" for CyRukh, spell numbers in words.
    Run `TTS_SPEED=1.12 python3 tts_gen.py` → voice.wav + timing.json (prints durations).
 3. Copy `example_chapter2.py` to `chN.py` and rewrite the scene functions (one per scene; use
@@ -82,13 +82,34 @@ Work in a copy of `pipeline/` (all scripts read/write the current folder; set `V
 ```
 python3 audio.py
 for i in $(seq 0 $((NSCENES-1))); do python3 chN.py scene $i & done; wait
-ffmpeg -y -framerate 30 -i "Chapter N thumbnail.jpg" -vf "format=yuv420p,loop=-1:1,trim=duration=0.4" -r 30 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p intro.mp4
-printf "file 'intro.mp4'\n" > list.txt; for i in $(seq 0 $((NSCENES-1))); do echo "file 'scene$i.mp4'" >> list.txt; done
+# NO intro.mp4 any more (Dec 13): the video starts directly with scene 0; set INTRO = 0.0 in audio.py
+rm -f list.txt; for i in $(seq 0 $((NSCENES-1))); do echo "file 'scene$i.mp4'" >> list.txt; done
 ffmpeg -y -f concat -safe 0 -i list.txt -c copy video.mp4
-ffmpeg -y -i music.wav -i voice.wav -i sfx.wav -filter_complex "[0]volume=0.5[m];[1]adelay=400|400,aresample=44100,volume=1.6[v];[2]volume=0.85[s];[m][v][s]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]" -map "[a]" -c:a aac -b:a 160k mix.m4a
+ffmpeg -y -i music.wav -i voice.wav -i sfx.wav -filter_complex "[0]volume=0.5[m];[1]aresample=44100,volume=1.6[v];[2]volume=0.85[s];[m][v][s]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]" -map "[a]" -c:a aac -b:a 160k mix.m4a
 ffmpeg -y -i video.mp4 -i mix.m4a -map 0:v -map 1:a -c copy -shortest -movflags +faststart final.mp4
 ```
 Keep files under 90 MB (Windsor limit 100 MB).
+
+## Growth rules (MI, Dec 13 — after the first week: Ch2 got 1,270 views, most others 10–120)
+Why views were low: Shorts get a small test audience first and only spread if people watch to the end; about half
+swiped away in the first 1–2 s (a still 0.4 s thumbnail intro made that worse); long JMeter lessons hold only ~17%.
+- **Shorts are 35–45 s** (cyber chapters AND JMeter teaser Shorts). Fewer lines, one idea per scene.
+- **No still intro frame.** Do NOT prepend the thumbnail (`intro.mp4`); the first frame already shows the hook visual
+  and big text, and the voice starts at ~0.25 s (mix without `adelay`, audio.py `INTRO = 0.0`).
+- **Captions max 2 lines** (≈50 characters in a speech bubble) so they never cover the content area (y 230–550).
+- **Topics like Ch2**: personal, specific, everyday scams common in the Gulf/Pakistan (fake delivery SMS, WhatsApp
+  code scam, fake "bank employee" call, OTP requests). Template: `pipeline/scam-alert-1/` (WhatsApp code scam, EN + Urdu).
+- **Urdu trial (Dec 13):** `scam-alert-1-whatsapp-code-urdu.mp4` = Hindi TTS voices (hf_beta Sara, hf_alpha CyRukh,
+  lang "hi", Devanagari text in simple Hindustani words) + Roman Urdu captions (`lang.txt` = ur). Wait for MI's verdict
+  before making Urdu versions routinely.
+- **JMeter long-lesson thumbnails: new bright style** — `jmeter/thumbs_v2.py <n>` (yellow block, 2–3 HUGE words with
+  black outline, one simple visual, big CyRukh + Rayan faces). Add a layout per new lesson.
+- **Custom thumbnails need a verified channel** (youtube.com/verify). Try Windsor `update_video_thumbnail` after each
+  upload; if YouTube refuses, remind MI to verify.
+- **Playlist "JMeter from Zero":** Windsor cannot create playlists. Once MI creates it in Studio (and it shows in the
+  `playlist_id` read field), add every JMeter video to it with `add_video_to_playlist`.
+- **LinkedIn:** if a LinkedIn channel is connected in Buffer, post JMeter Shorts there too (QA engineers live there).
+- The two old travel vlogs were set to private (MI, Dec 13): the channel stays on cyber + fintech + testing.
 
 ---
 # Series 2: "JMeter from Zero" (goes public 8:00 PM Asia/Riyadh) — MI's decisions, Dec 2026
@@ -102,7 +123,7 @@ Analysis). MI wants to learn the tool through this series too, so lessons must b
   next chapter and sends her the mp4, thumbnail and upload details; the queue item becomes `sent_to_mi`.
 - **Buffer cross-posting (MI, Dec 11):** every vertical Short is also scheduled through Buffer (free plan, org "My organization") to Instagram Reels + TikTok (and the cyber chapter to YouTube Shorts if a CyRukh YouTube channel is connected in Buffer). Cyber at 6 PM Riyadh, JMeter Shorts at 8 PM. Long horizontal lessons stay YouTube-only (Windsor). Buffer post ids are stored in the queue item under "buffer".
 - Every lesson = a **long horizontal tutorial, ~4–6 min** (1920x1080, category 27) **plus a 40–60 s teaser Short**
-  (1080x1920) cut from it. Morning slot alternates: day A = long lesson, day B = its teaser Short.
+  (1080x1920, 35–45 s) cut from it. Morning slot alternates: day A = long lesson, day B = its teaser Short.
 - **Every Short must link its long video**: put the long video's URL in the Short's description (first lines)
   and in its pinned comment. So the long video is posted first; the Short's queue item has
   `"link_from": "<long item id>"` and `{LONG_URL}` placeholders that the posting job fills in.
