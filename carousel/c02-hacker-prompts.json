@@ -1,0 +1,21 @@
+{"id": "c02-hacker-prompts", "style": "light", "keyword": "HACK",
+ "cover": {"kicker": "FOR ETHICAL HACKERS", "big": "10 CLAUDE|PROMPTS", "sub": "", "img": "sara_smile.png"},
+ "slides": [
+  {"n": 1, "color": "#2563eb", "title": "Raw notes → pro finding",
+   "prompt": "Turn my notes from an authorized test of [system] into one finding: title, severity (CVSS reasoning), steps, impact, fix.",
+   "use": "Writing pentest reports in minutes"},
+  {"n": 2, "color": "#16a34a", "title": "Explain it to your manager",
+   "prompt": "Explain this vulnerability to a non-technical manager in 5 sentences: what, impact, likelihood, fix first, effort.",
+   "use": "Getting fixes approved faster"},
+  {"n": 3, "color": "#f59e0b", "title": "Threat-model your own app",
+   "prompt": "Do a STRIDE threat model for my app [users, data, login, APIs]: top 10 threats + one control each, as a table.",
+   "use": "Finding risks before attackers do"},
+  {"n": 4, "color": "#ef4444", "title": "Review YOUR code",
+   "prompt": "Review this code I wrote for OWASP Top 10 issues: line, why it's risky, fixed version. Don't invent problems.",
+   "use": "Secure code reviews"},
+  {"n": 5, "color": "#8b5cf6", "title": "Scanner output → fix plan",
+   "prompt": "Here's scanner output from my own systems. Flag likely false positives, merge duplicates, prioritize: this week / month / later.",
+   "use": "Turning a long alert list into a plan"}
+ ],
+ "cta": {"title": "Get ALL 10 prompts FREE", "line1": "I'll DM you the full PDF.", "line2": "Only test what you are allowed to test.", "img": "sara_smile.png"}
+}
