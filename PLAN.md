@@ -194,6 +194,8 @@ Riyadh** (catch-up order: Ch8, Ch9, Ch10, ...; Ch1–4 were uploaded by MI, Ch5�
 Plus the 1 Windsor upload (JMeter) = 3 YouTube videos a day. MI no longer uploads cyber Shorts by hand.
 - Use `youtube_file` when the item has one (Ch5–8 `cyber-chapter-N-cover.mp4`: big cover title added, 0.4 s still intro
   removed, made with `pipeline/covers/make_cover.py` + ffmpeg overlay); thumbnailOffset 300.
+- Shorts made before Ch10 got a 4 s "COMMENT SAFE" end card with CyRukh's voice appended (`*-yt.mp4`, end card in
+  `pipeline/covers/cta-safe-endcard.mp4`); always post the `youtube_file`.
 - YouTube descriptions must not contain "<" or ">" (Buffer refuses them): write "Settings → Account", not ">".
 - metadata.youtube: type "short", title, categoryId "27", madeForKids false, privacy "public". Description keeps the
   checklist link (clickable on YouTube).

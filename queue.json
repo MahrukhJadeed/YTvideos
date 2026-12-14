@@ -213,7 +213,7 @@
         "youtube": "6b1fecfafd461260c4b76c9f",
         "youtube_due_riyadh": "2026-12-14 19:00"
       },
-      "youtube_file": "cyber-chapter-6-cover.mp4"
+      "youtube_file": "cyber-chapter-6-yt.mp4"
     },
     {
       "id": "cyber-ch7",
@@ -249,7 +249,7 @@
         "youtube": "6b1fed13fd461260c4b7758d",
         "youtube_due_riyadh": "2026-12-15 15:00"
       },
-      "youtube_file": "cyber-chapter-7-cover.mp4"
+      "youtube_file": "cyber-chapter-7-yt.mp4"
     },
     {
       "id": "cyber-ch8",
@@ -284,7 +284,7 @@
         "instagram": "6b1fa78d4e5641fbcc13cd60",
         "instagram_due_riyadh": "2026-12-14 21:00"
       },
-      "youtube_file": "cyber-chapter-8-cover.mp4"
+      "youtube_file": "cyber-chapter-8-yt.mp4"
     },
     {
       "id": "cyber-ch9",
@@ -318,7 +318,8 @@
       "cover_title": true,
       "details": "cyber-chapter-9-upload-details.txt",
       "sent_on": "2026-12-14",
-      "note": "Theme vault (new), story hook, big cover title BANK APP / TRAP?, 39 s. Sara 9.7 -> 9.8/10. MI uploads manually; 6 PM suggested."
+      "note": "Theme vault (new), story hook, big cover title BANK APP / TRAP?, 39 s. Sara 9.7 -> 9.8/10. MI uploads manually; 6 PM suggested.",
+      "youtube_file": "cyber-chapter-9-yt.mp4"
     },
     {
       "id": "jmeter-l1",
@@ -618,7 +619,8 @@
         "youtube": "6b1ff51655bcb572ae5bd5f2",
         "youtube_due_riyadh": "2026-12-15 18:00"
       },
-      "note": "Made live with MI Dec 13 (first 36 s Short with the big cover title). MI uploads to YouTube herself; Urdu version waiting for MI's verdict. MI to delete the first Instagram copy (6b1f03835f81751efe2b899a, small cover)."
+      "note": "Made live with MI Dec 13 (first 36 s Short with the big cover title). MI uploads to YouTube herself; Urdu version waiting for MI's verdict. MI to delete the first Instagram copy (6b1f03835f81751efe2b899a, small cover).",
+      "youtube_file": "scam-alert-1-whatsapp-code-yt.mp4"
     },
     {
       "id": "carousel-c01",
