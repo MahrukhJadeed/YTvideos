@@ -236,7 +236,11 @@
       "pinned_comment_suggestion": "Quick check 👇 Which app on your phone had a permission it did NOT need? Tell me below (mine was a flashlight app 🔦🎙️)",
       "slot": "evening",
       "note": "Theme circuit, contrarian hook. Sara 9.5 -> 9.6/10. 60 s. MI uploads manually; 6 PM suggested.",
-      "sent_on": "2026-12-12"
+      "sent_on": "2026-12-12",
+      "buffer": {
+        "instagram": "6b1fa78d4e5641fbcc13cd5f",
+        "instagram_due_riyadh": "2026-12-14 18:00"
+      }
     },
     {
       "id": "cyber-ch8",
@@ -266,7 +270,11 @@
       "category_id": "27",
       "slot": "evening",
       "sent_on": "2026-12-13",
-      "note": "Theme aurora (new), list hook. Sara 9.6 -> 9.7/10. 60 s. MI uploads manually; 6 PM suggested."
+      "note": "Theme aurora (new), list hook. Sara 9.6 -> 9.7/10. 60 s. MI uploads manually; 6 PM suggested.",
+      "buffer": {
+        "instagram": "6b1fa78d4e5641fbcc13cd60",
+        "instagram_due_riyadh": "2026-12-14 21:00"
+      }
     },
     {
       "id": "cyber-ch9",
