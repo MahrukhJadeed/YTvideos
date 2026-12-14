@@ -31,7 +31,7 @@ def back(t):
 
 # ---------- backgrounds (themes) ----------
 # Pick a theme per chapter so videos don't all look the same: put the name in theme.txt in the
-# build folder (or set THEME=...). Themes: matrix, neon, ocean, sunset, midnight, circuit, aurora.
+# build folder (or set THEME=...). Themes: matrix, neon, ocean, sunset, midnight, circuit, aurora, vault.
 THEMES = {
     "matrix":   dict(base=(4, 8, 14),  glow=[(0, 70, 60), (10, 40, 80)],  accent=(52, 255, 140),  motif="rain"),
     "neon":     dict(base=(10, 4, 22), glow=[(85, 12, 95), (22, 20, 115)], accent=(236, 72, 153), motif="hex"),
@@ -40,6 +40,7 @@ THEMES = {
     "midnight": dict(base=(3, 6, 24),  glow=[(22, 32, 95), (55, 22, 95)], accent=(147, 197, 253), motif="stars"),
     "circuit":  dict(base=(4, 12, 10), glow=[(0, 62, 42), (32, 62, 0)],   accent=(163, 230, 53),  motif="circuit"),
     "aurora":   dict(base=(4, 8, 22),  glow=[(10, 80, 90), (70, 26, 110)], accent=(94, 234, 212),  motif="aurora"),
+    "vault":    dict(base=(6, 9, 20),  glow=[(92, 64, 8), (12, 48, 92)],  accent=(253, 224, 71),  motif="coins"),
 }
 _tf = os.path.join(OUT, "theme.txt")
 THEME = os.environ.get("THEME") or (open(_tf).read().strip() if os.path.exists(_tf) else "matrix")
@@ -114,9 +115,19 @@ elif MOTIF == "aurora":
             ld.line([(x, y - H * 2) for x, y in pts], fill=c + (al,), width=wdt, joint="curve")
             ld.line([(x, y + H * 2) for x, y in pts], fill=c + (al,), width=wdt, joint="curve")
     LAYER = LAYER.filter(ImageFilter.GaussianBlur(10))
+elif MOTIF == "coins":
+    for _ in range(34):
+        x, y, r = random.randint(0, W), random.randint(0, H * 2), random.randint(22, 70)
+        al = random.randint(26, 60)
+        for yy in (y, y - H * 2 if y > H else y + H * 2):
+            ld.ellipse([x - r, yy - r, x + r, yy + r], outline=ACC + (al,), width=4)
+            ld.ellipse([x - r * 0.62, yy - r * 0.62, x + r * 0.62, yy + r * 0.62], outline=ACC + (al // 2,), width=3)
+    for _ in range(40):
+        x, y = random.randint(0, W), random.randint(0, H * 2); k = random.randint(6, 14)
+        ld.polygon([(x, y - k), (x + k, y), (x, y + k), (x - k, y)], fill=(255, 255, 255, random.randint(20, 60)))
 elif MOTIF == "bubbles":
     PARTS = [(random.randint(0, W), random.random() * H, random.randint(6, 26), random.uniform(40, 110), random.random() * 6.28) for _ in range(38)]
-SPEED = {"rain": 90, "hex": 22, "bokeh": 30, "stars": 10, "circuit": 14, "aurora": 16, "bubbles": 0}[MOTIF]
+SPEED = {"rain": 90, "hex": 22, "bokeh": 30, "stars": 10, "circuit": 14, "aurora": 16, "coins": 26, "bubbles": 0}[MOTIF]
 
 def background(tg, red=0.0):
     im = GLOWB.copy()
