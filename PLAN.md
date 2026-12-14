@@ -279,3 +279,11 @@ same long-lesson + teaser-Short format, Rayan + CyRukh, free/open source, only t
 ## Queue fields for this series
 `"slot": "morning"` (cyber items are `"slot": "evening"`, default), `"kind": "long" | "short"`,
 `"link_from"` (Shorts only), `{LONG_URL}` placeholder in description and pinned comment.
+
+### Case Files pilot (Dec 14)
+- Pilot built: `case-file-1-iloveyou-pilot.mp4` (55 s), code in `pipeline/casefiles/ep01-iloveyou/`
+  (render.py = night drone city, dark-office CRT push-in, opened email + hidden .vbs, night-Earth globe spread,
+  headlines (DRAMATIZATION), THE MISTAKE stamp, modern phone lesson, CTA SAFE; audio.py = cinematic bed).
+- Hook (tools/hooks score 58): "This 3-word email hit millions of PCs. You'd click it too." Cover: 3 WORDS / CRASHED / THE WORLD.
+- Waiting for MI's verdict. Real footage: MI allowed pixabay.com; still need cdn.pixabay.com + pexels.com + videos.pexels.com
+  and a free API key (never commit the key - the repo is public). When it works, swap the city shots for real drone footage.
