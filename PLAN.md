@@ -190,7 +190,7 @@ show MI, and only switch the daily Shorts after she approves.
 ## YouTube Shorts via Buffer (MI, Dec 14)
 MI connected the CyRukh YouTube channel in Buffer (channel id 6b1feb65ce80d47a49afa259). **Buffer allows 2 YouTube posts
 per day**, so every day the job schedules the 2 oldest cyber Shorts that are not on YouTube yet at **15:00 and 18:00
-Riyadh** (catch-up order: Ch9, Scam Alert #1, Ch10, Ch11, ...; Ch1–4 were uploaded by MI, Ch5–6 Dec 14, Ch7–8 Dec 15).
+Riyadh** (catch-up order: Ch8, Ch9, Ch10, ...; Ch1–4 were uploaded by MI, Ch5–6 Dec 14, Ch7 + Scam Alert #1 Dec 15 — MI asked for the WhatsApp Short early because its big cover did best).
 Plus the 1 Windsor upload (JMeter) = 3 YouTube videos a day. MI no longer uploads cyber Shorts by hand.
 - Use `youtube_file` when the item has one (Ch5–8 `cyber-chapter-N-cover.mp4`: big cover title added, 0.4 s still intro
   removed, made with `pipeline/covers/make_cover.py` + ffmpeg overlay); thumbnailOffset 300.
