@@ -486,11 +486,11 @@
       "id": "jmeter-l4",
       "slot": "morning",
       "kind": "long",
-      "status": "ready",
+      "status": "posted",
       "file": "jmeter-lesson-4.mp4",
       "thumbnail": "jmeter-lesson-4-thumbnail.jpg",
       "title": "JMeter Tutorial for Beginners: Realistic Users (Ramp-up, Loops, Think Time with Timers) | Lesson 4",
-      "description": "Your JMeter test starts all users in the same second and clicks nonstop... real people don't do that! 🤔 In Lesson 4 of JMeter from Zero you make your virtual users realistic.\n\n▶️ Missed Lesson 3 (read your results like a pro)? https://www.youtube.com/watch?v=ZAEXbFjAMwM\n\nIn this lesson:\n✅ Thread Group fields: Number of Threads (users), Ramp-up period (seconds), Loop Count\n✅ Ramp-up = seconds JMeter takes to start ALL users (time between users = ramp-up / threads)\n✅ Ramp-up 0 = everyone at once: fine for a spike test, not for normal traffic\n✅ Loop Count: total requests = threads x loops x requests\n✅ Run for a fixed time: Loop Count Infinite + Specify Thread lifetime + Duration (seconds)\n✅ Think time: by default a JMeter user sends requests with no pause; timers add the pause\n✅ Constant Timer (Thread Delay in ms) and Uniform Random Timer (Constant Delay Offset + random part up to Random Delay Maximum)\n✅ The tip: timers in the same scope add up, and a timer under the Thread Group runs before every sampler in it\n⚠️ Only load test systems you own or have written permission to test.\n\n⏱️ Chapters\n0:00 Real users don't click nonstop\n0:21 Today's plan + safe target\n0:42 Thread Group fields\n0:54 Ramp-up\n1:13 The ramp-up rule\n1:30 Loop Count\n1:45 Run for a fixed time (duration)\n2:02 Think time\n2:24 Constant Timer\n2:38 Uniform Random Timer\n3:02 The timer tip: timers add up\n3:24 Quick quiz\n3:43 Recap + Lesson 5\n\n📚 Next: Lesson 5, assertions: why a 200 OK can still be the wrong page.\n🔔 Subscribe to CyRukh so you don't miss it! What ramp-up will you try first? Tell me in the comments.\n\n#jmeter #performancetesting #loadtesting #jmetertutorial #softwaretesting #qa #qaengineer #testautomation #apachejmeter #performancetester #learnjmeter #thinktime",
+      "description": "Your JMeter test starts all users in the same second and clicks nonstop... real people don't do that! 🤔 In Lesson 4 of JMeter from Zero you make your virtual users realistic.\n\n▶️ Missed Lesson 3 (read your results like a pro)? https://www.youtube.com/watch?v=ZAEXbFjAMwM\n\nIn this lesson:\n✅ Thread Group fields: Number of Threads (users), Ramp-up period (seconds), Loop Count\n✅ Ramp-up = seconds JMeter takes to start ALL users (time between users = ramp-up / threads)\n✅ Ramp-up 0 = everyone at once: fine for a spike test, not for normal traffic\n✅ Loop Count: total requests = threads x loops x requests\n✅ Run for a fixed time: Loop Count Infinite + Specify Thread lifetime + Duration (seconds)\n✅ Think time: by default a JMeter user sends requests with no pause; timers add the pause\n✅ Constant Timer (Thread Delay in ms) and Uniform Random Timer (Constant Delay Offset + random part up to Random Delay Maximum)\n✅ The tip: timers in the same scope add up, and a timer under the Thread Group runs before every sampler in it\n⚠️ Only load test systems you own or have written permission to test.\n\n⏱️ Chapters\n0:00 Real users don't click nonstop\n0:21 Today's plan + safe target\n0:42 Thread Group fields\n0:54 Ramp-up\n1:13 The ramp-up rule\n1:30 Loop Count\n1:45 Run for a fixed time (duration)\n2:02 Think time\n2:24 Constant Timer\n2:38 Uniform Random Timer\n3:02 The timer tip: timers add up\n3:24 Quick quiz\n3:43 Recap + Lesson 5\n\n🎁 FREE JMeter Cheat Sheet (PDF): https://raw.githubusercontent.com/MahrukhJadeed/YTvideos/main/freebies/CyRukh-JMeter-Cheat-Sheet.pdf\n\n📚 Next: Lesson 5, assertions: why a 200 OK can still be the wrong page.\n🔔 Subscribe to CyRukh so you don't miss it! What ramp-up will you try first? Tell me in the comments.\n\n#jmeter #performancetesting #loadtesting #jmetertutorial #softwaretesting #qa #qaengineer #testautomation #apachejmeter #performancetester #learnjmeter #thinktime",
       "tags": [
         "jmeter",
         "jmeter tutorial",
@@ -510,7 +510,12 @@
       ],
       "pinned_comment_suggestion": "Quiz time 🧠 20 users with a ramp-up of 60 seconds: how often does a new user start? Answer below 👇",
       "category_id": "27",
-      "note": "Built Dec 13 by daily job (4:04, 1920x1080). Upload Dec 14, public 8 PM Riyadh."
+      "note": "Built Dec 13 by daily job (4:04, 1920x1080). Upload Dec 14, public 8 PM Riyadh. Uploaded Dec 14 by daily job; public 8 PM Riyadh Dec 14.",
+      "video_id": "HzpU9c9F8Wk",
+      "url": "https://www.youtube.com/watch?v=HzpU9c9F8Wk",
+      "uploaded_on": "2026-12-14",
+      "posted_on": "2026-12-14",
+      "publish_at": "2026-12-14T17:00:00Z"
     },
     {
       "id": "scam-alert-1",
