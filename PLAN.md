@@ -200,6 +200,21 @@ Plus the 1 Windsor upload (JMeter) = 3 YouTube videos a day. MI no longer upload
 - metadata.youtube: type "short", title, categoryId "27", madeForKids false, privacy "public". Description keeps the
   checklist link (clickable on YouTube).
 
+## Hooks + weekly viral research (MI, Dec 14)
+- **Hook workflow for every new Short and carousel:** write 5 candidates from different formulas in
+  `tools/hooks/hooks.json` (spoken line + on-screen line, 6 words or fewer; the on-screen line becomes the big cover
+  title), score them with `python3 tools/hooks/hookscore.py <file>`, use the strongest that is true and concrete.
+  Rules from the formula file: no setup (start at the sentence you'd reach at second six), say the number, the first
+  frame is a hook too, deliver the promise before the halfway mark. Never invent figures to fit a formula.
+  Save the candidates + scores in the build folder (`hooks.txt`) so MI can see why a hook was chosen.
+- **Weekly viral research (every Monday, in the daily job):** use WebSearch to find (1) scam waves and cyber-safety
+  news people are talking about this week (Saudi Arabia, Gulf, Pakistan, worldwide), (2) phone-safety / AI / testing
+  topics that are trending in Shorts and Reels, (3) which hook styles popular creators in the niche use right now.
+  Write `research/YYYY-MM-DD.md`: 7 CyRukh topic ideas, each with a draft hook, why it's timely, and source links.
+  Use the best ideas to reorder the upcoming Scam Alert / carousel topics. Only report what sources actually say;
+  no copying other creators' scripts or visuals. (Reading Instagram itself needs Claude in Chrome on MI's computer —
+  if MI pastes findings into the chat, add them to that week's research file.)
+
 ---
 # Series 2: "JMeter from Zero" (goes public 8:00 PM Asia/Riyadh) — MI's decisions, Dec 2026
 MI chose **JMeter** first (free/open source, so every viewer can practise; most Gulf banking job ads ask for
