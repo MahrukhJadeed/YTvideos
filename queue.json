@@ -357,7 +357,11 @@
       "details": "cyber-chapter-10-upload-details.txt",
       "built_on": "2026-12-15",
       "hook": "Stop trusting the padlock. Check the address instead. (85.8)",
-      "note": "Theme cipher (new), negative-command hook, big cover title PADLOCK / = SAFE?, 42 s, ends with FOLLOW + COMMENT SAFE end card. Sara 9.8 -> 9.9/10. Goes to YouTube via Buffer (catch-up order)."
+      "note": "Theme cipher (new), negative-command hook, big cover title PADLOCK / = SAFE?, 42 s, ends with FOLLOW + COMMENT SAFE end card. Sara 9.8 -> 9.9/10. Goes to YouTube via Buffer (catch-up order).",
+      "buffer": {
+        "instagram": "6b20f9169694cc3366271403",
+        "instagram_due_riyadh": "2026-12-15 21:00"
+      }
     },
     {
       "id": "jmeter-l1",
