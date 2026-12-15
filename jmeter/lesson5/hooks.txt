@@ -1,0 +1,16 @@
+
+HOOK RANKING
+==============================================================================
+->  94.8 STRONG  Stop trusting 200 OK. Add one assertion instead.
+        weakest: ADDRESS (90)
+    87.0 STRONG  Nobody tells you a 200 OK can be the wrong page.
+        weakest: SPECIFICITY (75)
+    47.2 WEAK    You are reading JMeter green wrong, and it is not your fault.
+        weakest: SPECIFICITY (15)
+    46.8 WEAK    If your JMeter test is all green, this 5-minute fix checks it.
+        weakest: STAKES (20)
+    43.4 WEAK    My test was all green. The app showed an error page.
+        weakest: STAKES (20)
+
+Shoot the top one. If the top one is under 50, none of these are the hook.
+

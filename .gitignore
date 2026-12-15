@@ -11,3 +11,13 @@ pipeline/chapter*/still_*.jpg
 pipeline/chapter*/sheet.jpg
 pipeline/chapter*/chk/
 pipeline/chapter*/list.txt
+jmeter/lesson*/long_scene*.mp4
+jmeter/lesson*/*.wav
+jmeter/lesson*/mix.m4a
+jmeter/lesson*/video.mp4
+jmeter/lesson*/final.mp4
+jmeter/lesson*/chk/
+jmeter/lesson*/still_*.jpg
+jmeter/lesson*/sheet.jpg
+jmeter/lesson*/list.txt
+jmeter/lesson*/*.log

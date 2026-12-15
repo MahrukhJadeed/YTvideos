@@ -38,6 +38,14 @@ def make(n):
         big(c, "REAL", 70, 330, 240); big(c, "USERS", 70, 570, 240, (255, 120, 30))
         for j in range(6):
             users(c, 110 + j * 150, 940 - j * 40, 1, 46, [[(56, 210, 240), (255, 138, 52)][j % 2]], 0)
+    elif n == 5:
+        big(c, "200 OK", 70, 330, 230); big(c, "WRONG?", 70, 570, 230, (255, 70, 80))
+        # the page behind the green status: an error page
+        c.d.rounded_rectangle([90, 730, 760, 1010], 26, fill=A((250, 250, 252), 1), outline=A(INK, 1), width=6)
+        c.d.rounded_rectangle([90, 730, 760, 790], 26, fill=A((210, 214, 222), 1))
+        c.d.ellipse([120, 745, 150, 775], fill=A((40, 170, 70), 1)); c.text("200 OK", 170, 760, 34, (40, 140, 60), BOLD, anchor="lm")
+        c.text("ERROR", 425, 880, 110, (220, 40, 50), BOLD)
+        c.text("something went wrong", 425, 965, 40, (90, 96, 114), SEMI)
     else:
         raise SystemExit("add a layout for lesson %d" % n)
     # big characters on the dark side

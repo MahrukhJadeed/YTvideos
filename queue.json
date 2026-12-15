@@ -655,6 +655,38 @@
       }
     },
     {
+      "id": "jmeter-l5",
+      "slot": "morning",
+      "kind": "long",
+      "status": "ready",
+      "file": "jmeter-lesson-5.mp4",
+      "thumbnail": "jmeter-lesson-5-thumbnail.jpg",
+      "title": "JMeter Tutorial for Beginners: Assertions + CSV Test Data (200 OK Can Be Wrong) | Lesson 5",
+      "description": "Stop trusting 200 OK. Add one assertion instead. A 200 OK only means the server answered, not that the answer is right. In Lesson 5 of JMeter from Zero, CyRukh and Rayan check the ANSWER with three assertions, then give every virtual user their own login with a CSV file.\n\n⏱️ Chapters\n0:00 The problem: 200 OK but the wrong page\n0:23 Today's plan\n0:44 What an assertion is\n1:04 Response Assertion step by step\n1:22 Reading failed results\n1:37 Where to put an assertion (scope)\n1:49 Duration Assertion\n2:04 JSON Assertion\n2:22 Why every user needs different test data\n2:39 CSV Data Set Config\n2:58 Using variables: ${username} and ${password}\n3:16 The CSV header mistake\n3:32 Quiz\n3:54 Recap + Lesson 6\n\n✅ Response Assertion: Field to Test = Text Response, Pattern Matching Rules = Contains, pattern = a word only the right page has\n✅ Failed assertions turn the request red in View Results Tree; the Assertion Results listener lists every failure\n✅ Under one request it checks only that request; under the Thread Group it checks every request in it\n✅ Duration Assertion: fail any response slower than your limit (e.g. 2000 ms)\n✅ JSON Assertion: JSON path $.status + Expected Value ok\n✅ CSV Data Set Config: Filename users.csv, Variable Names username,password, then use ${username} and ${password}\n✅ Header line in the file? Set Ignore first line to True\n⚠️ Only load test systems you own or have written permission to test.\n\n🎁 FREE JMeter Cheat Sheet (PDF): https://raw.githubusercontent.com/MahrukhJadeed/YTvideos/main/freebies/CyRukh-JMeter-Cheat-Sheet.pdf\n\n📺 Next: Lesson 6, record a real user and handle tokens that change every time.\nJMeter is free and open source: learn it step by step with the JMeter from Zero series. Subscribe to CyRukh!\n\n#jmeter #performancetesting #loadtesting #jmetertutorial #softwaretesting #qa #apachejmeter #jmeterassertions #testdata #qaengineer #learnjmeter #testautomation",
+      "tags": [
+        "jmeter",
+        "jmeter tutorial",
+        "apache jmeter",
+        "jmeter assertions",
+        "response assertion",
+        "duration assertion",
+        "json assertion",
+        "csv data set config",
+        "jmeter csv",
+        "jmeter variables",
+        "performance testing",
+        "load testing",
+        "jmeter for beginners",
+        "CyRukh"
+      ],
+      "pinned_comment_suggestion": "Quick question 👇 What word will YOUR first Response Assertion check for? 🎁 Free JMeter Cheat Sheet: https://raw.githubusercontent.com/MahrukhJadeed/YTvideos/main/freebies/CyRukh-JMeter-Cheat-Sheet.pdf  Quiz answers: 1) green, 2) Duration Assertion, 1500 ms.",
+      "category_id": "27",
+      "keyword": "JMETER",
+      "not_before": "2026-12-16",
+      "hook": "Stop trusting 200 OK. Add one assertion instead. (94.8)",
+      "note": "Built Dec 15 by daily job (4:16, 1920x1080, thumbs_v2 layout 5: 200 OK / WRONG?). Upload Dec 16, public 8 PM Riyadh."
+    },
+    {
       "id": "scam-alert-1",
       "slot": "special",
       "kind": "short",

@@ -1,0 +1,75 @@
+[
+ [
+  "My test was ALL GREEN: every request said 200 OK. But the app showed an ERROR PAGE the whole time!",
+  "Stop trusting 200 OK. Add one ASSERTION. 200 OK only means the server ANSWERED, not that the answer is RIGHT.",
+  "I'm CyRukh, this is Rayan, and this is Lesson 5 of JMeter from Zero: is the answer CORRECT?"
+ ],
+ [
+  "Today: 3 ASSERTIONS that check the answer + TEST DATA, so every user logs in with a DIFFERENT account.",
+  "Stay till the end: the last tip = a CSV MISTAKE that turns your header line into a FAKE user.",
+  "Same safe target?",
+  "Yes: your own test app on localhost. Only test what you OWN or have permission to test."
+ ],
+ [
+  "An ASSERTION = a check JMeter runs on a response. Check fails = request turns RED, even with 200 OK.",
+  "Like a teacher who READS my answer, not just checks I handed it in!",
+  "Right-click HTTP Request > Add > Assertions > Response Assertion"
+ ],
+ [
+  "Field to Test: TEXT RESPONSE. Pattern Matching Rules: CONTAINS.",
+  "Click ADD and type a word only the RIGHT page has, e.g. Welcome",
+  "No 'Welcome' in the response = request marked FAILED.",
+  "So my error page would finally turn RED!"
+ ],
+ [
+  "Run again: failed requests are RED. Sampler result shows the ASSERTION FAILURE MESSAGE.",
+  "Tip: the ASSERTION RESULTS listener shows every failure in one list.",
+  "Now GREEN really means CORRECT."
+ ],
+ [
+  "Under ONE HTTP Request: it checks only THAT request.",
+  "Under the THREAD GROUP: it checks EVERY request in it.",
+  "So the 'Welcome' check goes under the LOGIN request only."
+ ],
+ [
+  "Assertion 2: DURATION ASSERTION = fails a request that is TOO SLOW.",
+  "Duration (ms) = 2000. Slower than 2 SECONDS = RED.",
+  "Correct but TOO SLOW = still a fail. I like that!"
+ ],
+ [
+  "Assertion 3, for APIs that answer in JSON: the JSON ASSERTION.",
+  "JSON Path: $.status  · tick 'Additionally assert value' · Expected Value: ok",
+  "So it READS the JSON and checks status is really 'ok'."
+ ],
+ [
+  "Now my login test: all 10 users log in as the SAME test user. Is that a problem?",
+  "YES. Real users are all DIFFERENT. One shared account = results that don't look like real traffic.",
+  "The fix: a CSV FILE with one test user per line."
+ ],
+ [
+  "users.csv: username,password on every line",
+  "Right-click Thread Group > Add > Config Element > CSV Data Set Config",
+  "Filename: users.csv · Variable Names: username,password"
+ ],
+ [
+  "In the login request use ${username} and ${password} instead of fixed values.",
+  "Each user reads the NEXT line, every loop. At the end of the file it starts again from the top (default).",
+  "10 users = 10 DIFFERENT logins!"
+ ],
+ [
+  "The tip: file starts with a HEADER line? Tick IGNORE FIRST LINE.",
+  "Otherwise the header is used as a REAL user. That login fails, and you blame the server.",
+  "Header line = Ignore first line. Got it!"
+ ],
+ [
+  "QUIZ: 200 OK, but the page shows an ERROR. No assertion: GREEN or RED?",
+  "GREEN! That's why I need an assertion.",
+  "Correct! Next: every response must be faster than 1.5 s. Which assertion, what value?",
+  "Duration Assertion: 1500 ms!"
+ ],
+ [
+  "Recap: ASSERTIONS check the answer, not just the status. A CSV file gives every user their OWN login.",
+  "Next, Lesson 6: RECORD a real user + handle tokens that CHANGE every time.",
+  "What word will YOUR first assertion check for? Tell me in the comments! Subscribe to CyRukh."
+ ]
+]

@@ -22,7 +22,7 @@ Every video ends with a teaser for the next chapter and "Follow CyRukh" (voice s
 | 7 | App permissions (theme circuit, contrarian hook, sent to MI) | review camera/mic/location; location only while using; delete unused apps; official stores only | 9.6/10 |
 | 8 | Why updates matter (theme aurora, list hook, sent to MI) | updates patch security holes; turn on auto-update for OS and apps | 9.7/10 |
 | 9 | Secure your banking app | official app only, app lock, transaction alerts, never screen-share, log out on shared devices | 9.8/10 |
-| 10 | What the padlock (HTTPS) really means | encrypts the connection; does NOT mean the site is honest | 9.9/10 |
+| 10 | What the padlock (HTTPS) really means (theme cipher, negative-command hook, built Dec 15) | encrypts the connection; does NOT mean the site is honest | 9.9/10 |
 | 11 | SIM-swap attacks | what it is; add a SIM PIN / carrier account PIN; signs your SIM was taken | 10/10 |
 | 12 | What a penetration tester does | ethical hacking, Burp Suite shown safely, how companies get tested (Mahrukh's own field) | — |
 
@@ -268,8 +268,8 @@ Analysis). MI wants to learn the tool through this series too, so lessons must b
 | 1 | What is performance testing + JMeter + install (posted) | free & open source (Apache); response time/throughput/error rate; load/stress/spike/soak; virtual users = threads; not a browser; Test Plan/Thread Group/Sampler/Listener; Java 17+, Binaries zip, unzip (no spaces), bin/jmeter(.bat); GUI to build, CLI to run; only test what you own |
 | 2 | Your first test plan (posted) | add Thread Group (10 users, ramp-up 10, loop 1), HTTP Request (server, path), View Results Tree + Summary Report; save .jmx; run; read green/red results; use a local demo app or your own test site |
 | 3 | Reading results (posted Dec 12; teaser Short posted Dec 13) | Summary/Aggregate Report; average vs median vs 90th/95th percentile; throughput; error %; why averages lie |
-| 4 | Realistic users (built Dec 13) | ramp-up, loops/duration, think time with timers (Constant / Uniform Random Timer) |
-| 5 | Is the answer correct? (assertions + test data) | Response Assertion, Duration Assertion, JSON Assertion: a 200 OK can still be the wrong page; variables + CSV Data Set Config: many users with different logins |
+| 4 | Realistic users (posted Dec 14; teaser Short Dec 15) | ramp-up, loops/duration, think time with timers (Constant / Uniform Random Timer) |
+| 5 | Is the answer correct? (assertions + test data) (built Dec 15) | Response Assertion, Duration Assertion, JSON Assertion: a 200 OK can still be the wrong page; variables + CSV Data Set Config: many users with different logins |
 | 6 | Record a real user (recording + correlation) | HTTP(S) Test Script Recorder, proxy + certificate, cleaning the recording; dynamic tokens/session IDs with Regular Expression & JSON Extractors |
 | 7 | FINALE: run it like a pro | `jmeter -n -t plan.jmx -l results.jtl -e -o report`; reading the HTML dashboard; finding the bottleneck (response time vs users, server monitoring basics); recap of the whole series; teaser for the Playwright series |
 

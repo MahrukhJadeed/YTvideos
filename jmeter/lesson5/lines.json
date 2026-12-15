@@ -1,0 +1,75 @@
+[
+ [
+  "Rayan: My test was all green. Every request said two hundred, OK. But the app was showing an error page the whole time!",
+  "Cyrukh: Stop trusting two hundred OK. Add one assertion instead. A two hundred OK only means the server answered, not that the answer is right.",
+  "Cyrukh: I'm Cy Rookh, this is Rayan, and this is Lesson five of J Meter from Zero: is the answer correct?"
+ ],
+ [
+  "Cyrukh: Today: three assertions that check the answer. Then test data, so every user logs in with a different account.",
+  "Cyrukh: Stay till the end: the last tip is a C S V mistake that turns your header line into a fake user.",
+  "Rayan: Same safe target?",
+  "Cyrukh: Yes. Your own test app, on localhost. Only test what you own, or have permission to test."
+ ],
+ [
+  "Cyrukh: An assertion is a check that J Meter runs on a response. If the check fails, the request turns red, even with a two hundred OK.",
+  "Rayan: Like a teacher who reads my answer, not just checks that I handed in the paper!",
+  "Cyrukh: Exactly. Right click the H T T P Request, Add, Assertions, Response Assertion."
+ ],
+ [
+  "Cyrukh: Field to Test: Text Response. Pattern Matching Rules: Contains.",
+  "Cyrukh: Then click Add, and type a word that only the right page has. For example: Welcome.",
+  "Cyrukh: If the response doesn't contain Welcome, J Meter marks that request as failed.",
+  "Rayan: So my error page would finally turn red!"
+ ],
+ [
+  "Cyrukh: Run it again. In View Results Tree, the failed requests are red, and the Sampler result shows the assertion failure message.",
+  "Cyrukh: You can also add the Assertion Results listener, to see every failure in one list.",
+  "Rayan: Now green really means correct."
+ ],
+ [
+  "Cyrukh: Where you put it matters. Under one H T T P Request, it checks only that request.",
+  "Cyrukh: Under the Thread Group, it checks every request in it.",
+  "Rayan: So the Welcome check goes under the login request only."
+ ],
+ [
+  "Cyrukh: Assertion two: the Duration Assertion. It fails a request that is too slow.",
+  "Cyrukh: Set Duration in milliseconds to two thousand. Any response slower than two seconds turns red.",
+  "Rayan: Correct, but too slow, is still a fail. I like that!"
+ ],
+ [
+  "Cyrukh: Assertion three, for A P Is that answer in JSON: the JSON Assertion.",
+  "Cyrukh: Assert JSON Path exists: dollar dot status. Tick Additionally assert value, and set Expected Value to ok.",
+  "Rayan: So it reads the JSON, and checks that status is really ok."
+ ],
+ [
+  "Rayan: Now my login test. All ten users log in as the same test user. Is that a problem?",
+  "Cyrukh: Yes. Real users are all different. One shared account can make your results look nothing like real traffic.",
+  "Cyrukh: The fix: a C S V file with one test user per line."
+ ],
+ [
+  "Cyrukh: Make a file called users dot C S V: a username, a comma, and a password, on every line.",
+  "Cyrukh: Then right click the Thread Group, Add, Config Element, C S V Data Set Config.",
+  "Cyrukh: Filename: users dot C S V. Variable Names: username, comma, password."
+ ],
+ [
+  "Cyrukh: Now in the login request, replace the fixed values with dollar, curly brace, username, and dollar, curly brace, password.",
+  "Cyrukh: Each user reads the next line of the file, on every loop. When the file ends, by default it starts again from the top.",
+  "Rayan: So ten users, ten different logins!"
+ ],
+ [
+  "Cyrukh: Now the tip I promised. If your file starts with a header line, like username comma password, tick Ignore first line.",
+  "Cyrukh: Otherwise, the header is used as a real user. That login fails, and you blame the server.",
+  "Rayan: Header line, ignore first line. Got it!"
+ ],
+ [
+  "Cyrukh: Quick quiz! A page returns two hundred OK, but it shows an error. With no assertion, is it green or red? Pause, and answer.",
+  "Rayan: Green! That's why I need an assertion.",
+  "Cyrukh: Correct! Next: every response must be faster than one and a half seconds. Which assertion, and what value?",
+  "Rayan: A Duration Assertion, with one thousand five hundred milliseconds!"
+ ],
+ [
+  "Rayan: So: assertions check the answer, not just the status. And a C S V file gives every user their own login.",
+  "Cyrukh: Exactly. In Lesson six, we record a real user in the browser, and handle the tokens that change every time.",
+  "Cyrukh: What word will your first assertion check for? Tell me in the comments. Subscribe to Cy Rookh, and see you in Lesson six."
+ ]
+]
