@@ -1,0 +1,32 @@
+TITLE:
+Does the padlock mean a site is SAFE? 🔒 Chapter 10: what HTTPS really means #shorts
+
+DESCRIPTION:
+🔒 Stop trusting the padlock. Check the address instead.
+
+Chapter 10 of Cyber Safe in 40 Seconds: what the padlock (HTTPS) really means.
+✅ The padlock means the connection is encrypted: nobody in the middle can read what you send.
+✅ It does NOT mean the site is honest. Scam sites can get a padlock too, often for free.
+✅ Read the address: is it your bank's real name, spelled right? "yourbank-verify.help" is NOT your bank.
+✅ Best rule: type the address yourself or open the official app. Never log in from a link in a message.
+Padlock = private, not honest.
+
+📶 Chapter 11 is next: SIM swap, when someone steals your phone number.
+Follow CyRukh so you don't miss it!
+
+🎁 FREE: my 14-step Phone Safety Checklist (PDF): https://raw.githubusercontent.com/MahrukhJadeed/YTvideos/main/freebies/CyRukh-Phone-Safety-Checklist.pdf
+
+#cybersecurity #https #phishing #scamalert #fakewebsite #onlinesafety #cybersafety #onlinebanking #internetsafety #privacy #cybersecurityawareness #shorts
+
+TAGS:
+cybersecurity, https padlock, what does https mean, is https safe, fake website, phishing website, check website address, scam website, online banking safety, internet safety, cybersecurity for beginners, scam alert, CyRukh, shorts
+
+PINNED COMMENT:
+Did you think the padlock meant a site was safe? Be honest 👇 It only means private, not honest. 🎁 Free Phone Safety Checklist: https://raw.githubusercontent.com/MahrukhJadeed/YTvideos/main/freebies/CyRukh-Phone-Safety-Checklist.pdf
+
+SETTINGS:
+Category: Education
+Audience: No, it's not made for kids
+Posted by the daily job through Buffer (YouTube 15:00/18:00 Riyadh slots, catch-up order)
+Thumbnail: cyber-chapter-10-thumbnail.jpg
+Hook (tools/hooks, 85.8 STRONG): "Stop trusting the padlock. Check the address instead." Cover: PADLOCK / = SAFE? / SCAM SITES HAVE IT TOO

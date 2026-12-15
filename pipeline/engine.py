@@ -41,6 +41,7 @@ THEMES = {
     "circuit":  dict(base=(4, 12, 10), glow=[(0, 62, 42), (32, 62, 0)],   accent=(163, 230, 53),  motif="circuit"),
     "aurora":   dict(base=(4, 8, 22),  glow=[(10, 80, 90), (70, 26, 110)], accent=(94, 234, 212),  motif="aurora"),
     "vault":    dict(base=(6, 9, 20),  glow=[(92, 64, 8), (12, 48, 92)],  accent=(253, 224, 71),  motif="coins"),
+    "cipher":   dict(base=(3, 14, 16), glow=[(0, 88, 70), (16, 40, 110)], accent=(45, 212, 191),  motif="hex"),
 }
 _tf = os.path.join(OUT, "theme.txt")
 THEME = os.environ.get("THEME") or (open(_tf).read().strip() if os.path.exists(_tf) else "matrix")

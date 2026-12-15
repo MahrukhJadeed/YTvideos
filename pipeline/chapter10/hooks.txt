@@ -1,0 +1,16 @@
+
+HOOK RANKING
+==============================================================================
+->  85.8 STRONG  Stop trusting the padlock. Check the address instead.
+        weakest: SPECIFICITY (75)
+    59.6 OK      Padlock means private, not honest. Here is the difference.
+        weakest: ADDRESS (35)
+    55.8 OK      Nobody tells you scam sites have a padlock too.
+        weakest: SPECIFICITY (15)
+    48.6 WEAK    You are reading the padlock wrong, and it is not your fault.
+        weakest: SPECIFICITY (15)
+    44.4 WEAK    That padlock does NOT mean the site is safe.
+        weakest: SPECIFICITY (15)
+
+Shoot the top one. If the top one is under 50, none of these are the hook.
+

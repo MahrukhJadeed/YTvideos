@@ -2,3 +2,12 @@ __pycache__/
 pipeline/casefiles/*/mix.m4a
 pipeline/casefiles/*/*.wav
 pipeline/casefiles/*/video.mp4
+pipeline/chapter*/scene*.mp4
+pipeline/chapter*/*.wav
+pipeline/chapter*/mix.m4a
+pipeline/chapter*/video.mp4
+pipeline/chapter*/final.mp4
+pipeline/chapter*/still_*.jpg
+pipeline/chapter*/sheet.jpg
+pipeline/chapter*/chk/
+pipeline/chapter*/list.txt
