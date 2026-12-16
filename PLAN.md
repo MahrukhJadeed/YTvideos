@@ -23,8 +23,8 @@ Every video ends with a teaser for the next chapter and "Follow CyRukh" (voice s
 | 8 | Why updates matter (theme aurora, list hook, sent to MI) | updates patch security holes; turn on auto-update for OS and apps | 9.7/10 |
 | 9 | Secure your banking app | official app only, app lock, transaction alerts, never screen-share, log out on shared devices | 9.8/10 |
 | 10 | What the padlock (HTTPS) really means (theme cipher, negative-command hook, built Dec 15) | encrypts the connection; does NOT mean the site is honest | 9.9/10 |
-| 11 | SIM-swap attacks | what it is; add a SIM PIN / carrier account PIN; signs your SIM was taken | 10/10 |
-| 12 | What a penetration tester does | ethical hacking, Burp Suite shown safely, how companies get tested (Mahrukh's own field) | — |
+| 11 | SIM-swap attacks | what it is; add a SIM PIN / carrier account PIN; signs your SIM was taken | 10/10 (FINAL chapter: MI, Dec 16) |
+| ~~12~~ | DROPPED (MI, Dec 16: the series ends with Ch11) — What a penetration tester does | ethical hacking, Burp Suite shown safely, how companies get tested (Mahrukh's own field) | — |
 
 After Ch12: Season 2 "Scam Alert" (see "Season plan + growth engine" below). Fintech Decoded later.
 
@@ -117,7 +117,7 @@ swiped away in the first 1–2 s (a still 0.4 s thumbnail intro made that worse)
 - The two old travel vlogs were set to private (MI, Dec 13): the channel stays on cyber + fintech + testing.
 
 ## Season plan + growth engine (MI, Dec 14)
-**Cyber Season 1 ends with Chapter 12** (Ch9 banking app Dec 14, Ch10 HTTPS padlock Dec 15, Ch11 SIM-swap Dec 16,
+**Cyber Season 1 ends with Chapter 11 SIM swap (MI, Dec 16; Ch12 dropped). Build Ch11 on Fri Dec 18, then MI decides the next series** (Ch9 banking app Dec 14, Ch10 HTTPS padlock Dec 15, Ch11 SIM-swap Dec 16,
 Ch12 what a penetration tester does Dec 17; Sara reaches 10/10). **Season 2 = "Scam Alert" (from Dec 18)**, one 35–45 s
 Short a day, Sara + CyRukh, same format as `pipeline/scam-alert-1` (big cover title, real-life scam message, the sign,
 what to do). Episode #1 = WhatsApp code (made Dec 13). Order (skip any already made):
