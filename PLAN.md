@@ -117,7 +117,7 @@ swiped away in the first 1–2 s (a still 0.4 s thumbnail intro made that worse)
 - The two old travel vlogs were set to private (MI, Dec 13): the channel stays on cyber + fintech + testing.
 
 ## Season plan + growth engine (MI, Dec 14)
-**Cyber Season 1 ends with Chapter 11 SIM swap (MI, Dec 16; Ch12 dropped). Build Ch11 on Fri Dec 18, then MI decides the next series** (Ch9 banking app Dec 14, Ch10 HTTPS padlock Dec 15, Ch11 SIM-swap Dec 16,
+**Sara series ENDS at Chapter 10 (MI, Dec 16). No Ch11/Ch12 in the old cartoon style. SIM swap becomes Episode 1 of the NEW everyday-scam story series (dark graphic-novel style, one recurring male character MI names, ChatGPT-made scene images, see art/story/). Add the Ep1 link to Ch10's description + pinned comment once it is out.** (Ch9 banking app Dec 14, Ch10 HTTPS padlock Dec 15, Ch11 SIM-swap Dec 16,
 Ch12 what a penetration tester does Dec 17; Sara reaches 10/10). **Season 2 = "Scam Alert" (from Dec 18)**, one 35–45 s
 Short a day, Sara + CyRukh, same format as `pipeline/scam-alert-1` (big cover title, real-life scam message, the sign,
 what to do). Episode #1 = WhatsApp code (made Dec 13). Order (skip any already made):
