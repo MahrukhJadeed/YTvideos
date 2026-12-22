@@ -16,6 +16,7 @@ BOLD, SEMI, REG, XB = "Poppins-Bold.ttf", "Poppins-Medium.ttf", "Poppins-Regular
 if not os.path.exists(GP + XB): XB = BOLD
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 SYM = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+MONT_EB = "MONT_EB"
 WHITE = (255, 255, 255); RED = (255, 64, 84); VIOLET = (176, 120, 255); CYAN = (90, 220, 255); GOLD = (255, 205, 90); GREEN = (64, 222, 128)
 def clamp(x): return max(0.0, min(1.0, x))
 def ease(t): t = clamp(t); return 1 - (1 - t) ** 3
@@ -60,18 +61,19 @@ def kenburns(name, t, dur, z0=1.0, z1=1.12, dx=0, dy=0):
 # ---------------- drawing helpers ----------------
 def text(d, xy, s, size, col, font=BOLD, a=1.0, anchor="mm", stroke=0, sc=(0, 0, 0)):
     if a <= 0.01: return
-    d.text(xy, s, font=F(font, size), fill=A(col, a), anchor=anchor, stroke_width=stroke, stroke_fill=A(sc, a))
+    d.text(xy, s, font=(MF(size) if font == MONT_EB else F(font, size)), fill=A(col, a), anchor=anchor, stroke_width=stroke, stroke_fill=A(sc, a))
 def rr(d, box, fill, a=1.0, r=30, outline=None, w=4):
     if a <= 0.01: return
     d.rounded_rectangle(box, r, fill=A(fill, a) if fill else None, outline=A(outline, a) if outline else None, width=w)
 
 def glowtext(ov, s, xy, size, col, a=1.0, blur=18, font=XB, stroke=10):
     if a <= 0.01: return
+    FF = (lambda n_, sz: MF(sz)) if font == MONT_EB else F
     lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
-    d.text(xy, s, font=F(font, size), fill=A(col, 1), anchor="mm")
+    d.text(xy, s, font=FF(font, size), fill=A(col, 1), anchor="mm")
     g = lay.filter(ImageFilter.GaussianBlur(blur))
-    d.text(xy, s, font=F(font, size), fill=A(WHITE if col != WHITE else WHITE, 1), anchor="mm", stroke_width=stroke, stroke_fill=(10, 6, 20, 255))
-    d.text(xy, s, font=F(font, size), fill=A(col, 1), anchor="mm")
+    d.text(xy, s, font=FF(font, size), fill=A(WHITE if col != WHITE else WHITE, 1), anchor="mm", stroke_width=stroke, stroke_fill=(10, 6, 20, 255))
+    d.text(xy, s, font=FF(font, size), fill=A(col, 1), anchor="mm")
     out = Image.alpha_composite(g, lay)
     if a < 1: out.putalpha(out.split()[3].point(lambda v: int(v * a)))
     ov.alpha_composite(out)
@@ -95,22 +97,35 @@ def chunks(key):
     if cur: cs.append(cur)
     return [(" ".join(w for w, _, _ in c), c[0][1], c[-1][2]) for c in cs]
 CH = {k: chunks(k) for k in WORDS}
+MONT = "/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf"
+_mf = {}
+def MF(size):
+    if size not in _mf:
+        f = ImageFont.truetype(MONT, size); f.set_variation_by_name("ExtraBold"); _mf[size] = f
+    return _mf[size]
+HL = (255, 222, 70)
 def subtitle(ov, T):
+    """simple viral-style captions: Montserrat ExtraBold, white, thin black outline, current word in yellow"""
     d = ImageDraw.Draw(ov)
     for key, st in TL["voice"].items():
         if key not in CH: continue
+        ws_all = [w for w in WORDS[key]["words"]]
         for s, a, b in CH[key]:
             if st + a - 0.05 <= T < st + b + 0.25:
-                lab, col = SPK[key[0]]
-                k = ease((T - st - a + 0.05) / 0.12)
-                f = F(XB, 70); lines = wrap(s, f, 960)
-                y0 = 1420 - (len(lines) - 1) * 44
-                if lab:
-                    tw = F(MONO, 30).getlength(lab) + 40
-                    rr(d, [W / 2 - tw / 2, y0 - 108, W / 2 + tw / 2, y0 - 62], (12, 8, 24), 0.85 * k, r=22, outline=col, w=3)
-                    text(d, (W / 2, y0 - 85), lab, 30, col, MONO, k)
+                words = [w for w in ws_all if a - 1e-6 <= w[1] <= b + 1e-6]
+                f = MF(68); lines = []; cur = []
+                for w in words:
+                    trial = " ".join(x[0] for x in cur + [w])
+                    if f.getlength(trial) > 940 and cur: lines.append(cur); cur = [w]
+                    else: cur.append(w)
+                if cur: lines.append(cur)
+                y0 = 1430 - (len(lines) - 1) * 42
                 for j, ln in enumerate(lines):
-                    text(d, (W / 2, y0 + j * 88), ln, 70, col, XB, k, stroke=9, sc=(8, 4, 16))
+                    full = " ".join(x[0] for x in ln); x = W / 2 - f.getlength(full) / 2
+                    for wt, ws, we in ln:
+                        on = st + ws <= T < st + we + 0.08
+                        d.text((x, y0 + j * 84), wt, font=f, fill=A(HL if on else WHITE, 1), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0, 255))
+                        x += f.getlength(wt + " ")
                 return
 def wrap(s, f, mw):
     out = []; cur = ""
@@ -194,47 +209,34 @@ def overlays(ov, s, t, T):
     if n == "C" and 1.0 < t < 2.5:
         text(d, (W / 2, 420), "*cough*", 80, (230, 220, 240), BOLD, ease((t - 1.0) / 0.2) * (1 - clamp((t - 2.1) / 0.4)), stroke=8, sc=(0, 0, 0))
     if n == "explain":
-        # mother's video post -> waveform -> fake voice
+        # her video, posted online -> copied voice. Minimal text.
         p = ease(t / 0.5)
-        rr(d, [140, 240, 940, 980], (20, 16, 34), 0.95 * p, r=40, outline=(120, 90, 200), w=3)
         m = img("still_mother.png").resize((int(1080 * 0.86), int(1920 * 0.86)))
         crop = m.crop((90, 380, 90 + 740, 380 + 560))
+        rr(d, [160, 290, 920, 870], (20, 16, 34), 0.9 * p, r=26, outline=(150, 110, 255), w=3)
         ov.paste(crop, (170, 300))
-        rr(d, [170, 300, 910, 860], None, p, r=8, outline=(255, 255, 255), w=2)
-        text(d, (190, 280), "Mom's video  ·  posted online", 30, (200, 190, 230), SEMI, p, "lm")
-        text(d, (540, 920), "♥ 214     ▶ 0:15", 40, (255, 150, 200), SYM, p)
         if t > 2.0:
-            q = ease((t - 2.0) / 0.4)
-            waveform(ov, t, q, y=1110, col=CYAN)
-            text(d, (W / 2, 1230), "VOICE COPIED BY AI", 54, CYAN, XB, q, stroke=6, sc=(0, 0, 0))
+            waveform(ov, t, ease((t - 2.0) / 0.4), y=1060, col=CYAN)
         if t > 5.2:
-            glowtext(ov, "THEY STOLE HER VOICE", (W / 2, 160), 72, RED, ease((t - 5.2) / 0.3), blur=14, stroke=8)
+            glowtext(ov, "THEY STOLE HER VOICE", (W / 2, 170), 70, RED, ease((t - 5.2) / 0.3), blur=14, stroke=6, font=MONT_EB)
     if n == "cliff":
-        if 0.2 < t < dur - 0.2:
-            voicemsg(ov, t - 0.2, 1 - clamp((t - (dur - 0.6)) / 0.4))
+        if t > 3.4:
+            q = ease((t - 3.4) / 0.3)
+            text(d, (W / 2, 300), "1 new voice message", 44, WHITE, MONT_EB, q, stroke=3)
+            dd = ImageDraw.Draw(ov)
+            for k in range(26):
+                x = 300 + k * 18; h = 10 + 46 * abs(math.sin(k * 1.3) * math.sin(k * 0.37 + 1))
+                on = 3.6 < t < 6.2 and k < (t - 3.6) / 2.4 * 26
+                dd.rounded_rectangle([x, 380 - h / 2, x + 9, 380 + h / 2], 4, fill=A((255, 222, 70) if on else (200, 200, 220), q))
     if n == "title":
-        p = ease(t / 0.6)
-        glowtext(ov, "THE HUMAN", (W / 2, 430), 120, WHITE, p, blur=20, stroke=10)
-        glowtext(ov, "FIREWALL", (W / 2, 560), 150, (150, 110, 255), p, blur=26, stroke=12)
-        text(d, (W / 2, 680), "Every attack begins with a human emotion.", 40, (220, 210, 245), SEMI, p, stroke=4, sc=(0, 0, 0))
-        text(d, (W / 2, 260), "EPISODE 1  ·  THE 2 AM CALL", 36, (200, 190, 230), MONO, p)
-        if t > 1.0:
-            q = ease((t - 1.0) / 0.4)
-            rr(d, [80, 830, 1000, 1110], (14, 10, 28), 0.88 * q, r=36, outline=GREEN, w=4)
-            text(d, (W / 2, 900), "A familiar voice is NOT proof.", 50, WHITE, XB, q)
-            text(d, (W / 2, 975), "Hang up. Call them back yourself.", 46, GREEN, BOLD, q)
-            text(d, (W / 2, 1045), "Agree a family code word.", 42, (220, 210, 245), SEMI, q)
-    if n == "end":
-        p = ease(t / 0.4); pul = 1 + 0.03 * math.sin(t * 7)
-        logo = Image.open(os.path.join(HERE, "..", "cyrukh-watermark.png")).convert("RGBA").resize((170, 170))
-        ov.alpha_composite(logo, (W // 2 - 85, 430))
-        text(d, (W / 2, 660), "CyRukh", 90, WHITE, XB, p)
-        w_, h_ = 470 * pul, 95 * pul
-        rr(d, [W / 2 - w_, 820 - h_, W / 2 + w_, 820 + h_], GREEN, p, r=60, outline=WHITE, w=6)
-        text(d, (W / 2, 790), "FOLLOW + COMMENT SAFE", int(58 * pul), (8, 20, 12), XB, p)
-        text(d, (W / 2, 862), "FREE PHONE SAFETY CHECKLIST", int(40 * pul), (8, 20, 12), BOLD, p)
-        text(d, (W / 2, 1060), "EPISODE 2 · COMING SOON", 44, (200, 190, 230), MONO, p)
-        text(d, (W / 2, 1130), "Is it really Sara?", 58, (255, 150, 210), XB, p)
+        if t > 2.2:
+            p = ease((t - 2.2) / 0.8)
+            glowtext(ov, "THE HUMAN", (W / 2, 760), 112, WHITE, p, blur=20, stroke=8, font=MONT_EB)
+            glowtext(ov, "FIREWALL", (W / 2, 890), 140, (150, 110, 255), p, blur=26, stroke=10, font=MONT_EB)
+        if t > 3.4:
+            q = ease((t - 3.4) / 0.5)
+            text(d, (W / 2, 1060), "Episode 2 coming soon", 44, (210, 200, 235), MONT_EB, q)
+            text(d, (W / 2, 1140), "Follow + comment SAFE", 44, WHITE, MONT_EB, q)
 
 def render(T):
     s, t = seg_at(T)
@@ -245,7 +247,7 @@ def render(T):
     grad = GRAD
     im.alpha_composite(grad)
     overlays(ov, s, t, T)
-    if s['name'] != 'title': subtitle(ov, T)
+    subtitle(ov, T)
     im.alpha_composite(ov)
     f = 1.0
     if t < s.get("fin", 0.25) and s["a"] > 0: f = ease(t / s.get("fin", 0.25))

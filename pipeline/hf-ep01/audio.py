@@ -21,7 +21,7 @@ music *= np.clip(np.minimum(t / 1.5, (T - t) / 2.5), 0, 1).astype(np.float32)
 bed[:N] += music
 # rain ambience (filtered noise) in bedroom scenes
 rain = lp(noise(N), 6) * 0.05
-rain_env = ((t < 27.5) | ((t > 50.6) & (t < 66))).astype(np.float32)
+rain_env = ((t < 27.5) | ((t > 56.3) & (t < 65.4))).astype(np.float32)
 bed[:N] += rain * lp(rain_env, 4000)
 # phone vibration buzz
 def buzz(d=0.45):
@@ -60,10 +60,10 @@ def boom(d=1.8, f=40):
     n = int(d * SR); tt = np.arange(n) / SR
     return (np.sin(2 * np.pi * (f + 60 * np.exp(-tt * 8)) * tt) * np.exp(-tt * 2.2) * 0.9 + lp(noise(n), 4) * np.exp(-tt * 18) * 0.3).astype(np.float32)
 for s in TL["segs"][1:]: add(fx, whoosh(), s["a"] - 0.3, 0.8)
-add(fx, boom(), 0.0, 0.7); add(fx, boom(), 17.0, 0.8); add(fx, boom(2.5, 32), 34.6, 1.0); add(fx, boom(), 44.6, 0.9); add(fx, boom(3, 30), 59.0, 1.0)
+add(fx, boom(), 0.0, 0.7); add(fx, boom(), 17.0, 0.8); add(fx, boom(2.5, 32), 34.6, 1.0); add(fx, boom(), 44.6, 0.9); add(fx, boom(3, 30), 67.6, 1.0)
 # message ping
 n = int(0.5 * SR); tt = np.arange(n) / SR
-add(fx, ((np.sin(2 * np.pi * 1318 * tt) + 0.5 * np.sin(2 * np.pi * 1976 * tt)) * np.exp(-tt * 7) * 0.2).astype(np.float32), 50.8)
+add(fx, ((np.sin(2 * np.pi * 1318 * tt) + 0.5 * np.sin(2 * np.pi * 1976 * tt)) * np.exp(-tt * 7) * 0.2).astype(np.float32), 59.7)
 sf.write("bed.wav", bed[:N], SR); sf.write("fx.wav", fx[:N], SR)
 # voices: phone filter for M/X, softer filter for S (voice message)
 V = TL["voice"]; ins = []; filt = []
