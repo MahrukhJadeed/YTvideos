@@ -229,13 +229,17 @@ def overlays(ov, s, t, T):
                 on = 2.8 < t < 5.2 and k < (t - 2.8) / 2.3 * 26
                 dd.rounded_rectangle([x, 380 - h / 2, x + 9, 380 + h / 2], 4, fill=A((255, 222, 70) if on else (200, 200, 220), q))
     if n == "title":
+        if t > 0.3:
+            q = ease((t - 0.3) / 0.6)
+            text(d, (W / 2, 290), "Sara has been missing for 2 years...", 52, WHITE, MONT_EB, q, stroke=4)
+            text(d, (W / 2, 380), "Is it her REAL voice... or AI?", 62, (255, 222, 70), MONT_EB, q, stroke=4)
         if t > 1.6:
             p = ease((t - 1.6) / 0.7)
             glowtext(ov, "THE HUMAN", (W / 2, 560), 112, WHITE, p, blur=20, stroke=8, font=MONT_EB)
             glowtext(ov, "FIREWALL", (W / 2, 690), 140, (150, 110, 255), p, blur=26, stroke=10, font=MONT_EB)
         if t > 2.6:
             q = ease((t - 2.6) / 0.5)
-            text(d, (W / 2, 880), "Watch Episode 2 on my channel", 52, WHITE, MONT_EB, q, stroke=3)
+            text(d, (W / 2, 880), "To find out, watch Episode 2 on CyRukh", 46, WHITE, MONT_EB, q, stroke=3)
             text(d, (W / 2, 960), "Follow so you don't miss it", 46, (210, 200, 235), MONT_EB, q, stroke=3)
         if t > 3.4:
             q = ease((t - 3.4) / 0.5)
