@@ -29,3 +29,12 @@ Main series of CyRukh from Dec 2026. Sara cartoon series ended at Ch10. Cyber Ca
 8 (52-60) cliffhanger: unknown voice note "Bhai... it's me." photo of Sara by the laptop, "Sara?" cut to black [K8]
 End card: THE HUMAN FIREWALL · Ep 02 · "A familiar voice is no longer proof. Hang up and call them back yourself." + CyRukh follow + comment SAFE.
 Images: art/story/ (ch11-scene01-bedroom.png = first style test, usable as establishing shot).
+
+## Voices (MI, Dec 22)
+- Kai's narration = free Kokoro voice **am_echo**, speed 0.92 ("Kai free voice 2", pipeline/hf-ep01/voicetest). Use it from Episode 2 on.
+- MI: "no need to depend on ElevenLabs". Other characters use free Kokoro voices too; ask MI before spending ElevenLabs credits on any emotional line (free plan, ~790 credits left until Jan 21).
+- Ep1 (posted Dec 22, 8 PM Riyadh) used ElevenLabs for all voices.
+
+## Episode 01 status
+- Posted via Buffer to YouTube Shorts + Instagram, Dec 22 20:00 Riyadh (queue item hf-ep01). File human-firewall-ep01-the-2am-call.mp4 (72 s), code pipeline/hf-ep01 (render.py, audio.py, timeline.json, build.sh).
+- MI's style notes: no spoiler on the first screen; nothing covering faces; simple Montserrat ExtraBold captions (white, yellow current word), no coloured label pills; little text at the end; end card = suspense question + "watch Episode 2 on CyRukh" + Follow arrow (bottom-left) + "Comment SAFE"; every sound effect clearly audible; all faces anime-style.
