@@ -71,6 +71,6 @@ for i, (key, st) in enumerate(V.items()):
     filt.append(chain)
 n = len(V)
 mixin = "".join(f"[v{i}]" for i in range(n))
-fc = ";".join(filt) + f";[0]volume=0.55[b];[1]volume=0.9[f];{mixin}amix=inputs={n}:normalize=0:duration=longest[vv];[vv]asplit[vk][vs];[b][vs]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[bd];[bd][f][vk]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.95,apad[a]"
+fc = ";".join(filt) + f";[0]volume=0.55[b];[1]volume=0.9[f];{mixin}amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur={T}[vv];[vv]asplit[vk][vs];[b][vs]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[bd];[bd][f][vk]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.95,apad[a]"
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "bed.wav", "-i", "fx.wav"] + ins + ["-filter_complex", fc, "-map", "[a]", "-t", str(T), "-c:a", "aac", "-b:a", "192k", "mix.m4a"], check=True)
 print("mix ok")
