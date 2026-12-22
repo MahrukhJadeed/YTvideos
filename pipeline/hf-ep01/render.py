@@ -220,23 +220,37 @@ def overlays(ov, s, t, T):
         if t > 5.2:
             glowtext(ov, "THEY STOLE HER VOICE", (W / 2, 170), 70, RED, ease((t - 5.2) / 0.3), blur=14, stroke=6, font=MONT_EB)
     if n == "cliff":
-        if t > 3.4:
-            q = ease((t - 3.4) / 0.3)
+        if t > 2.5:
+            q = ease((t - 2.5) / 0.3) * (1 - clamp((t - 7.2) / 0.4))
             text(d, (W / 2, 300), "1 new voice message", 44, WHITE, MONT_EB, q, stroke=3)
             dd = ImageDraw.Draw(ov)
             for k in range(26):
                 x = 300 + k * 18; h = 10 + 46 * abs(math.sin(k * 1.3) * math.sin(k * 0.37 + 1))
-                on = 3.6 < t < 6.2 and k < (t - 3.6) / 2.4 * 26
+                on = 2.8 < t < 5.2 and k < (t - 2.8) / 2.3 * 26
                 dd.rounded_rectangle([x, 380 - h / 2, x + 9, 380 + h / 2], 4, fill=A((255, 222, 70) if on else (200, 200, 220), q))
     if n == "title":
-        if t > 2.2:
-            p = ease((t - 2.2) / 0.8)
-            glowtext(ov, "THE HUMAN", (W / 2, 760), 112, WHITE, p, blur=20, stroke=8, font=MONT_EB)
-            glowtext(ov, "FIREWALL", (W / 2, 890), 140, (150, 110, 255), p, blur=26, stroke=10, font=MONT_EB)
+        if t > 1.6:
+            p = ease((t - 1.6) / 0.7)
+            glowtext(ov, "THE HUMAN", (W / 2, 560), 112, WHITE, p, blur=20, stroke=8, font=MONT_EB)
+            glowtext(ov, "FIREWALL", (W / 2, 690), 140, (150, 110, 255), p, blur=26, stroke=10, font=MONT_EB)
+        if t > 2.6:
+            q = ease((t - 2.6) / 0.5)
+            text(d, (W / 2, 880), "Watch Episode 2 on my channel", 52, WHITE, MONT_EB, q, stroke=3)
+            text(d, (W / 2, 960), "Follow so you don't miss it", 46, (210, 200, 235), MONT_EB, q, stroke=3)
         if t > 3.4:
             q = ease((t - 3.4) / 0.5)
-            text(d, (W / 2, 1060), "Episode 2 coming soon", 44, (210, 200, 235), MONT_EB, q)
-            text(d, (W / 2, 1140), "Follow + comment SAFE", 44, WHITE, MONT_EB, q)
+            text(d, (W / 2, 1090), "Comment SAFE", 60, (255, 222, 70), MONT_EB, q, stroke=4)
+            text(d, (W / 2, 1165), "for my free phone safety PDF", 44, WHITE, MONT_EB, q, stroke=3)
+        if t > 3.0:
+            # arrow pointing down-left to the profile name / Follow button of Reels & Shorts
+            q = ease((t - 3.0) / 0.4); bob = 14 * math.sin(t * 6)
+            x0, y0, x1, y1 = 330, 1330 + bob, 150, 1560 + bob
+            dd = ImageDraw.Draw(ov)
+            dd.line([(x0, y0), (x1, y1)], fill=A(WHITE, q), width=14)
+            ang = math.atan2(y1 - y0, x1 - x0)
+            for s_ in (-1, 1):
+                dd.line([(x1, y1), (x1 - 60 * math.cos(ang + s_ * 0.5), y1 - 60 * math.sin(ang + s_ * 0.5))], fill=A(WHITE, q), width=14)
+            text(d, (360, 1300 + bob), "Follow", 44, WHITE, MONT_EB, q, "lm", stroke=3)
 
 def render(T):
     s, t = seg_at(T)
