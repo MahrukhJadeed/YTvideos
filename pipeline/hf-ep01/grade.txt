@@ -1,0 +1,1 @@
+scale=1080:1920:flags=lanczos,hqdn3d=1.2:1.2:2:2,unsharp=5:5:0.9:5:5:0,eq=contrast=1.08:saturation=1.32:gamma=1.0,colorbalance=rs=0.04:gs=-0.03:bs=0.13:rm=0.0:gm=-0.03:bm=0.05:rh=0.0:gh=-0.01:bh=0.03,split[a][b];[b]gblur=sigma=30,eq=brightness=-0.04[g];[a][g]blend=all_mode=screen:all_opacity=0.22,vignette=PI/4.6

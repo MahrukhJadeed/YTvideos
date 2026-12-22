@@ -21,3 +21,12 @@ jmeter/lesson*/still_*.jpg
 jmeter/lesson*/sheet.jpg
 jmeter/lesson*/list.txt
 jmeter/lesson*/*.log
+pipeline/hf-ep01/*.mp4
+pipeline/hf-ep01/*.wav
+pipeline/hf-ep01/*.m4a
+pipeline/hf-ep01/chk/
+pipeline/hf-ep01/links.txt
+pipeline/hf-ep01/*.log
+pipeline/hf-ep01/render.done
+pipeline/hf-ep01/grade.done
+pipeline/hf-ep01/list.txt
