@@ -60,7 +60,7 @@ def boom(d=1.8, f=40):
     n = int(d * SR); tt = np.arange(n) / SR
     return (np.sin(2 * np.pi * (f + 60 * np.exp(-tt * 8)) * tt) * np.exp(-tt * 2.2) * 0.9 + lp(noise(n), 4) * np.exp(-tt * 18) * 0.3).astype(np.float32)
 for s in TL["segs"][1:]: add(fx, whoosh(), s["a"] - 0.3, 0.8)
-add(fx, boom(), 0.0, 0.7); add(fx, boom(), 17.0, 0.8); add(fx, boom(2.5, 32), 34.6, 1.0); add(fx, boom(), 44.6, 0.9); add(fx, boom(3, 30), 67.6, 1.0)
+add(fx, boom(), 0.0, 0.7); add(fx, boom(), 17.0, 0.8); add(fx, boom(2.5, 32), 34.6, 1.0); add(fx, boom(), 44.6, 0.9); add(fx, boom(3, 30), 66.27, 1.0)
 # message ping
 n = int(0.5 * SR); tt = np.arange(n) / SR
 add(fx, ((np.sin(2 * np.pi * 1318 * tt) + 0.5 * np.sin(2 * np.pi * 1976 * tt)) * np.exp(-tt * 7) * 0.2).astype(np.float32), 59.7)
