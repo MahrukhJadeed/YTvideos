@@ -38,14 +38,20 @@ while k < 36.0:
     add(fx, beat(), k); k += 0.95 - 0.35 * min(1, (k - 17.5) / 15)
 # cough (shaped noise bursts)
 def cough():
+    """two realistic-ish coughs: noisy burst shaped by vocal formants, sharp attack, short decay"""
     out = []
-    for g in (1.0, 0.7):
-        n = int(0.22 * SR); tt = np.arange(n) / SR
-        b = lp(noise(n), 3) * np.exp(-tt * 14) * np.minimum(1, tt * 200) * 0.5 * g
-        b = b * (0.6 + 0.4 * np.sin(2 * np.pi * 180 * tt))
-        out += [b, np.zeros(int(0.12 * SR), np.float32)]
-    return np.concatenate(out).astype(np.float32)
-add(fx, cough(), 27.8)
+    for g, d in ((1.0, 0.30), (0.8, 0.26)):
+        n = int(d * SR); tt = np.arange(n) / SR
+        x = noise(n)
+        X = np.fft.rfft(x); f = np.fft.rfftfreq(n, 1 / SR)
+        shape = (np.exp(-((f - 550) / 260) ** 2) + 0.8 * np.exp(-((f - 1300) / 400) ** 2) + 0.4 * np.exp(-((f - 2600) / 600) ** 2))
+        x = np.fft.irfft(X * shape, n).astype(np.float32); x /= np.abs(x).max() + 1e-9
+        env = np.minimum(1, tt / 0.008) * np.exp(-tt * 9) + 0.25 * np.exp(-((tt - 0.12) / 0.05) ** 2)
+        voiced = 0.35 * np.sin(2 * np.pi * 190 * tt) * np.exp(-tt * 12)
+        out += [(x * env + voiced * env) * g * 0.9, np.zeros(int(0.18 * SR), np.float32)]
+    c = np.concatenate(out).astype(np.float32)
+    return lp(c, 3)   # slightly muffled: through a door
+add(fx, cough(), 28.6, 1.8)
 # hits / whooshes
 def whoosh(d=0.6):
     n = int(d * SR); tt = np.arange(n) / SR
@@ -65,12 +71,12 @@ for i, (key, st) in enumerate(V.items()):
     ins += ["-i", f"voices/{key}.mp3"]
     chain = f"[{i+2}]aresample={SR},aformat=channel_layouts=mono"
     if key[0] in "MX": chain += ",highpass=f=320,lowpass=f=3300,acompressor=threshold=0.2:ratio=4,volume=1.5"
-    if key[0] == "S": chain += ",highpass=f=200,lowpass=f=5000,aecho=0.6:0.4:60:0.25"
-    if key[0] == "K": chain += ",volume=1.15"
+    if key[0] == "S": chain += ",highpass=f=180,lowpass=f=6500,acompressor=threshold=0.15:ratio=4,volume=4.2"
+    if key[0] == "K": chain += ",acompressor=threshold=0.2:ratio=3,volume=2.1"
     chain += f",adelay={int(st*1000)}:all=1[v{i}]"
     filt.append(chain)
 n = len(V)
 mixin = "".join(f"[v{i}]" for i in range(n))
-fc = ";".join(filt) + f";[0]volume=0.55[b];[1]volume=0.9[f];{mixin}amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur={T}[vv];[vv]asplit[vk][vs];[b][vs]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[bd];[bd][f][vk]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.95,apad[a]"
+fc = ";".join(filt) + f";[0]volume=0.45[b];[1]volume=0.9[f];{mixin}amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur={T}[vv];[vv]asplit[vk][vs];[b][vs]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[bd];[bd][f][vk]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.95,apad[a]"
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "bed.wav", "-i", "fx.wav"] + ins + ["-filter_complex", fc, "-map", "[a]", "-t", str(T), "-c:a", "aac", "-b:a", "192k", "mix.m4a"], check=True)
 print("mix ok")

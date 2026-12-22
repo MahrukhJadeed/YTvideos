@@ -134,12 +134,12 @@ def callcard(ov, t, a):
     text(d, (800, y + 115), "×", 56, WHITE, SYM, a); text(d, (930, y + 113), "✆", 50, WHITE, SYM, a)
 
 def threat(ov, t, a):
+    """small, see-through banner at the very top so Kai's face stays visible"""
     d = ImageDraw.Draw(ov)
-    shake = (random.Random(int(t * 30)).uniform(-4, 4) if t < 0.6 else 0)
-    rr(d, [70 + shake, 250, 1010 + shake, 520], (40, 6, 14), 0.9 * a, r=34, outline=RED, w=5)
-    text(d, (540 + shake, 320), "TRANSFER THE MONEY", 66, WHITE, XB, a)
+    rr(d, [170, 96, 910, 286], (40, 6, 14), 0.42 * a, r=30, outline=RED, w=4)
+    text(d, (540, 146), "TRANSFER THE MONEY", 50, WHITE, XB, a, stroke=4, sc=(20, 0, 6))
     rem = max(0, 300 - t * 7.5)   # timer runs fast for drama
-    text(d, (540, 430), f"{int(rem // 60):02d}:{int(rem % 60):02d}", 110, RED, MONO, a)
+    text(d, (540, 228), f"{int(rem // 60):02d}:{int(rem % 60):02d}", 88, RED, MONO, a, stroke=4, sc=(20, 0, 6))
 
 def waveform(ov, t, a, y=1000, col=CYAN, amp=1.0):
     d = ImageDraw.Draw(ov); n = 46
@@ -179,22 +179,20 @@ def base(s, t):
 def overlays(ov, s, t, T):
     d = ImageDraw.Draw(ov); n = s["name"]; dur = s["b"] - s["a"]
     if n == "intro":
-        # big cover title from frame 1 (Shorts/Reels cover)
-        out = 1 - clamp((t - 2.2) / 0.3)
+        callcard(ov, t + 1.0, 1.0)            # incoming call visible from frame 1 (cover)
+        out = 1 - clamp((t - 2.4) / 0.3)
         if out > 0:
             pul = 1 + 0.02 * math.sin(t * 8)
-            text(d, (W / 2, 560), "2:03 AM", int(190 * pul), WHITE, XB, out, stroke=14, sc=(10, 4, 20))
-            text(d, (W / 2, 760), "MOM IS CALLING", int(118 * pul), GOLD, XB, out, stroke=12, sc=(10, 4, 20))
-            f = F(BOLD, 56); pill = "SHE'S ASLEEP NEXT DOOR"; w = f.getlength(pill) + 80
-            rr(d, [W / 2 - w / 2, 880, W / 2 + w / 2, 975], (210, 20, 50), out, r=48, outline=WHITE, w=5)
-            text(d, (W / 2, 927), pill, 56, WHITE, BOLD, out)
-        vib = 1 - clamp((t - 2.2) / 0.3)
-    if n == "A" and 0.2 < t < 5.4:
-        callcard(ov, t - 0.2, 1 - clamp((t - 5.0) / 0.4))
+            text(d, (W / 2, 1010), "2:03 AM", int(200 * pul), WHITE, XB, out, stroke=14, sc=(10, 4, 20))
+            f = F(XB, 60); pill = "WHY IS MOM CALLING?"; w = f.getlength(pill) + 90
+            rr(d, [W / 2 - w / 2, 1140, W / 2 + w / 2, 1240], (210, 20, 50), out, r=50, outline=WHITE, w=5)
+            text(d, (W / 2, 1190), pill, 60, WHITE, XB, out)
+    if n == "A" and t < 5.4:
+        callcard(ov, t + 1.0, 1 - clamp((t - 5.0) / 0.4))
     if n == "B" and t > 2.4:
         threat(ov, t - 2.4, ease((t - 2.4) / 0.3) * (1 - clamp((t - (dur - 0.6)) / 0.5)))
-    if n == "C" and 0.1 < t < 1.6:
-        text(d, (W / 2, 420), "*cough*", 80, (230, 220, 240), BOLD, ease((t - 0.1) / 0.2) * (1 - clamp((t - 1.2) / 0.4)), stroke=8, sc=(0, 0, 0))
+    if n == "C" and 1.0 < t < 2.5:
+        text(d, (W / 2, 420), "*cough*", 80, (230, 220, 240), BOLD, ease((t - 1.0) / 0.2) * (1 - clamp((t - 2.1) / 0.4)), stroke=8, sc=(0, 0, 0))
     if n == "explain":
         # mother's video post -> waveform -> fake voice
         p = ease(t / 0.5)
