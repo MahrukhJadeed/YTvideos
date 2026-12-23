@@ -38,3 +38,14 @@ Images: art/story/ (ch11-scene01-bedroom.png = first style test, usable as estab
 ## Episode 01 status
 - Posted via Buffer to YouTube Shorts + Instagram, Dec 22 20:00 Riyadh (queue item hf-ep01). File human-firewall-ep01-the-2am-call.mp4 (72 s), code pipeline/hf-ep01 (render.py, audio.py, timeline.json, build.sh).
 - MI's style notes: no spoiler on the first screen; nothing covering faces; simple Montserrat ExtraBold captions (white, yellow current word), no coloured label pills; little text at the end; end card = suspense question + "watch Episode 2 on CyRukh" + Follow arrow (bottom-left) + "Comment SAFE"; every sound effect clearly audible; all faces anime-style.
+
+## Episode 02 — The Girl Who Never Existed (fast version, MI Dec 23: family said Ep1 felt slow)
+Rules: cold open in action, cuts every 1-2 s, short narration lines, ~50-55 s, cliffhanger, lesson in one line + description.
+0-3 COLD OPEN: Kai sprinting through neon rain [Flow clip 1]; big text "11:00 PM" / "COME ALONE."
+3-12 FLASHBACK (fast): Ep1 voice note "Bhai... it's me" (reuse S1 audio); slowed-down waveform glitches -> "NOT HUMAN" [code, over Gemini still of Kai with headphones]; new message: Sara's photo + "Platform 4. 11 PM. Come alone."
+12-22 STATION: empty platform, phone ringing on bench, Kai grabs it [Flow clip 2]; screen: dating profile "Sara, 19" (sara-portrait.png), many chats from different men, "send money" messages [code].
+22-30 TWIST: "Someone stole my sister's face... to scam strangers."
+30-42 ACTION: hooded figure across the tracks, train rushes between them, when it passes the figure is gone [Flow clip 3].
+42-50 CLIFFHANGER: phone buzzes: photo of Kai on this platform taken right now + "Stop looking for her, Kai." lights flicker off [Flow clip 4].
+50-55 END CARD: "Who is watching Kai?" / Watch Episode 3 on CyRukh / Follow arrow / Comment SAFE. One lesson line before: never send money to someone you have only met online.
+Voices: Kai = Kokoro am_echo 0.92 (faster pace ~1.0 for this episode); Sara line reused from Ep1.
