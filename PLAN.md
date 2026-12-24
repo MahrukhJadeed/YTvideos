@@ -271,7 +271,7 @@ Analysis). MI wants to learn the tool through this series too, so lessons must b
 | 4 | Realistic users (posted Dec 14; teaser Short Dec 15) | ramp-up, loops/duration, think time with timers (Constant / Uniform Random Timer) |
 | 5 | Is the answer correct? (assertions + test data) (built Dec 15) | Response Assertion, Duration Assertion, JSON Assertion: a 200 OK can still be the wrong page; variables + CSV Data Set Config: many users with different logins |
 | 6 | Record a real user (recording + correlation) | HTTP(S) Test Script Recorder, proxy + certificate, cleaning the recording; dynamic tokens/session IDs with Regular Expression & JSON Extractors |
-| 7 | FINALE: run it like a pro | `jmeter -n -t plan.jmx -l results.jtl -e -o report`; reading the HTML dashboard; finding the bottleneck (response time vs users, server monitoring basics); recap of the whole series; teaser for the Playwright series |
+| 7 | FINALE (MI, Dec 24): JMeter INTERVIEW QUESTIONS for freshers, covering run-it-like-a-pro topics | `jmeter -n -t plan.jmx -l results.jtl -e -o report`; reading the HTML dashboard; finding the bottleneck (response time vs users, server monitoring basics); recap of the whole series; teaser for the Playwright series |
 
 **MI, Dec 14: JMeter ends after Lesson 7** (each lesson + its teaser Short, ~Dec 21). **Next series: Playwright** ("Playwright from Zero",
 same long-lesson + teaser-Short format, Rayan + CyRukh, free/open source, only test sites you own or demo sites). LoadRunner is postponed.
